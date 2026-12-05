@@ -54,10 +54,10 @@
 - [-] 0.1 Ayrı web brief'i yok. Kaynak `havacilik_modul_instagram_brief.md` (bölüm 14). Wireframe'i biz çizeceğiz (Faz 4).
 - [x] 0.2 Teknoloji seçimi: **Astro** (onaylandı, 4 Aralık 2026).
 - [x] 0.3 İlk sürümün kapsamı: **B1 ve B2 birlikte** (mobil uygulamada da öyle).
-- [?] 0.4 İlk rehber yazılarının listesi (öneri bölüm 5'te).
+- [x] 0.4 İlk rehber yazılarının listesi: bölüm 5'teki 5 yazı onaylandı.
 - [~] 0.5 URL yapısı. Ortak modüller kararlaştırıldı (bölüm 5), kalan öneri onay bekliyor.
 - [x] 0.6 Alan adı alındı: **havacilikmodul.com** (5 Aralık 2026).
-- [ ] 0.7 Destek e-posta adresini belirle (hata bildirimi ve destek sayfası için).
+- [~] 0.7 Destek e-postası: **destek@havacilikmodul.com** olması isteniyor. Alan adının MX'i dış bir servise (receive-euw1.forge.rmta.net) gidiyor, adres o serviste açılmalı. Servisin adı Alper'den bekleniyor.
 - [ ] 0.8 Modül adları, numaraları ve hangilerinin ortak olduğu: uygulamadan alınacak (Alper sağlar).
 - [?] 0.9 Tasarım yönü: skiller ve pluginler yüklendikten sonra konuşulacak. **Bu tamamlanmadan ön yüz tasarımına başlanmaz.**
 
@@ -130,7 +130,7 @@
 - `/rehber/<konu>/` (ör. `/rehber/shgm-modul-sinavi-kac-soru/`)
 - `/sss/`, `/gizlilik/`, `/destek/`
 
-**İlk rehber yazıları (0.4):**
+**İlk rehber yazıları (0.4, onaylandı):**
 1. SHGM modül sınavı nasıl yapılır? (soru sayısı, süre, geçme notu %75)
 2. B1 ile B2 arasındaki fark
 3. Sınavda kalınca 90 gün bekleme kuralı
@@ -145,7 +145,7 @@
 - Sınav kuralları (soru sayısı, süre) değişebilir. Rehberlerde tarih ve kaynak zorunlu.
 
 ## 7. Sıradaki adım
-- Alper: 0.8 (uygulamadan modül listesi ve sorular), 0.4 (rehber listesi onayı), 0.6 (alan adı), 0.7 (destek e-postası) ve skillerin yüklenmesi.
-- Alper: 0.8 ve 2.3 (uygulamadan modül listesi ve sorular, hangi formatta olursa), 0.4 (rehber listesi onayı), 0.7 (destek e-postası), skillerin yüklenmesi ve tasarım yönü (0.9).
-- Tasarımdan bağımsız kalan iş az: 3.x test motorunun mantığı yazılabilir ama görünümü tasarıma bağlı. Sorular gelince 2.3 yapılabilir.
-- Claude: 2.1-2.2 (soru ve rehber veri şemaları), tasarımdan bağımsız.
+- Alper: Tasarım yönü ve skiller (0.9), bir prompt ile anlatılacak.
+- Alper: Alan adındaki e-posta servisinin adı (MX: receive-euw1.forge.rmta.net), destek@ adresi için (0.7).
+- Alper: Uygulamadan modül listesi ve sorular (0.8, 2.3), hangi formatta olursa.
+- Claude: Rehber yazılarının taslakları (2.5) tasarımdan bağımsız başlatılabilir. Bilgiler SHGM kaynağından doğrulanır.
