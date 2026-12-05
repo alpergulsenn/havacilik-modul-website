@@ -12,8 +12,8 @@ Astro ile yapılmış statik site. GitHub Pages'te yayınlanır.
 | `src/pages/` | Sayfalar (her dosya bir adres olur) |
 | `src/layouts/` | Ortak sayfa iskeleti |
 | `src/components/` | Tekrar kullanılan parçalar (test motoru vb.) |
-| `src/data/questions/` | Modül deneme soruları (JSON) |
-| `src/content/rehber/` | Rehber yazıları (Markdown) |
+| `src/data/moduller/` | Modül deneme soruları, modül başına bir JSON (format: klasördeki README) |
+| `src/content/rehber/` | Rehber yazıları, Markdown (format: klasördeki README) |
 | `public/` | Olduğu gibi kopyalanan dosyalar (favicon, görseller) |
 
 ## Komutlar

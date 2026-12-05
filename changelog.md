@@ -3,6 +3,8 @@
 Her iş bittiğinde en üste bir satır eklenir. Biçim: `- [görev no] Ne yapıldı (kim)`. Kararlar da buraya yazılır.
 
 ## 5 Aralık 2026
+- [2.1-2.2] İçerik şemaları eklendi (`src/content.config.ts`). Soru klasörü `src/data/moduller` oldu. Format README'leri yazıldı. Şema geçerli ve hatalı deneme verisiyle test edildi (Claude).
+- [1.4] DNS kayıtları girildi, park sayfası A kaydı silindi. havacilikmodul.com `http` ile açılıyor, HTTPS sertifikası bekleniyor (Alper, Claude).
 - [1.1] GitHub Desktop'ın açtığı boş alt depo silindi. Asıl depo Desktop'a eklendi (Alper, Claude).
 - [1.3] İlk otomatik yayın başarılı: alpergulsenn.github.io/havacilik-modul-website (Claude).
 - [1.3] GitHub deposu bağlandı, GitHub'daki ilk commit birleştirildi. Pages yayın iş akışı (`deploy.yml`) eklendi. `site` adresi havacilikmodul.com olarak ayarlandı. Site yayına kadar `noindex` (Claude).
