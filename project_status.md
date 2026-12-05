@@ -64,7 +64,7 @@
 ### Faz 1: Altyapı (0.2 onaylandıktan sonra)
 - [x] 1.1 Git deposu (`main` dalı), `.gitignore`, `.gitattributes`, klasör yapısı (README'de). İlk commit atıldı.
 - [x] 1.2 Astro 7 kuruldu, iskelet derleniyor (`npm run build`). `BaseLayout` sayfası tasarımsız: `lang="tr"` ve SHGM notu var.
-- [~] 1.3 GitHub Actions ile GitHub Pages'e otomatik yayın. Depo: github.com/alpergulsenn/havacilik-modul-website. `.github/workflows/deploy.yml` her `main` push'unda derleyip yayınlar. İlk çalıştırmanın sonucu kontrol edilecek. Site şimdilik `noindex` (BaseLayout'ta `NOINDEX`, yayın günü false yapılacak).
+- [x] 1.3 GitHub Actions ile GitHub Pages'e otomatik yayın. Depo: github.com/alpergulsenn/havacilik-modul-website. `.github/workflows/deploy.yml` her `main` push'unda derleyip yayınlar. İlk çalıştırma başarılı, geçici adres alpergulsenn.github.io/havacilik-modul-website açılıyor. Site şimdilik `noindex` (BaseLayout'ta `NOINDEX`, yayın günü false yapılacak).
 - [ ] 1.4 Özel alan adı (CNAME, DNS, HTTPS)
 
 ### Faz 2: İçerik ve veri modeli
@@ -146,6 +146,6 @@
 
 ## 7. Sıradaki adım
 - Alper: 0.8 (uygulamadan modül listesi ve sorular), 0.4 (rehber listesi onayı), 0.6 (alan adı), 0.7 (destek e-postası) ve skillerin yüklenmesi.
-- Alper: Actions sekmesinde ilk yayının sonucunu kontrol et. Alan adının hangi firmadan alındığını söyle (1.4 DNS tarifi için). GitHub Desktop'ın açtığı boş `havacilik-modul-website/` alt klasörünü Desktop'tan kaldır, sonra silinecek.
+- Alper: Alan adının hangi firmadan alındığını söyle (1.4 DNS tarifi için). GitHub Desktop'ın açtığı boş `havacilik-modul-website/` alt klasörünü Desktop'tan kaldır, sonra silinecek.
 - Claude: 1.4 (havacilikmodul.com bağlantısı), sonra 2.1-2.2.
 - Claude: 2.1-2.2 (soru ve rehber veri şemaları), tasarımdan bağımsız.
