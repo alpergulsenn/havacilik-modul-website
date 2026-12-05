@@ -17,7 +17,7 @@
 | Uygulama | SHGM KDM modül sınavlarına hazırlık. B1: 13 modül, B2: 14 modül. Önce App Store |
 | Hosting | GitHub Pages (statik site, sunucu tarafı yok) |
 | Veri | Login yok, kullanıcı verisi yok, çerez yok, sınav sonucu saklanmaz |
-| Alan adı | Müsait, Alper alacak |
+| Alan adı | havacilikmodul.com (alındı) |
 | Yayın zamanı | Uygulama yayına girince. "Yakında" yok; butonlar doğrudan App Store'a gider. Android için "Android sürümü yakında" notu |
 | İstatistik | İlk sürümde yok, yalnızca Google Search Console |
 | Dil | Türkçe; İngilizce terimler parantez içinde |
@@ -56,7 +56,7 @@
 - [x] 0.3 İlk sürümün kapsamı: **B1 ve B2 birlikte** (mobil uygulamada da öyle).
 - [?] 0.4 İlk rehber yazılarının listesi (öneri bölüm 5'te).
 - [~] 0.5 URL yapısı. Ortak modüller kararlaştırıldı (bölüm 5), kalan öneri onay bekliyor.
-- [ ] 0.6 Alan adını satın al (Alper).
+- [x] 0.6 Alan adı alındı: **havacilikmodul.com** (5 Aralık 2026).
 - [ ] 0.7 Destek e-posta adresini belirle (hata bildirimi ve destek sayfası için).
 - [ ] 0.8 Modül adları, numaraları ve hangilerinin ortak olduğu: uygulamadan alınacak (Alper sağlar).
 - [?] 0.9 Tasarım yönü: skiller ve pluginler yüklendikten sonra konuşulacak. **Bu tamamlanmadan ön yüz tasarımına başlanmaz.**
@@ -64,7 +64,7 @@
 ### Faz 1: Altyapı (0.2 onaylandıktan sonra)
 - [x] 1.1 Git deposu (`main` dalı), `.gitignore`, `.gitattributes`, klasör yapısı (README'de). İlk commit atıldı.
 - [x] 1.2 Astro 7 kuruldu, iskelet derleniyor (`npm run build`). `BaseLayout` sayfası tasarımsız: `lang="tr"` ve SHGM notu var.
-- [ ] 1.3 GitHub Actions ile GitHub Pages'e otomatik yayın
+- [~] 1.3 GitHub Actions ile GitHub Pages'e otomatik yayın. Depo: github.com/alpergulsenn/havacilik-modul-website. `.github/workflows/deploy.yml` her `main` push'unda derleyip yayınlar. İlk çalıştırmanın sonucu kontrol edilecek. Site şimdilik `noindex` (BaseLayout'ta `NOINDEX`, yayın günü false yapılacak).
 - [ ] 1.4 Özel alan adı (CNAME, DNS, HTTPS)
 
 ### Faz 2: İçerik ve veri modeli
@@ -104,7 +104,7 @@
 - [ ] 6.1 Mobil ve masaüstü test, kırık link kontrolü
 - [ ] 6.2 İçerik kuralları kontrolü ("çıkmış soru" geçmiyor, SHGM notu var, garanti vaadi yok)
 - [ ] 6.3 App Store linki ve uygulama kimliğini ekle
-- [ ] 6.4 Yayına al, Search Console'a ekle, sitemap gönder
+- [ ] 6.4 `NOINDEX` bayrağını kaldır, Search Console'a ekle, sitemap gönder
 - [ ] 6.5 Instagram bio'suna ve LinkedIn sayfasına site linkini ekle (Alper)
 
 ---
@@ -146,5 +146,6 @@
 
 ## 7. Sıradaki adım
 - Alper: 0.8 (uygulamadan modül listesi ve sorular), 0.4 (rehber listesi onayı), 0.6 (alan adı), 0.7 (destek e-postası) ve skillerin yüklenmesi.
-- Alper: 1.3 için GitHub hesabı ve github.com'da boş bir depo (adımlar sohbette anlatıldı). Depo adresi Claude'a verilecek.
+- Alper: Actions sekmesinde ilk yayının sonucunu kontrol et. Alan adının hangi firmadan alındığını söyle (1.4 DNS tarifi için). GitHub Desktop'ın açtığı boş `havacilik-modul-website/` alt klasörünü Desktop'tan kaldır, sonra silinecek.
+- Claude: 1.4 (havacilikmodul.com bağlantısı), sonra 2.1-2.2.
 - Claude: 2.1-2.2 (soru ve rehber veri şemaları), tasarımdan bağımsız.

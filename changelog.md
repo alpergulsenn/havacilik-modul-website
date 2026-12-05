@@ -3,6 +3,9 @@
 Her iş bittiğinde en üste bir satır eklenir. Biçim: `- [görev no] Ne yapıldı (kim)`. Kararlar da buraya yazılır.
 
 ## 5 Aralık 2026
+- [1.3] GitHub deposu bağlandı, GitHub'daki ilk commit birleştirildi. Pages yayın iş akışı (`deploy.yml`) eklendi. `site` adresi havacilikmodul.com olarak ayarlandı. Site yayına kadar `noindex` (Claude).
+- [0.6] Alan adı alındı: havacilikmodul.com (Alper).
+- [1.3] github.com'da `havacilik-modul-website` deposu açıldı (Alper).
 - [1.1] İlk commit atıldı (Claude, Alper onayıyla).
 - [1.2] Astro 7 (minimal şablon) kuruldu. `BaseLayout.astro` ve geçici ana sayfa eklendi, derleme başarılı (Claude).
 - [1.1] Git deposu açıldı (`main`). Klasör yapısı: `src/layouts`, `src/components`, `src/data/questions`, `src/content/rehber`. README Türkçeleştirildi. `CLAUDE.md`'ye çalışma kuralları yazıldı. Commit henüz atılmadı (Claude).
