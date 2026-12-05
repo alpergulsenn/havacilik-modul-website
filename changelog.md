@@ -3,6 +3,7 @@
 Her iş bittiğinde en üste bir satır eklenir. Biçim: `- [görev no] Ne yapıldı (kim)`. Kararlar da buraya yazılır.
 
 ## 5 Aralık 2026
+- [1.4] HTTPS sertifikası çıktı. https://havacilikmodul.com yayında, http ve www yönlendiriliyor. Faz 1 tamamlandı (Alper, Claude).
 - [2.1-2.2] İçerik şemaları eklendi (`src/content.config.ts`). Soru klasörü `src/data/moduller` oldu. Format README'leri yazıldı. Şema geçerli ve hatalı deneme verisiyle test edildi (Claude).
 - [1.4] DNS kayıtları girildi, park sayfası A kaydı silindi. havacilikmodul.com `http` ile açılıyor, HTTPS sertifikası bekleniyor (Alper, Claude).
 - [1.1] GitHub Desktop'ın açtığı boş alt depo silindi. Asıl depo Desktop'a eklendi (Alper, Claude).

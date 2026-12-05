@@ -61,11 +61,11 @@
 - [ ] 0.8 Modül adları, numaraları ve hangilerinin ortak olduğu: uygulamadan alınacak (Alper sağlar).
 - [?] 0.9 Tasarım yönü: skiller ve pluginler yüklendikten sonra konuşulacak. **Bu tamamlanmadan ön yüz tasarımına başlanmaz.**
 
-### Faz 1: Altyapı (0.2 onaylandıktan sonra)
+### Faz 1: Altyapı (tamamlandı)
 - [x] 1.1 Git deposu (`main` dalı), `.gitignore`, `.gitattributes`, klasör yapısı (README'de). İlk commit atıldı.
 - [x] 1.2 Astro 7 kuruldu, iskelet derleniyor (`npm run build`). `BaseLayout` sayfası tasarımsız: `lang="tr"` ve SHGM notu var.
 - [x] 1.3 GitHub Actions ile GitHub Pages'e otomatik yayın. Depo: github.com/alpergulsenn/havacilik-modul-website. `.github/workflows/deploy.yml` her `main` push'unda derleyip yayınlar. İlk çalıştırma başarılı, geçici adres alpergulsenn.github.io/havacilik-modul-website açılıyor. Site şimdilik `noindex` (BaseLayout'ta `NOINDEX`, yayın günü false yapılacak).
-- [~] 1.4 Özel alan adı: havacilikmodul.com (turkticaret.net). DNS tamam: 4 A kaydı (185.199.108-111.153) ve `www` CNAME → alpergulsenn.github.io. Panelde AAAA yok, eklenmedi. Park sayfası A kaydı silindi. MX (receive-euw1.forge.rmta.net) e-posta için duruyor, dokunulmaz. GitHub'da Custom domain girildi, `http://` çalışıyor. **Kalan:** GitHub'ın alan adına özel HTTPS sertifikası henüz çıkmadı (5 Aralık 17:20'de hâlâ `*.github.io`). Çıkmazsa Custom domain'i kaldırıp yeniden kaydet.
+- [x] 1.4 Özel alan adı: **havacilikmodul.com** (turkticaret.net). DNS: 4 A kaydı (185.199.108-111.153) ve `www` CNAME → alpergulsenn.github.io. Panelde AAAA yok. MX (receive-euw1.forge.rmta.net) e-posta için, dokunulmaz. HTTPS sertifikası çıktı (Let's Encrypt, otomatik yenilenir). `http` ve `www` adresleri https://havacilikmodul.com'a yönleniyor.
 
 ### Faz 2: İçerik ve veri modeli
 - [x] 2.1 Soru veri şeması: `src/content.config.ts` (`moduller` koleksiyonu). Modül başına bir JSON (`src/data/moduller/modul-N.json`) ve tam 15 soru. Şema; doğru şık sırasını, benzersiz soru id'lerini ve açıklama uzunluğunu derlemede kontrol eder. Format: `src/data/moduller/README.md`.
@@ -146,7 +146,6 @@
 
 ## 7. Sıradaki adım
 - Alper: 0.8 (uygulamadan modül listesi ve sorular), 0.4 (rehber listesi onayı), 0.6 (alan adı), 0.7 (destek e-postası) ve skillerin yüklenmesi.
-- Claude: HTTPS sertifikasını kontrol edip 1.4'ü kapat.
 - Alper: 0.8 ve 2.3 (uygulamadan modül listesi ve sorular, hangi formatta olursa), 0.4 (rehber listesi onayı), 0.7 (destek e-postası), skillerin yüklenmesi ve tasarım yönü (0.9).
 - Tasarımdan bağımsız kalan iş az: 3.x test motorunun mantığı yazılabilir ama görünümü tasarıma bağlı. Sorular gelince 2.3 yapılabilir.
 - Claude: 2.1-2.2 (soru ve rehber veri şemaları), tasarımdan bağımsız.
