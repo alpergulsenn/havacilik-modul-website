@@ -14,7 +14,7 @@
 | --- | --- |
 | Ad | Havacılık Modül (kesin) |
 | Amaç | SEO: "modül 14 soruları", "modül 13 sınavı kaç soru" gibi aramalardan gelen kişi deneme testi çözer, uygulamayı indirir |
-| Uygulama | SHGM KDM modül sınavlarına hazırlık. B1: 13 modül, B2: 14 modül. Önce App Store |
+| Uygulama | SHGM KDM modül sınavlarına hazırlık. B1: 13 modül, B2: 12 modül (1-10 ortak; yalnız B1: 11, 15, 17; yalnız B2: 13, 14). Toplam 15 modül, 27 sınav parçası. Önce App Store |
 | Hosting | GitHub Pages (statik site, sunucu tarafı yok) |
 | Veri | Login yok, kullanıcı verisi yok, çerez yok, sınav sonucu saklanmaz |
 | Alan adı | havacilikmodul.com (alındı) |
@@ -58,8 +58,13 @@
 - [~] 0.5 URL yapısı. Ortak modüller kararlaştırıldı (bölüm 5), kalan öneri onay bekliyor.
 - [x] 0.6 Alan adı alındı: **havacilikmodul.com** (5 Aralık 2026).
 - [x] 0.7 Destek e-postası: **destek@havacilikmodul.com**. Resend üzerinden alınıyor ve Gmail'e yönlendiriliyor, test edildi. **DNS'teki e-posta kayıtlarına (MX: receive-euw1.forge.rmta.net) dokunulmaz.**
-- [ ] 0.8 Modül adları, numaraları ve hangilerinin ortak olduğu: uygulamadan alınacak (Alper sağlar).
-- [?] 0.9 Tasarım yönü: skiller ve pluginler yüklendikten sonra konuşulacak. **Bu tamamlanmadan ön yüz tasarımına başlanmaz.**
+- [x] 0.8 Modül listesi: uygulamanın soru şablonundan (`_ham/soru-sablonu.xlsx`) alındı. 15 modül, 27 parça; lisans dağılımı Alper onaylı (5 Aralık 2026).
+- [x] 0.9 Tasarım yönü (5 Aralık 2026): **Bakım İş Kartı** seçildi. Test bir iş kartı; her soru bir adım, doğru cevap mavi TAMAM damgası. Açık mavi kâğıt kart (#E9F0F5) koyu lacivert çerçevede, lacivert mürekkep, turuncu yalnızca DİKKAT kutusunda. Fontlar Archivo Narrow, Archivo, Courier Prime. Ürün bilgisi `PRODUCT.md`, yön sözleşmesi `.impeccable/surfaces/src-pages-index-astro.md`, seçilen taslak `.impeccable/mocks/decision/model-pick.html`. Risk: 'devlet dairesi formu' havasına kaymamalı.
+- [x] 0.10 Skill kurulumu (5 Aralık 2026). Hepsi `.claude/skills/` altında, kaynak ve commit `skills-lock.json`'da. Sıra: kur → tasarım yönü seçenekleri → onay → inşa → web-design-guidelines taraması → seo-audit. Kurulmayanlar: taste-skill, canvas-design.
+  - web-design-guidelines (vercel-labs/agent-skills): site bitince kontrol için. Hosting GitHub Pages, Vercel ayarı eklenmez.
+  - impeccable (pbakaus/impeccable): ana tasarım skill'i. Kurucu Codex kopyasını (`.agents/`) getirdi; Claude Code kopyasıyla (`.claude/`, aynı commit) değiştirildi. `npx skills update` bunu geri bozabilir, güncellemeden sonra kontrol edilmeli. İlk çalıştırmada GitHub'dan bir program indirir (SHA-256 ile doğrulanır). **Kurallar:** `npx impeccable login` yapılmaz (critique/audit raporları hesaba yüklenir, girişsiz yerelde kalır). Hook (`/impeccable hooks on`) yalnızca Alper isterse açılır.
+  - emilkowalski/skills: 21 skill kuruldu. Yalnızca modül test bileşeninde kullanılır (animate, review-animations, emil-design-eng vb.), sitenin geri kalanına uygulanmaz.
+  - seo-audit + schema (coreyhaines31/marketingskills): yayından önce kullanılır. Not: Google artık FAQ için zengin sonuç göstermiyor (schema skill'i).
 
 ### Faz 1: Altyapı (tamamlandı)
 - [x] 1.1 Git deposu (`main` dalı), `.gitignore`, `.gitattributes`, klasör yapısı (README'de). İlk commit atıldı.
@@ -68,9 +73,9 @@
 - [x] 1.4 Özel alan adı: **havacilikmodul.com** (turkticaret.net). DNS: 4 A kaydı (185.199.108-111.153) ve `www` CNAME → alpergulsenn.github.io. Panelde AAAA yok. MX (receive-euw1.forge.rmta.net) e-posta için, dokunulmaz. HTTPS sertifikası çıktı (Let's Encrypt, otomatik yenilenir). `http` ve `www` adresleri https://havacilikmodul.com'a yönleniyor.
 
 ### Faz 2: İçerik ve veri modeli
-- [x] 2.1 Soru veri şeması: `src/content.config.ts` (`moduller` koleksiyonu). Modül başına bir JSON (`src/data/moduller/modul-N.json`) ve tam 15 soru. Şema; doğru şık sırasını, benzersiz soru id'lerini ve açıklama uzunluğunu derlemede kontrol eder. Format: `src/data/moduller/README.md`.
+- [x] 2.1 Veri şeması (5 Aralık 2026'da yenilendi): `moduller` (`src/data/yapi.json`: modül, lisans, parça, süre, konu, sınavdaki soru sayısı) ve `testler` (`src/data/testler/modul-N-parca-K.json`, parça başına tam 15 soru). İkisi de `npm run sorular` ile ham veriden üretilir, elle düzenlenmez. Format: `src/data/README.md`.
 - [x] 2.2 Rehber şeması (`rehber` koleksiyonu): başlık, açıklama, yayın/güncelleme tarihi, en az 1 kaynak (zorunlu), ilgili modüller, SSS, taslak. Format: `src/content/rehber/README.md`.
-- [ ] 2.3 Uygulamadan soruları aktar: her modül için 15 soru, ortak modüller tek dosya (Alper soruları sağlar, formata Claude çevirebilir)
+- [~] 2.3 Soruları aktar. **Ham veri depoya girmez** (depo herkese açık): Excel ve uygulama JSON'ları `_ham/` (gitignore). Alper JSON'ları olduğu gibi `_ham/sorular/`'a atar, `npm run sorular` parça başına 15 soru seçer (konu ağırlığına göre, kör çözümde tutmayanlar atlanır, iç alanlar yazılmaz). Şu an yalnızca örnek: Modül 14 Parça 1 (120 sorudan 15). Gerçek sorular bekleniyor.
 - [ ] 2.4 Soruların teknik kontrolü (Alper ve teknik destek)
 - [ ] 2.5 Rehber yazılarını yaz; bilgileri SHGM kaynağından doğrula
 - [ ] 2.6 SSS metinleri
@@ -127,6 +132,7 @@
 
 **URL yapısı (0.5):**
 - **Karar (4 Aralık 2026):** B1 ve B2'de ortak olan modüller **tek sayfa** olur. Sayfada iki lisansta da ortak olduğu belirtilir ve SEO buna göre yapılır (başlık ve açıklamada "B1 ve B2"). Yinelenen içerik sorunu böylece ortadan kalkar.
+- **Karar (5 Aralık 2026): Test parça başınadır.** Öneri: tek parçalı modülde test `/modul-N/` sayfasında; çok parçalı modülde `/modul-N/` parçaları listeler, testler `/modul-N/parca-K/` adresinde.
 - Öneri: Modül sayfaları lisans klasörü olmadan tek düzeyde durur, ör. `/modul-7/`. Ortak ve lisansa özel modüller aynı yapıyı kullanır. Lisansa özel modüller (B1'e ya da B2'ye özgü) sayfada etiketle gösterilir. `/b1/` ve `/b2/` sayfaları o lisansın modüllerini listeler.
 - `/rehber/<konu>/` (ör. `/rehber/shgm-modul-sinavi-kac-soru/`)
 - `/sss/`, `/gizlilik/`, `/destek/`
@@ -142,11 +148,12 @@
 
 ## 6. Açık sorular ve riskler
 - App Store uygulama kimliği yayından önce gerekiyor (akıllı banner ve linkler için).
-- Modül sayısı: Sitede B1'de 13, B2'de 14 modül var ama ortaklar tek sayfa olacağı için toplam test sayfası 27'den az olur. Kesin sayı 0.8'deki modül listesiyle belli olur.
+- Ekran görüntüleri: profil ve ana ekranda kişisel bilgi (ad, e-posta), hakkında ekranında eski ad "Modül Hazırlık" var; bu üçü sitede kullanılmaz. Kullanılabilenler `src/assets/uygulama/`. Uygulamadaki eski ad düzeltilmeli mi, Alper'e bırakıldı.
 - Sınav kuralları (soru sayısı, süre) değişebilir. Rehberlerde tarih ve kaynak zorunlu.
 
 ## 7. Sıradaki adım
 - **Durum (5 Aralık 2026):** Faz 0'ın çoğu ve Faz 1 bitti; 2.1-2.2 bitti. Site https://havacilikmodul.com adresinde yayında ama boş iskelet ve `noindex`.
-- Alper: Yeni oturumda tasarım yönünü ve skilleri bir prompt ile anlatacak (0.9). Ardından Faz 4 (ön yüz) ve 3 (test motoru) başlar.
+- **Şu an: Adım 3, inşa (Faz 4).** Tasarım yönü seçildi (0.9). Sıradaki iş: ana sayfa (impeccable), sonra modül test bileşeni (impeccable + emilkowalski). Modül listesi gelene kadar örnek veri kullanılır.
+- Alper: Logo (SVG/PNG), uygulama ekran görüntüleri ve Instagram görsellerini proje klasörüne eklemeli (`public/` veya ayrı bir klasör). Ardından Faz 4 (ön yüz) ve 3 (test motoru) başlar.
 - Alper: Uygulamadan modül listesi ve sorular (0.8, 2.3), hangi formatta olursa.
 - Claude: İstenirse rehber yazısı taslakları (2.5). Bilgiler SHGM kaynağından doğrulanır.

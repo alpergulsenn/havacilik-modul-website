@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Ham veri: soru bankası, uygulama JSON'ları, ekran görüntüleri. Depo herkese açık, bu klasör asla commit edilmez.
+_ham/

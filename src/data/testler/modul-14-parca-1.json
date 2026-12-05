@@ -1,0 +1,201 @@
+{
+ "modul": "14",
+ "parca": 1,
+ "sorular": [
+  {
+   "id": "m14p1-0260a271",
+   "soru": "Pervane sökme işleminde yeniden takılacaksa gövde ve motor flanşı üzerine neden işaret konulur?",
+   "siklar": [
+    "Pala açısının ölçülmesi için",
+    "Cıvata tork değerinin kaydedilmesi için",
+    "Montaj sırasının belirlenmesi için",
+    "Dinamik dengenin bozulmaması için"
+   ],
+   "dogru": 3,
+   "aciklama": "Pervane, dinamik dengesinin korunması için aynı konumda yeniden takılmalıdır; işaretler bu konumun korunmasını sağlar.",
+   "konu": "Pervane Sistemleri"
+  },
+  {
+   "id": "m14p1-0552b8f9",
+   "soru": "Karbon fiber pervaneler yük altında neden verimlilik avantajı sağlar?",
+   "siklar": [
+    "Daha ağırdırlar",
+    "Daha kalın profillere sahiptirler",
+    "Daha az esnerler",
+    "Daha hızlı dönerler"
+   ],
+   "dogru": 2,
+   "aciklama": "Karbon fiber, yük altında karbon veya ahşaba kıyasla daha az esner; bu sayede pala profili tasarlandığı şekli korur ve verimlilik düşmez.",
+   "konu": "Pervane Sistemleri"
+  },
+  {
+   "id": "m14p1-15d8b98a",
+   "soru": "Kamalı milde oluk aşınması 'go/no-go' ölçü aletiyle kontrol edilir; aşınma oluk uzunluğunun yüzde kaçını aşarsa parça değiştirilmelidir?",
+   "siklar": [
+    "%30",
+    "%25",
+    "%10",
+    "%20"
+   ],
+   "dogru": 3,
+   "aciklama": "Go/no-go ölçü aletinin gösterge kısmı oluk uzunluğunun %20'sinden fazlasına giriyorsa krank mili veya göbek aşınmış kabul edilir ve değiştirilir.",
+   "konu": "Pervane Sistemleri"
+  },
+  {
+   "id": "m14p1-034dbf79",
+   "soru": "Merkez kesitinde çapı minimuma inen boruya ne ad verilir?",
+   "siklar": [
+    "Venturi",
+    "Yakınsak kanal (converging duct)",
+    "Boğaz (throat)",
+    "Iraksak kanal (diverging duct)"
+   ],
+   "dogru": 0,
+   "aciklama": "Merkez kesitinde çapı minimuma inen boruya venturi denir; kesit alanının azaldığı geçide yakınsak kanal, genişleyen geçide ıraksak kanal ad verilir.",
+   "konu": "Türbinli Motorlar"
+  },
+  {
+   "id": "m14p1-06543e90",
+   "soru": "Brayton Çevrimi hangi başka adla da anılır?",
+   "siklar": [
+    "Sabit Basınç Çevrimi (Constant Pressure Cycle)",
+    "Sabit Hacim Çevrimi (Constant Volume Cycle)",
+    "Karşıt Çevrim (Reversed Cycle)",
+    "Sabit Sıcaklık Çevrimi (Isothermal Cycle)"
+   ],
+   "dogru": 0,
+   "aciklama": "Brayton Çevrimi, türbin motoru gaz akış özelliklerini açıklayan Basınç/Hacim ilişkisini verir ve Sabit Basınç Çevrimi olarak da adlandırılır.",
+   "konu": "Türbinli Motorlar"
+  },
+  {
+   "id": "m14p1-0adf652e",
+   "soru": "Su buharının kuru havaya göre yoğunluğu yaklaşık kaç kg/m³'tür?",
+   "siklar": [
+    "0,55",
+    "0,75",
+    "1,20",
+    "0,35"
+   ],
+   "dogru": 0,
+   "aciklama": "Su buharı kuru havadan daha düşük yoğunluğa sahiptir (yaklaşık 0,55 kg/m³); bu nedenle nem arttıkça genel hava yoğunluğu ve itme kuvveti azalır.",
+   "konu": "Türbinli Motorlar"
+  },
+  {
+   "id": "m14p1-0ba95596",
+   "soru": "Çift millî motorlarda çalıştırma kolaylığı hangi kompresörün marş motoruyla döndürülmesiyle sağlanır?",
+   "siklar": [
+    "Yüksek basınç (HP) kompresörü",
+    "Alçak basınç (LP) kompresörü",
+    "Fan kanatçıkları",
+    "Türbin çarkı"
+   ],
+   "dogru": 0,
+   "aciklama": "Yalnızca daha küçük yüksek basınç kompresörünün marş motoruyla döndürülmesi yeterli olduğundan çalıştırma kolaylaşır; her milin kendi optimal hızında çalışabilmesi dalgalanma direncini de artırır.",
+   "konu": "Türbinli Motorlar"
+  },
+  {
+   "id": "m14p1-04b7c40d",
+   "soru": "APU'nun ürettiği elektrik gücün gerilim ve frekans değerleri nelerdir?",
+   "siklar": [
+    "230 V AC, 50 Hz",
+    "28 V DC, 400 Hz",
+    "115 V AC, 50 Hz",
+    "115 V AC, 400 Hz"
+   ],
+   "dogru": 3,
+   "aciklama": "APU jeneratörü, uçak elektrik sisteminin standart değerleri olan 115 V AC ve 400 Hz üretir. 50 Hz sivil şebeke frekansına aittir, uçaklarda kullanılmaz.",
+   "konu": "Yardımcı Güç Üniteleri (APU'lar)"
+  },
+  {
+   "id": "m14p1-0a354254",
+   "soru": "Asılı startın çoğunlukla nedeni aşağıdakilerden hangisidir?",
+   "siklar": [
+    "Yanma odasına aşırı zengin yakıt/hava karışımı girmesi",
+    "Egzoz sisteminde tıkanıklık oluşması",
+    "Kompresör kanatlarında buz birikmesi",
+    "Starter gücünün yetersizliği veya starter'ın erken devre dışı kalması"
+   ],
+   "dogru": 3,
+   "aciklama": "Asılı startta starter motoru kendi kendine hızlanmadan devre dışı kaldığı veya yetersiz tork ürettiği için devir yükselmez; zengin karışım sıcak start nedenidir.",
+   "konu": "Yardımcı Güç Üniteleri (APU'lar)"
+  },
+  {
+   "id": "m14p1-1362ebfb",
+   "soru": "APU besleme kanalında bulunabilen vana hangisidir?",
+   "siklar": [
+    "Tahliye vanası (relief valve)",
+    "By-pass vanası (bypass valve)",
+    "Karışım vanası (mixing valve)",
+    "Kelepçe vanası (clamp valve)"
+   ],
+   "dogru": 0,
+   "aciklama": "APU besleme kanalında basınç aşımını önlemek için tahliye vanası (relief valve) bulunabilir; bu vana aşırı basıncı atmosfere tahliye eder.",
+   "konu": "Yardımcı Güç Üniteleri (APU'lar)"
+  },
+  {
+   "id": "m14p1-20adc1d5",
+   "soru": "Ana motorun pnömatik starter'ını çalıştıran bleed havası hangi kaynaklardan sağlanabilir?",
+   "siklar": [
+    "APU, uçağın diğer motorları veya yer ekipmanı",
+    "Sadece yer ekipmanı",
+    "Sadece uçağın diğer motorları ve hidrolik sistem",
+    "Sadece APU"
+   ],
+   "dogru": 0,
+   "aciklama": "Pnömatik start havası APU'dan, çalışır durumdaki diğer motordan veya yer ekipmanından sağlanabilir; kaynak tek değildir.",
+   "konu": "Yardımcı Güç Üniteleri (APU'lar)"
+  },
+  {
+   "id": "m14p1-2b11360f",
+   "soru": "Çalıştırma sırasında asılı start (hung start) tespit edildiğinde nasıl bir işlem uygulanır?",
+   "siklar": [
+    "Motora giden yakıt hemen kesilir",
+    "Starter tekrar devreye alınarak yeniden çalıştırma denemesi yapılır",
+    "Motor durdurulur",
+    "EGT değerleri normale dönene kadar çalıştırma izlenmeye devam edilir"
+   ],
+   "dogru": 2,
+   "aciklama": "Asılı startta devir normal seviyeye ulaşamadığı için motor durdurulur; yakıt kesme işlemi ise sıcak start (hot start) durumunda uygulanır.",
+   "konu": "Yardımcı Güç Üniteleri (APU'lar)"
+  },
+  {
+   "id": "m14p1-0289efda",
+   "soru": "İki zamanlı motorlarda dört temel olayın (emme, sıkıştırma, güç, egzoz) gerçekleştiği krank mili devri sayısı kaçtır?",
+   "siklar": [
+    "Bir tam devir",
+    "İki tam devir",
+    "Üç tam devir",
+    "Yarım devir"
+   ],
+   "dogru": 0,
+   "aciklama": "İki zamanlı motorlarda tüm dört olay pistonun yalnızca iki strokunda ve krank milinin bir tam devrinde tamamlanır; dört zamanlı motorlarda ise iki devir gerekir.",
+   "konu": "Piston Motorlar"
+  },
+  {
+   "id": "m14p1-1234fe12",
+   "soru": "Dizel motorlarda soğuk havada çalıştırmayı kolaylaştırmak için her silindirde kullanılan bileşen hangisidir?",
+   "siklar": [
+    "Basınç regülatör vanası",
+    "Termal sensör",
+    "Ateşleme bujisi (spark plug)",
+    "Kızdırma bujisi (glow plug)"
+   ],
+   "dogru": 3,
+   "aciklama": "Kızdırma bujisi, soğuk havada sıkıştırma sıcaklığının tutuşma noktasına ulaşmaması durumunda yakıtın tutuşmasını sağlar; dizel motorlarda kıvılcım bujisi bulunmaz.",
+   "konu": "Piston Motorlar"
+  },
+  {
+   "id": "m14p1-1a6323fc",
+   "soru": "Pistonun hareket yönünün aşağıdan yukarıya değişim noktasına ne ad verilir?",
+   "siklar": [
+    "Orta Nokta (MC)",
+    "Üst Ölü Nokta (TDC)",
+    "Kritik Basınç Noktası",
+    "Alt Ölü Nokta (BDC)"
+   ],
+   "dogru": 3,
+   "aciklama": "Alt Ölü Nokta, pistonun aşağıdan yukarıya yön değiştirdiği konumdur; Üst Ölü Nokta ise yukarıdan aşağıya geçiş noktasıdır. \"Ölü\" terimi hareketin durduğu ve zıt döngünün başlamak üzere olduğu konumu belirtir.",
+   "konu": "Piston Motorlar"
+  }
+ ]
+}

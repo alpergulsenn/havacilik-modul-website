@@ -1,0 +1,2226 @@
+[
+ {
+  "id": "modul-1",
+  "numara": "1",
+  "ad": "Matematik",
+  "lisanslar": [
+   "B1",
+   "B2"
+  ],
+  "parcalar": [
+   {
+    "no": 1,
+    "ad": "Matematik - 1",
+    "sure": 20,
+    "soruSayisi": 16,
+    "konular": [
+     {
+      "kod": "B1.1",
+      "bolum": "Aritmetik",
+      "ad": "Aritmetik",
+      "soru": 8
+     },
+     {
+      "kod": "B2.1",
+      "bolum": "Cebir",
+      "ad": "Basit Cebirsel İfadeler",
+      "soru": 4
+     },
+     {
+      "kod": "B3.1",
+      "bolum": "Geometri",
+      "ad": "Grafiksel Gösterim",
+      "soru": 4
+     }
+    ]
+   },
+   {
+    "no": 2,
+    "ad": "Matematik - 2",
+    "sure": 25,
+    "soruSayisi": 18,
+    "konular": [
+     {
+      "kod": "B1.1",
+      "bolum": "Denklemler",
+      "ad": "Denklemler",
+      "soru": 11
+     },
+     {
+      "kod": "B2.1",
+      "bolum": "Geometri",
+      "ad": "Basit geometrik yapılar",
+      "soru": 4
+     },
+     {
+      "kod": "B2.2",
+      "bolum": "Geometri",
+      "ad": "Trigonometri",
+      "soru": 3
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "modul-2",
+  "numara": "2",
+  "ad": "Fizik",
+  "lisanslar": [
+   "B1",
+   "B2"
+  ],
+  "parcalar": [
+   {
+    "no": 1,
+    "ad": "Fizik",
+    "sure": 65,
+    "soruSayisi": 52,
+    "konular": [
+     {
+      "kod": "B1.1",
+      "bolum": "Madde",
+      "ad": "Madde",
+      "soru": 5
+     },
+     {
+      "kod": "B2.1",
+      "bolum": "Mekanik",
+      "ad": "Statik",
+      "soru": 7
+     },
+     {
+      "kod": "B2.2",
+      "bolum": "Mekanik",
+      "ad": "Kinetik",
+      "soru": 7
+     },
+     {
+      "kod": "B2.3",
+      "bolum": "Mekanik",
+      "ad": "Dinamik - Kütle, Kuvvet ve Enerji",
+      "soru": 5
+     },
+     {
+      "kod": "B2.4",
+      "bolum": "Mekanik",
+      "ad": "Dinamik - Momentum ve Momentumun Korunumu",
+      "soru": 4
+     },
+     {
+      "kod": "B2.5",
+      "bolum": "Mekanik",
+      "ad": "Akışkanlar Dinamiği - Yerçekimi ve Yoğunluk",
+      "soru": 2
+     },
+     {
+      "kod": "B2.6",
+      "bolum": "Mekanik",
+      "ad": "Akışkanlar Dinamiği - Viskozite; sıvıların sıkıştırılabilirliği; statik, dinamik ve toplam basınç",
+      "soru": 3
+     },
+     {
+      "kod": "B3.1",
+      "bolum": "Termodinamik",
+      "ad": "Sıcaklık",
+      "soru": 2
+     },
+     {
+      "kod": "B3.2",
+      "bolum": "Termodinamik",
+      "ad": "Isı",
+      "soru": 8
+     },
+     {
+      "kod": "B4.1",
+      "bolum": "Optik (Işık)",
+      "ad": "Optik (Işık)",
+      "soru": 5
+     },
+     {
+      "kod": "B5.1",
+      "bolum": "Dalga Hareketi ve Ses",
+      "ad": "Dalga Hareketi ve Ses",
+      "soru": 4
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "modul-3",
+  "numara": "3",
+  "ad": "Elektriksel Esaslar",
+  "lisanslar": [
+   "B1",
+   "B2"
+  ],
+  "parcalar": [
+   {
+    "no": 1,
+    "ad": "Elektriksel Esaslar - 1",
+    "sure": 30,
+    "soruSayisi": 21,
+    "konular": [
+     {
+      "kod": "B1.1",
+      "bolum": "Elektron Teorisi",
+      "ad": "Elektron Teorisi",
+      "soru": 2
+     },
+     {
+      "kod": "B2.1",
+      "bolum": "Statik Elektrik ve İletim",
+      "ad": "Statik Elektrik ve İletim",
+      "soru": 3
+     },
+     {
+      "kod": "B3.1",
+      "bolum": "Elektriksel Terminoloji",
+      "ad": "Elektriksel Terminoloji",
+      "soru": 3
+     },
+     {
+      "kod": "B4.1",
+      "bolum": "Elektrik Üretimi",
+      "ad": "Elektrik Üretimi",
+      "soru": 3
+     },
+     {
+      "kod": "B5.1",
+      "bolum": "DC Elektrik Kaynakları",
+      "ad": "DC Elektrik Kaynakları",
+      "soru": 3
+     },
+     {
+      "kod": "B6.1",
+      "bolum": "DC Devreler",
+      "ad": "DC Devreler",
+      "soru": 2
+     },
+     {
+      "kod": "B7.1",
+      "bolum": "AC Teorisi",
+      "ad": "AC Teorisi",
+      "soru": 5
+     }
+    ]
+   },
+   {
+    "no": 2,
+    "ad": "Elektriksel Esaslar - 2",
+    "sure": 45,
+    "soruSayisi": 35,
+    "konular": [
+     {
+      "kod": "B1.1",
+      "bolum": "Direnç/Rezistans",
+      "ad": "Rezistans",
+      "soru": 3
+     },
+     {
+      "kod": "B1.2",
+      "bolum": "Direnç/Rezistans",
+      "ad": "Dirençler",
+      "soru": 2
+     },
+     {
+      "kod": "B2.1",
+      "bolum": "Güç",
+      "ad": "Güç",
+      "soru": 3
+     },
+     {
+      "kod": "B3.1",
+      "bolum": "Kapasitans/Kapasitör",
+      "ad": "Kapasitans/Kapasitör",
+      "soru": 4
+     },
+     {
+      "kod": "B4.1",
+      "bolum": "Manyetizma",
+      "ad": "Manyetizma Teorisi",
+      "soru": 3
+     },
+     {
+      "kod": "B4.2",
+      "bolum": "Manyetizma",
+      "ad": "Manyetik İtici Kuvvet",
+      "soru": 1
+     },
+     {
+      "kod": "B5.1",
+      "bolum": "İndüktans/İndüktör",
+      "ad": "İndüktans/İndüktör",
+      "soru": 4
+     },
+     {
+      "kod": "B6.1",
+      "bolum": "DC Motor/Jeneratör Teorisi",
+      "ad": "DC Motor/Jeneratör Teorisi",
+      "soru": 3
+     },
+     {
+      "kod": "B7.1",
+      "bolum": "Rezistif (R), Kapasitif (C) ve Endüktif (L) Devreler",
+      "ad": "Rezistif (R), Kapasitif (C) ve Endüktif (L) Devreler",
+      "soru": 3
+     },
+     {
+      "kod": "B8.1",
+      "bolum": "Transformatörler",
+      "ad": "Transformatörler",
+      "soru": 3
+     },
+     {
+      "kod": "B9.1",
+      "bolum": "Filtreler",
+      "ad": "Filtreler",
+      "soru": 1
+     },
+     {
+      "kod": "B10.1",
+      "bolum": "AC Jeneratörler ve Motorlar",
+      "ad": "AC Jeneratörler",
+      "soru": 3
+     },
+     {
+      "kod": "B10.2",
+      "bolum": "AC Jeneratörler ve Motorlar",
+      "ad": "AC Motorlar",
+      "soru": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "modul-4",
+  "numara": "4",
+  "ad": "Elektronik Esaslar",
+  "lisanslar": [
+   "B1",
+   "B2"
+  ],
+  "parcalar": [
+   {
+    "no": 1,
+    "ad": "Elektronik Esaslar - 1",
+    "sure": 30,
+    "soruSayisi": 21,
+    "konular": [
+     {
+      "kod": "B1.1",
+      "bolum": "Diyotlar - Tanımı ve Özellikleri",
+      "ad": "Diyotlar - Tanımı ve Özellikleri",
+      "soru": 8
+     },
+     {
+      "kod": "B1.2",
+      "bolum": "Yarı İletkenler",
+      "ad": "Transistorlar - Tanımı ve Özellikleri",
+      "soru": 4
+     },
+     {
+      "kod": "B1.3",
+      "bolum": "Yarı İletkenler",
+      "ad": "Entegre Devreler - Temel Açıklaması ve Çalışma Prensibi",
+      "soru": 3
+     },
+     {
+      "kod": "B2.1",
+      "bolum": "Baskılı Devre Kartları",
+      "ad": "Baskılı Devre Kartları",
+      "soru": 3
+     },
+     {
+      "kod": "B3.1",
+      "bolum": "Servomekanizmalar",
+      "ad": "(a) Prensipler",
+      "soru": 3
+     }
+    ]
+   },
+   {
+    "no": 2,
+    "ad": "Elektronik Esaslar - 2",
+    "sure": 30,
+    "soruSayisi": 21,
+    "konular": [
+     {
+      "kod": "B1.1",
+      "bolum": "Diyotlar - Çalışması ve İşlevi",
+      "ad": "Diyotlar - Çalışması ve İşlevi",
+      "soru": 7
+     },
+     {
+      "kod": "B1.2",
+      "bolum": "Yarı İletkenler",
+      "ad": "Transistorlar - Filtreler",
+      "soru": 7
+     },
+     {
+      "kod": "B1.3",
+      "bolum": "Yarı İletkenler",
+      "ad": "Entegre Devreler - Tanımı ve Çalışma Prensibi",
+      "soru": 4
+     },
+     {
+      "kod": "B2.1",
+      "bolum": "Servomekanizmalar",
+      "ad": "Yapısı, Çalışma Prensibi ve Kullanımı",
+      "soru": 3
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "modul-5",
+  "numara": "5",
+  "ad": "Dijital Teknikler/Elektronik Alet Sistemleri",
+  "lisanslar": [
+   "B1",
+   "B2"
+  ],
+  "parcalar": [
+   {
+    "no": 1,
+    "ad": "Dijital Teknikler/Elektronik Alet Sistemleri - 1",
+    "sure": 45,
+    "soruSayisi": 33,
+    "konular": [
+     {
+      "kod": "B1.1",
+      "bolum": "Elektronik Alet Sistemleri",
+      "ad": "Elektronik Alet Sistemleri",
+      "soru": 5
+     },
+     {
+      "kod": "B2.1",
+      "bolum": "Temel Bilgisayar Yapısı",
+      "ad": "(a) Bilgisayar Terminolojisi ve Teknolojisi",
+      "soru": 2
+     },
+     {
+      "kod": "B3.1",
+      "bolum": "Elektronik Ekranlar",
+      "ad": "Elektronik Ekranlar",
+      "soru": 3
+     },
+     {
+      "kod": "B4.1",
+      "bolum": "Elektrostatik Hassas Cihazlar",
+      "ad": "Elektrostatik Hassas Cihazlar",
+      "soru": 2
+     },
+     {
+      "kod": "B5.1",
+      "bolum": "Yazılım Yönetim Kontrolü",
+      "ad": "Yazılım Yönetim Kontrolü",
+      "soru": 5
+     },
+     {
+      "kod": "B6.1",
+      "bolum": "Elektromanyetik Çevre",
+      "ad": "Elektromanyetik Çevre",
+      "soru": 3
+     },
+     {
+      "kod": "B7.1",
+      "bolum": "Tipik Elektronik/Dijital Hava Aracı Sistemleri",
+      "ad": "Tipik Elektronik/Dijital Hava Aracı Sistemleri",
+      "soru": 13
+     }
+    ]
+   },
+   {
+    "no": 2,
+    "ad": "Dijital Teknikler/Elektronik Alet Sistemleri - 2",
+    "sure": 30,
+    "soruSayisi": 21,
+    "konular": [
+     {
+      "kod": "B1.1",
+      "bolum": "Numaralandırma Sistemleri",
+      "ad": "Numaralandırma Sistemleri",
+      "soru": 5
+     },
+     {
+      "kod": "B2.1",
+      "bolum": "Veri Dönüştürme",
+      "ad": "Veri Dönüştürme",
+      "soru": 4
+     },
+     {
+      "kod": "B3.1",
+      "bolum": "Veri Yolları",
+      "ad": "Veri Yolları",
+      "soru": 5
+     },
+     {
+      "kod": "B4.1",
+      "bolum": "Mantık Devreleri",
+      "ad": "Tanımlama ve Uygulamalar",
+      "soru": 4
+     },
+     {
+      "kod": "B5.1",
+      "bolum": "Fiber Optik",
+      "ad": "Fiber Optik",
+      "soru": 3
+     }
+    ]
+   },
+   {
+    "no": 3,
+    "ad": "Dijital Teknikler/Elektronik Alet Sistemleri - 3",
+    "sure": 30,
+    "soruSayisi": 23,
+    "konular": [
+     {
+      "kod": "B1.1",
+      "bolum": "Mantık Devreleri",
+      "ad": "(b) Mantık Diyagramlarının Yorumlanması",
+      "soru": 4
+     },
+     {
+      "kod": "B2.1",
+      "bolum": "Temel Bilgisayar Yapısı",
+      "ad": "(b) Bilgisayar Kullanımı",
+      "soru": 6
+     },
+     {
+      "kod": "B3.1",
+      "bolum": "Mikro işlemciler",
+      "ad": "Mikro işlemciler",
+      "soru": 4
+     },
+     {
+      "kod": "B4.1",
+      "bolum": "Entegre Devreler",
+      "ad": "Entegre Devreler",
+      "soru": 5
+     },
+     {
+      "kod": "B5.1",
+      "bolum": "Çoklama",
+      "ad": "Çoklama",
+      "soru": 4
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "modul-6",
+  "numara": "6",
+  "ad": "Malzeme ve Donanım",
+  "lisanslar": [
+   "B1",
+   "B2"
+  ],
+  "parcalar": [
+   {
+    "no": 1,
+    "ad": "Malzeme ve Donanım - 1",
+    "sure": 90,
+    "soruSayisi": 68,
+    "konular": [
+     {
+      "kod": "B1.1",
+      "bolum": "Hava Aracı Malzemeleri – (Demirli)",
+      "ad": "(a) Hava Araçlarında Kullanılan Alaşımlı Çelikler",
+      "soru": 3
+     },
+     {
+      "kod": "B2.1",
+      "bolum": "Hava Aracı Malzemeleri – (Demir Dışı)",
+      "ad": "(a) Özellikleri",
+      "soru": 4
+     },
+     {
+      "kod": "B3.1",
+      "bolum": "Hava aracı malzemeleri – kompozit ve metal olmayan malzemeler",
+      "ad": "Kompozit ve Metal Olmayan Malzemeler- Özellikleri",
+      "soru": 4
+     },
+     {
+      "kod": "B3.2",
+      "bolum": "Hava aracı malzemeleri – kompozit ve metal olmayan malzemeler",
+      "ad": "Kompozit ve Metal Olmayan Malzemelerde Kusurların Tespiti",
+      "soru": 4
+     },
+     {
+      "kod": "B3.3",
+      "bolum": "Hava aracı malzemeleri – kompozit ve metal olmayan malzemeler",
+      "ad": "Ahşap Yapılar",
+      "soru": 4
+     },
+     {
+      "kod": "B4.1",
+      "bolum": "Korozyon",
+      "ad": "(a) Kimyasal esaslar",
+      "soru": 3
+     },
+     {
+      "kod": "B4.2",
+      "bolum": "Korozyon",
+      "ad": "(b) Korozyon türleri",
+      "soru": 4
+     },
+     {
+      "kod": "B5.1",
+      "bolum": "Bağlama/Bağlantı Elemanları",
+      "ad": "Vida dişleri",
+      "soru": 4
+     },
+     {
+      "kod": "B5.2",
+      "bolum": "Bağlama/Bağlantı Elemanları",
+      "ad": "Cıvatalar, Saplamalar ve Vidalar",
+      "soru": 6
+     },
+     {
+      "kod": "B5.3",
+      "bolum": "Bağlama/Bağlantı Elemanları",
+      "ad": "Kilitleme cihazları",
+      "soru": 2
+     },
+     {
+      "kod": "B5.4",
+      "bolum": "Bağlama/Bağlantı Elemanları",
+      "ad": "Hava aracı perçinleri",
+      "soru": 3
+     },
+     {
+      "kod": "B6.1",
+      "bolum": "Borular ve Bağlantılar",
+      "ad": "(a) Tanımlama",
+      "soru": 1
+     },
+     {
+      "kod": "B6.2",
+      "bolum": "Borular ve Bağlantılar",
+      "ad": "(b) Standart bağlantı elemanları",
+      "soru": 2
+     },
+     {
+      "kod": "B7.1",
+      "bolum": "Yataklar",
+      "ad": "Yataklar",
+      "soru": 4
+     },
+     {
+      "kod": "B8.1",
+      "bolum": "Transmisyonlar",
+      "ad": "Transmisyonlar",
+      "soru": 4
+     },
+     {
+      "kod": "B9.1",
+      "bolum": "Kumanda Kabloları",
+      "ad": "Kumanda Kabloları",
+      "soru": 5
+     },
+     {
+      "kod": "B10.1",
+      "bolum": "Elektrik Kabloları ve Konnektörler",
+      "ad": "Elektrik Kabloları ve Konnektörler",
+      "soru": 11
+     }
+    ]
+   },
+   {
+    "no": 2,
+    "ad": "Malzeme ve Donanım - 2",
+    "sure": 20,
+    "soruSayisi": 16,
+    "konular": [
+     {
+      "kod": "B1.1",
+      "bolum": "Hava Aracı Malzemeleri – (Demirli)",
+      "ad": "(b) Demirli Malzemelerin Test Edilmesi",
+      "soru": 2
+     },
+     {
+      "kod": "B1.2",
+      "bolum": "Hava Aracı Malzemeleri – (Demirli)",
+      "ad": "(c) Onarım ve Muayene Prosedürleri (Demirli)",
+      "soru": 2
+     },
+     {
+      "kod": "B2.1",
+      "bolum": "Hava Aracı Malzemeleri – (Demir Dışı)",
+      "ad": "(b) Demir Dışı Malzemelerin Test Edilmesi",
+      "soru": 3
+     },
+     {
+      "kod": "B2.2",
+      "bolum": "Hava Aracı Malzemeleri – (Demir Dışı)",
+      "ad": "(c) Onarım ve Muayene Prosedürleri (Demir Dışı)",
+      "soru": 2
+     },
+     {
+      "kod": "B3.1",
+      "bolum": "Hava aracı malzemeleri – kompozit ve metal olmayan malzemeler",
+      "ad": "(c) Onarım ve muayene prosedürleri",
+      "soru": 2
+     },
+     {
+      "kod": "B3.2",
+      "bolum": "Hava aracı malzemeleri – kompozit ve metal olmayan malzemeler",
+      "ad": "Kumaş kaplama",
+      "soru": 4
+     },
+     {
+      "kod": "B4.1",
+      "bolum": "Yaylar",
+      "ad": "Yaylar",
+      "soru": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "modul-7",
+  "numara": "7",
+  "ad": "Bakım Uygulamaları",
+  "lisanslar": [
+   "B1",
+   "B2"
+  ],
+  "parcalar": [
+   {
+    "no": 1,
+    "ad": "Bakım Uygulamaları - 1",
+    "sure": 80,
+    "soruSayisi": 64,
+    "konular": [
+     {
+      "kod": "B1.1",
+      "bolum": "Emniyet önlemleri – hava aracı ve atölye",
+      "ad": "Emniyet önlemleri – hava aracı ve atölye",
+      "soru": 4
+     },
+     {
+      "kod": "B2.1",
+      "bolum": "Atölye Uygulamaları",
+      "ad": "Atölye Uygulamaları",
+      "soru": 4
+     },
+     {
+      "kod": "B3.1",
+      "bolum": "Aletler / Takımlar",
+      "ad": "Aletler / Takımlar",
+      "soru": 6
+     },
+     {
+      "kod": "B4.1",
+      "bolum": "Mühendislik çizimleri, diyagramlar ve standartlar",
+      "ad": "Mühendislik çizimleri, diyagramlar ve standartlar",
+      "soru": 6
+     },
+     {
+      "kod": "B5.1",
+      "bolum": "Uyumlar ve Açıklıklar",
+      "ad": "Uyumlar ve Açıklıklar",
+      "soru": 5
+     },
+     {
+      "kod": "B6.1",
+      "bolum": "Elektrik kablolama bağlantı sistemi (EWIS)",
+      "ad": "Elektrik kablolama bağlantı sistemi (EWIS)",
+      "soru": 8
+     },
+     {
+      "kod": "B7.1",
+      "bolum": "Malzemenin İşlenmesi",
+      "ad": "Eklemeli üretim",
+      "soru": 4
+     },
+     {
+      "kod": "B8.1",
+      "bolum": "Hava aracı ağırlık ve denge",
+      "ad": "(a) Ağırlık merkezi hesaplama",
+      "soru": 2
+     },
+     {
+      "kod": "B9.1",
+      "bolum": "Hava aracının elleçlenmesi (handling) ve depolanması",
+      "ad": "Hava aracının elleçlenmesi (handling) ve depolanması",
+      "soru": 7
+     },
+     {
+      "kod": "B10.1",
+      "bolum": "Sökme, muayene, onarım ve montaj teknikleri",
+      "ad": "(a) Kusur türleri ve görsel muayene teknikleri",
+      "soru": 2
+     },
+     {
+      "kod": "B10.2",
+      "bolum": "Sökme, muayene, onarım ve montaj teknikleri",
+      "ad": "(c) Tahribatsız muayene teknikleri",
+      "soru": 1
+     },
+     {
+      "kod": "B10.3",
+      "bolum": "Sökme, muayene, onarım ve montaj teknikleri",
+      "ad": "(d) Sökme ve yeniden montaj teknikleri",
+      "soru": 2
+     },
+     {
+      "kod": "B10.4",
+      "bolum": "Sökme, muayene, onarım ve montaj teknikleri",
+      "ad": "(e) Arıza giderme teknikleri",
+      "soru": 1
+     },
+     {
+      "kod": "B11.1",
+      "bolum": "Olağan dışı olaylar",
+      "ad": "(a) Yıldırım çarpması ve HIRF maruziyeti sonrası muayeneler",
+      "soru": 2
+     },
+     {
+      "kod": "B12.1",
+      "bolum": "Bakım Prosedürleri - Dokümantasyon ve İletişim",
+      "ad": "Bakım Prosedürleri",
+      "soru": 6
+     },
+     {
+      "kod": "B12.2",
+      "bolum": "Bakım Prosedürleri - Dokümantasyon ve İletişim",
+      "ad": "Dokümantasyon ve İletişim",
+      "soru": 4
+     }
+    ]
+   },
+   {
+    "no": 2,
+    "ad": "Bakım Uygulamaları - 2",
+    "sure": 40,
+    "soruSayisi": 29,
+    "konular": [
+     {
+      "kod": "B1.1",
+      "bolum": "Perçinleme",
+      "ad": "Perçinleme",
+      "soru": 4
+     },
+     {
+      "kod": "B2.1",
+      "bolum": "Borular ve Hortumlar",
+      "ad": "Borular ve Hortumlar",
+      "soru": 4
+     },
+     {
+      "kod": "B3.1",
+      "bolum": "Yaylar",
+      "ad": "Yaylar",
+      "soru": 1
+     },
+     {
+      "kod": "B4.1",
+      "bolum": "Yataklar",
+      "ad": "Yataklar",
+      "soru": 4
+     },
+     {
+      "kod": "B5.1",
+      "bolum": "Transmisyonlar / Aktarımlar",
+      "ad": "Transmisyonlar / Aktarımlar",
+      "soru": 3
+     },
+     {
+      "kod": "B6.1",
+      "bolum": "Kontrol Kabloları",
+      "ad": "Kontrol Kabloları",
+      "soru": 4
+     },
+     {
+      "kod": "B7.1",
+      "bolum": "Malzemenin İşlenmesi",
+      "ad": "Sac/Metal Levha",
+      "soru": 2
+     },
+     {
+      "kod": "B7.2",
+      "bolum": "Malzemenin İşlenmesi",
+      "ad": "Kompozit ve Metal Olmayan",
+      "soru": 2
+     },
+     {
+      "kod": "B8.1",
+      "bolum": "Hava Aracı Ağırlık ve Denge",
+      "ad": "Hava aracının tartılması",
+      "soru": 1
+     },
+     {
+      "kod": "B9.1",
+      "bolum": "Sökme, Muayene, Onarım ve Montaj Teknikleri",
+      "ad": "(b) Genel onarım yöntemleri – yapısal onarım el kitabı",
+      "soru": 2
+     },
+     {
+      "kod": "B10.1",
+      "bolum": "Olağan Dışı Olaylar",
+      "ad": "(b) Sert inişler ve türbülanslı uçuş gibi anormal olaylar sonrası muayeneler",
+      "soru": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "modul-8",
+  "numara": "8",
+  "ad": "Temel Aerodinamik",
+  "lisanslar": [
+   "B1",
+   "B2"
+  ],
+  "parcalar": [
+   {
+    "no": 1,
+    "ad": "Temel Aerodinamik",
+    "sure": 30,
+    "soruSayisi": 20,
+    "konular": [
+     {
+      "kod": "B1.1",
+      "bolum": "Atmosfer Fiziği",
+      "ad": "Atmosfer Fiziği",
+      "soru": 2
+     },
+     {
+      "kod": "B2.1",
+      "bolum": "Aerodinamik",
+      "ad": "Aerodinamik",
+      "soru": 2
+     },
+     {
+      "kod": "B2.2",
+      "bolum": "Aerodinamik",
+      "ad": "Bernoulli İlkesi ve Ses Altı Akış",
+      "soru": 2
+     },
+     {
+      "kod": "B2.3",
+      "bolum": "Aerodinamik",
+      "ad": "Terimler",
+      "soru": 1
+     },
+     {
+      "kod": "B2.4",
+      "bolum": "Aerodinamik",
+      "ad": "İtki, Ağırlık ve Aerodinamik Bileşke Kuvvet",
+      "soru": 1
+     },
+     {
+      "kod": "B2.5",
+      "bolum": "Aerodinamik",
+      "ad": "Kaldırma ve Sürüklemenin Oluşumu: Hücum Açısı, Sürükleme Katsayısı, Kutup Eğrisi, Stall",
+      "soru": 2
+     },
+     {
+      "kod": "B2.6",
+      "bolum": "Aerodinamik",
+      "ad": "Kanat Profili Kirlenmesi: Buz, Kar ve Kırağı",
+      "soru": 1
+     },
+     {
+      "kod": "B3.1",
+      "bolum": "Uçuş Teorisi",
+      "ad": "Uçuş Teorisi",
+      "soru": 2
+     },
+     {
+      "kod": "B3.2",
+      "bolum": "Uçuş Teorisi",
+      "ad": "Süzülme Oranı",
+      "soru": 1
+     },
+     {
+      "kod": "B3.3",
+      "bolum": "Uçuş Teorisi",
+      "ad": "Sabit Durum Uçuşları ve Performans",
+      "soru": 1
+     },
+     {
+      "kod": "B3.4",
+      "bolum": "Uçuş Teorisi",
+      "ad": "Dönüş Teorisi",
+      "soru": 1
+     },
+     {
+      "kod": "B3.5",
+      "bolum": "Uçuş Teorisi",
+      "ad": "Yük Faktörünün Etkisi: Stall, Uçuş Zarfı ve Yapısal Sınırlamalar",
+      "soru": 1
+     },
+     {
+      "kod": "B3.6",
+      "bolum": "Uçuş Teorisi",
+      "ad": "Kaldırma Artırma",
+      "soru": 1
+     },
+     {
+      "kod": "B4.1",
+      "bolum": "Uçuş Kararlılığı ve Dinamiği",
+      "ad": "Yüksek Hızlı Uçuş",
+      "soru": 2
+     },
+     {
+      "kod": "B5.1",
+      "bolum": "Uçuş Kararlılığı ve Dinamiği",
+      "ad": "Uçuş Kararlılığı ve Dinamiği",
+      "soru": 0
+     },
+     {
+      "kod": "B5.2",
+      "bolum": "Uçuş Kararlılığı ve Dinamiği",
+      "ad": "Uçuşta Kontrol ve Uçuş Kontrol Yüzeyleri",
+      "soru": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "modul-9",
+  "numara": "9",
+  "ad": "İnsan Faktörleri",
+  "lisanslar": [
+   "B1",
+   "B2"
+  ],
+  "parcalar": [
+   {
+    "no": 1,
+    "ad": "İnsan Faktörleri",
+    "sure": 35,
+    "soruSayisi": 35,
+    "konular": [
+     {
+      "kod": "B1.1",
+      "bolum": "İnsan Faktörlerini Dikkate Alma Gereği",
+      "ad": "İnsan Faktörlerini Dikkate Alma Gereği",
+      "soru": 1
+     },
+     {
+      "kod": "B1.2",
+      "bolum": "Genel",
+      "ad": "İnsan Faktörüne / İnsan Hatasına Bağlı Olay ve Kazalar",
+      "soru": 3
+     },
+     {
+      "kod": "B2.1",
+      "bolum": "İnsan Performansı ve Sınırlılıkları",
+      "ad": "Görme",
+      "soru": 2
+     },
+     {
+      "kod": "B2.2",
+      "bolum": "İnsan Performansı ve Sınırlılıkları",
+      "ad": "İşitme ve Bilgi İşleme",
+      "soru": 1
+     },
+     {
+      "kod": "B2.3",
+      "bolum": "İnsan Performansı ve Sınırlılıkları",
+      "ad": "Dikkat ve Algı, Hafıza ve Klostrofobi, Fiziksel Erişim ve Yükseklik Korkusu",
+      "soru": 2
+     },
+     {
+      "kod": "B3.1",
+      "bolum": "Sosyal Psikoloji",
+      "ad": "Sorumluluk: Bireysel ve Grup",
+      "soru": 1
+     },
+     {
+      "kod": "B3.2",
+      "bolum": "Sosyal Psikoloji",
+      "ad": "Motivasyon, Motivasyon Kaybı ve Akran Baskısı",
+      "soru": 2
+     },
+     {
+      "kod": "B3.3",
+      "bolum": "Sosyal Psikoloji",
+      "ad": "Kültür Sorunları",
+      "soru": 1
+     },
+     {
+      "kod": "B3.4",
+      "bolum": "Sosyal Psikoloji",
+      "ad": "Ekip Çalışması",
+      "soru": 1
+     },
+     {
+      "kod": "B3.5",
+      "bolum": "Sosyal Psikoloji",
+      "ad": "Yönetim, Gözetim ve Liderlik",
+      "soru": 1
+     },
+     {
+      "kod": "B4.1",
+      "bolum": "İnsan Performansını Etkileyen Faktörler",
+      "ad": "Zindelik ve Sağlık",
+      "soru": 1
+     },
+     {
+      "kod": "B4.2",
+      "bolum": "İnsan Performansını Etkileyen Faktörler",
+      "ad": "Evsel ve İşle İlgili Stres",
+      "soru": 1
+     },
+     {
+      "kod": "B4.3",
+      "bolum": "İnsan Performansını Etkileyen Faktörler",
+      "ad": "Zaman Baskısı ve Son Teslim Tarihleri",
+      "soru": 0
+     },
+     {
+      "kod": "B4.4",
+      "bolum": "İnsan Performansını Etkileyen Faktörler",
+      "ad": "İş Yükü - Aşırı Yük ve Düşük Yük",
+      "soru": 1
+     },
+     {
+      "kod": "B4.5",
+      "bolum": "İnsan Performansını Etkileyen Faktörler",
+      "ad": "Uyku, Yorgunluk ve Vardiyalı Çalışma",
+      "soru": 2
+     },
+     {
+      "kod": "B4.6",
+      "bolum": "İnsan Performansını Etkileyen Faktörler",
+      "ad": "Alkol, İlaç ve Uyuşturucu Kötüye Kullanımı",
+      "soru": 1
+     },
+     {
+      "kod": "B5.1",
+      "bolum": "Fiziksel Ortam",
+      "ad": "Gürültü ve Dumanlar",
+      "soru": 0
+     },
+     {
+      "kod": "B5.2",
+      "bolum": "Fiziksel Ortam",
+      "ad": "Aydınlatma",
+      "soru": 0
+     },
+     {
+      "kod": "B5.3",
+      "bolum": "Fiziksel Ortam",
+      "ad": "İklim, Sıcaklık, Hareket, Titreşim ve Çalışma Ortamı",
+      "soru": 1
+     },
+     {
+      "kod": "B6.1",
+      "bolum": "Görevler",
+      "ad": "Fiziksel İş",
+      "soru": 1
+     },
+     {
+      "kod": "B6.2",
+      "bolum": "Görevler",
+      "ad": "Tekrarlayan Görevler, Görsel Muayene ve Karmaşık Sistemler",
+      "soru": 1
+     },
+     {
+      "kod": "B7.1",
+      "bolum": "İletişim",
+      "ad": "Ekipler İçinde ve Ekipler Arasında",
+      "soru": 1
+     },
+     {
+      "kod": "B7.2",
+      "bolum": "İletişim",
+      "ad": "İş Kaydı Tutma, Kayıt, Güncel Kalma, Yeterliliğin Sürdürülmesi ve Bilginin Yayılması",
+      "soru": 1
+     },
+     {
+      "kod": "B8.1",
+      "bolum": "İnsan Hatası",
+      "ad": "Hata Modelleri ve Teorileri",
+      "soru": 3
+     },
+     {
+      "kod": "B8.2",
+      "bolum": "İnsan Hatası",
+      "ad": "Bakım Görevlerinde Hata Türleri",
+      "soru": 1
+     },
+     {
+      "kod": "B8.3",
+      "bolum": "İnsan Hatası",
+      "ad": "Hataların Sonuçları (Kazalar)",
+      "soru": 0
+     },
+     {
+      "kod": "B8.4",
+      "bolum": "İnsan Hatası",
+      "ad": "Hataları Önleme ve Yönetme",
+      "soru": 2
+     },
+     {
+      "kod": "B9.1",
+      "bolum": "İşyeri Tehlikeleri",
+      "ad": "İşyeri Tehlikeleri, Tehlikeleri Tanıma ve Önleme",
+      "soru": 1
+     },
+     {
+      "kod": "B9.2",
+      "bolum": "İşyeri Tehlikeleri",
+      "ad": "Acil Durumlarla Başa Çıkma",
+      "soru": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "modul-10",
+  "numara": "10",
+  "ad": "Havacılık Mevzuatı",
+  "lisanslar": [
+   "B1",
+   "B2"
+  ],
+  "parcalar": [
+   {
+    "no": 1,
+    "ad": "Havacılık Mevzuatı",
+    "sure": 55,
+    "soruSayisi": 44,
+    "konular": [
+     {
+      "kod": "B1.1",
+      "bolum": "Düzenleyici Çerçeve",
+      "ad": "Düzenleyici çerçeve",
+      "soru": 5
+     },
+     {
+      "kod": "B2.1",
+      "bolum": "Onaylayıcı Personel - Bakım",
+      "ad": "SHT-66 Onaylayıcı Personel",
+      "soru": 4
+     },
+     {
+      "kod": "B2.2",
+      "bolum": "Onaylayıcı Personel - Bakım",
+      "ad": "Bağımsız Onaylayıcı Personel",
+      "soru": 1
+     },
+     {
+      "kod": "B3.1",
+      "bolum": "Onaylanmış Bakım Kuruluşları",
+      "ad": "SHT-145 Onaylı Bakım Kuruluşları",
+      "soru": 4
+     },
+     {
+      "kod": "B3.2",
+      "bolum": "Onaylanmış Bakım Kuruluşları",
+      "ad": "PART-ML",
+      "soru": 1
+     },
+     {
+      "kod": "B4.1",
+      "bolum": "Hava Operasyonları",
+      "ad": "Hava Operasyonları",
+      "soru": 6
+     },
+     {
+      "kod": "B5.1",
+      "bolum": "Hava Aracı, Parça ve Cihaz Sertifikasyonu",
+      "ad": "Hava Aracı, Parça ve Cihaz Sertifikasyonu",
+      "soru": 7
+     },
+     {
+      "kod": "B6.1",
+      "bolum": "Sürekli Uçuşa Elverişlilik",
+      "ad": "Sürekli Uçuşa Elverişlilik",
+      "soru": 4
+     },
+     {
+      "kod": "B7.1",
+      "bolum": "Geçerli Ulusal ve Uluslararası Gereklilikler",
+      "ad": "Sürekli Uçuşa Elverişlilik Bakım Programları ve Dokümanları",
+      "soru": 4
+     },
+     {
+      "kod": "B8.1",
+      "bolum": "Sürekli Uçuşa Elverişlilikte Denetim İlkeleri",
+      "ad": "Sürekli Uçuşa Elverişlilikte Denetim İlkeleri",
+      "soru": 3
+     },
+     {
+      "kod": "B9.1",
+      "bolum": "Hava Aracı Bakımında Siber Güvenlik İlkeleri",
+      "ad": "Havacılık Bakımında Siber Güvenlik",
+      "soru": 4
+     },
+     {
+      "kod": "B9.2",
+      "bolum": "Hava Aracı Bakımında Siber Güvenlik İlkeleri",
+      "ad": "SHT-SİBER Talimatı",
+      "soru": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "modul-11",
+  "numara": "11",
+  "ad": "Türbin Motorlu Uçaklar Aerodinamiği, Yapı ve Sistemleri",
+  "lisanslar": [
+   "B1"
+  ],
+  "parcalar": [
+   {
+    "no": 1,
+    "ad": "Türbin Motorlu Uçaklar Aerodinamiği, Yapı ve Sistemleri - 1",
+    "sure": 125,
+    "soruSayisi": 98,
+    "konular": [
+     {
+      "kod": "B1.1",
+      "bolum": "Uçuş Teorisi",
+      "ad": "(a) Uçak Aerodinamiği ve Uçuş Kumandaları",
+      "soru": 2
+     },
+     {
+      "kod": "B1.2",
+      "bolum": "Uçuş Teorisi",
+      "ad": "(b) Uçak, diğer aerodinamik cihazlar",
+      "soru": 2
+     },
+     {
+      "kod": "B2.1",
+      "bolum": "Uçak Gövde Yapıları (ATA 51)",
+      "ad": "(a) Genel Kavramlar",
+      "soru": 4
+     },
+     {
+      "kod": "B2.2",
+      "bolum": "Uçak Gövde Yapıları (ATA 51)",
+      "ad": "(b) Yapısal Mukavemet için Uçuşa Elverişlilik Gereklilikleri",
+      "soru": 3
+     },
+     {
+      "kod": "B2.3",
+      "bolum": "Uçak Gövde Yapıları (ATA 51)",
+      "ad": "(c) Yapım Yöntemleri",
+      "soru": 3
+     },
+     {
+      "kod": "B3.1",
+      "bolum": "Uçak Gövde Yapıları — Uçaklar",
+      "ad": "Gövde, Kapılar ve Pencereler (ATA 52/53/56) - (a) Yapım Prensipleri",
+      "soru": 2
+     },
+     {
+      "kod": "B3.2",
+      "bolum": "Uçak Gövde Yapıları — Uçaklar",
+      "ad": "Gövde, Kapılar ve Pencereler (ATA 52/53/56) - (b) Havadan çekme cihazları",
+      "soru": 1
+     },
+     {
+      "kod": "B3.3",
+      "bolum": "Uçak Gövde Yapıları — Uçaklar",
+      "ad": "Kanatlar (ATA 57)",
+      "soru": 3
+     },
+     {
+      "kod": "B3.4",
+      "bolum": "Uçak Gövde Yapıları — Uçaklar",
+      "ad": "Stabilizatörler (ATA 55)",
+      "soru": 2
+     },
+     {
+      "kod": "B3.5",
+      "bolum": "Uçak Gövde Yapıları — Uçaklar",
+      "ad": "Uçuş Kontrol Yüzeyleri (ATA 55/57)",
+      "soru": 2
+     },
+     {
+      "kod": "B3.6",
+      "bolum": "Uçak Gövde Yapıları — Uçaklar",
+      "ad": "Naseller/Paylonlar (ATA 54)",
+      "soru": 2
+     },
+     {
+      "kod": "B4.1",
+      "bolum": "İklimlendirme ve Kabin Basınçlandırma (ATA 21)",
+      "ad": "(e) Isıtma ve havalandırma sistemleri",
+      "soru": 2
+     },
+     {
+      "kod": "B5.1",
+      "bolum": "Gösterge / Aviyonik Sistemler",
+      "ad": "Gösterge Sistemleri (ATA 31)",
+      "soru": 4
+     },
+     {
+      "kod": "B5.2",
+      "bolum": "Gösterge / Aviyonik Sistemler",
+      "ad": "Aviyonik Sistemler",
+      "soru": 5
+     },
+     {
+      "kod": "B6.1",
+      "bolum": "Elektrik Gücü (ATA 24)",
+      "ad": "Elektrik Gücü (ATA 24)",
+      "soru": 5
+     },
+     {
+      "kod": "B7.1",
+      "bolum": "Kabin Ekipmanları ve Mefruşat (ATA 25)",
+      "ad": "(a) Acil durum ekipmanı",
+      "soru": 4
+     },
+     {
+      "kod": "B8.1",
+      "bolum": "Yangından Korunma (ATA 26)",
+      "ad": "(b) Taşınabilir yangın söndürücü",
+      "soru": 1
+     },
+     {
+      "kod": "B9.1",
+      "bolum": "Uçuş Kumandaları (ATA 27)",
+      "ad": "(a) Birincil ve ikincil uçuş kontrolleri",
+      "soru": 4
+     },
+     {
+      "kod": "B9.2",
+      "bolum": "Uçuş Kumandaları (ATA 27)",
+      "ad": "(d) Balans ve kumanda ayarı",
+      "soru": 3
+     },
+     {
+      "kod": "B10.1",
+      "bolum": "Yakıt Sistemleri (ATA 28, ATA 47)",
+      "ad": "(a) Sistem Yerleşimleri",
+      "soru": 3
+     },
+     {
+      "kod": "B10.2",
+      "bolum": "Yakıt Sistemleri (ATA 28, ATA 47)",
+      "ad": "(b) Yakıt Yönetimi/İşlemleri",
+      "soru": 2
+     },
+     {
+      "kod": "B10.3",
+      "bolum": "Yakıt Sistemleri (ATA 28, ATA 47)",
+      "ad": "(c) Gösterge ve uyarılar",
+      "soru": 2
+     },
+     {
+      "kod": "B11.1",
+      "bolum": "Hidrolik Güç (ATA 29)",
+      "ad": "(a) Sistem açıklaması",
+      "soru": 3
+     },
+     {
+      "kod": "B11.2",
+      "bolum": "Hidrolik Güç (ATA 29)",
+      "ad": "(b) Sistem çalışması (1)",
+      "soru": 3
+     },
+     {
+      "kod": "B12.1",
+      "bolum": "Buz ve Yağmurdan Koruma (ATA 30)",
+      "ad": "(a) İlkeler",
+      "soru": 2
+     },
+     {
+      "kod": "B12.2",
+      "bolum": "Buz ve Yağmurdan Koruma (ATA 30)",
+      "ad": "(b) Buzlanmayı giderici sistemler",
+      "soru": 2
+     },
+     {
+      "kod": "B12.3",
+      "bolum": "Buz ve Yağmurdan Koruma (ATA 30)",
+      "ad": "(d) Silecek sistemleri",
+      "soru": 2
+     },
+     {
+      "kod": "B13.1",
+      "bolum": "İniş Takımları (ATA 32)",
+      "ad": "(a) Tanımı",
+      "soru": 4
+     },
+     {
+      "kod": "B13.2",
+      "bolum": "İniş Takımları (ATA 32)",
+      "ad": "(b) Sistem çalışması",
+      "soru": 4
+     },
+     {
+      "kod": "B13.3",
+      "bolum": "İniş Takımları (ATA 32)",
+      "ad": "(d) Kuyruk Koruması",
+      "soru": 1
+     },
+     {
+      "kod": "B14.1",
+      "bolum": "Işıklar (ATA 33)",
+      "ad": "Işıklar (ATA 33)",
+      "soru": 3
+     },
+     {
+      "kod": "B15.1",
+      "bolum": "Oksijen (ATA 35)",
+      "ad": "Oksijen (ATA 35)",
+      "soru": 4
+     },
+     {
+      "kod": "B16.1",
+      "bolum": "Pnömatik/Vakum (ATA36)",
+      "ad": "(a) Sistemler",
+      "soru": 3
+     },
+     {
+      "kod": "B16.2",
+      "bolum": "Pnömatik/Vakum (ATA36)",
+      "ad": "(b) Pompalar",
+      "soru": 3
+     },
+     {
+      "kod": "B17.1",
+      "bolum": "Su/Atık (ATA 38)",
+      "ad": "(a) Sistemler (Su/Atık)",
+      "soru": 2
+     },
+     {
+      "kod": "B17.2",
+      "bolum": "Su/Atık (ATA 38)",
+      "ad": "(b) Korozyon",
+      "soru": 1
+     }
+    ]
+   },
+   {
+    "no": 2,
+    "ad": "Türbin Motorlu Uçaklar Aerodinamiği, Yapı ve Sistemleri - 2",
+    "sure": 20,
+    "soruSayisi": 13,
+    "konular": [
+     {
+      "kod": "B1.1",
+      "bolum": "Uçak Gövde Yapıları — Uçaklar",
+      "ad": "Gövde, Kapılar ve Pencereler (ATA 52/53/56) - (c) Kapılar",
+      "soru": 1
+     },
+     {
+      "kod": "B2.1",
+      "bolum": "İklimlendirme ve Kabin Basınçlandırma (ATA 21)",
+      "ad": "(a) Basınçlandırma",
+      "soru": 3
+     },
+     {
+      "kod": "B2.2",
+      "bolum": "İklimlendirme ve Kabin Basınçlandırma (ATA 21)",
+      "ad": "(d) Emniyet ve uyarı cihazları",
+      "soru": 2
+     },
+     {
+      "kod": "B3.1",
+      "bolum": "Kabin Ekipmanları ve Mefruşat (ATA 25)",
+      "ad": "(b) Kabin ve kargo düzeni",
+      "soru": 3
+     },
+     {
+      "kod": "B4.1",
+      "bolum": "Yangından Korunma (ATA 26)",
+      "ad": "(a) Yangın ve duman algılama sistemleri ile yangın söndürme sistemleri",
+      "soru": 4
+     }
+    ]
+   },
+   {
+    "no": 3,
+    "ad": "Türbin Motorlu Uçaklar Aerodinamiği, Yapı ve Sistemleri - 3",
+    "sure": 40,
+    "soruSayisi": 27,
+    "konular": [
+     {
+      "kod": "B1.1",
+      "bolum": "İklimlendirme ve Kabin Basınçlandırma (ATA 21)",
+      "ad": "(b) Hava beslemesi",
+      "soru": 3
+     },
+     {
+      "kod": "B1.2",
+      "bolum": "İklimlendirme ve Kabin Basınçlandırma (ATA 21)",
+      "ad": "(c) İklimlendirme",
+      "soru": 3
+     },
+     {
+      "kod": "B2.1",
+      "bolum": "Uçuş Kumandaları (ATA 27)",
+      "ad": "(b) Çalıştırma ve Koruma",
+      "soru": 3
+     },
+     {
+      "kod": "B2.2",
+      "bolum": "Uçuş Kumandaları (ATA 27)",
+      "ad": "(c) Sistem çalışması",
+      "soru": 3
+     },
+     {
+      "kod": "B3.1",
+      "bolum": "Yakıt Sistemleri (ATA 28, ATA 47)",
+      "ad": "(d) Özel sistemler",
+      "soru": 1
+     },
+     {
+      "kod": "B3.2",
+      "bolum": "Yakıt Sistemleri (ATA 28, ATA 47)",
+      "ad": "(e) Yakıt Dengeleme",
+      "soru": 2
+     },
+     {
+      "kod": "B4.1",
+      "bolum": "Hidrolik Güç (ATA 29)",
+      "ad": "(c) Sistem çalışması (2)",
+      "soru": 2
+     },
+     {
+      "kod": "B5.1",
+      "bolum": "Buz ve Yağmurdan Koruma (ATA 30)",
+      "ad": "(c) Buzlanmayı engelleyici sistemler",
+      "soru": 2
+     },
+     {
+      "kod": "B5.2",
+      "bolum": "Buz ve Yağmurdan Koruma (ATA 30)",
+      "ad": "(e) Su (yağmur) kaydırıcı sistemler",
+      "soru": 2
+     },
+     {
+      "kod": "B6.1",
+      "bolum": "İniş Takımları (ATA 32)",
+      "ad": "(c) Hava-yer algılama",
+      "soru": 1
+     },
+     {
+      "kod": "B7.1",
+      "bolum": "Yerleşik Bakım Sistemleri (ATA 45)",
+      "ad": "Yerleşik Bakım Sistemleri (ATA 45)",
+      "soru": 3
+     },
+     {
+      "kod": "B8.1",
+      "bolum": "Entegre Modüler Aviyonikler (ATA 42)",
+      "ad": "(a) Genel sistem tanımı ve teorisi",
+      "soru": 1
+     },
+     {
+      "kod": "B8.2",
+      "bolum": "Entegre Modüler Aviyonikler (ATA 42)",
+      "ad": "(b) Tipik sistem düzeni",
+      "soru": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "modul-13",
+  "numara": "13",
+  "ad": "Hava Aracı Aerodinamiği, Yapıları ve Sistemleri",
+  "lisanslar": [
+   "B2"
+  ],
+  "parcalar": [
+   {
+    "no": 1,
+    "ad": "Hava Aracı Aerodinamiği, Yapıları ve Sistemleri - 1",
+    "sure": 105,
+    "soruSayisi": 84,
+    "konular": [
+     {
+      "kod": "B1.1",
+      "bolum": "Uçuş Teorisi",
+      "ad": "Uçak aerodinamiği ve uçuş kumandaları",
+      "soru": 3
+     },
+     {
+      "kod": "B1.2",
+      "bolum": "Uçuş Teorisi",
+      "ad": "Döner Kanat Aerodinamiği",
+      "soru": 1
+     },
+     {
+      "kod": "B2.1",
+      "bolum": "Yapılar - Genel Kavramlar (ATA 51)",
+      "ad": "Genel kavramlar",
+      "soru": 4
+     },
+     {
+      "kod": "B2.2",
+      "bolum": "Yapılar - Genel Kavramlar (ATA 51)",
+      "ad": "Yapısal Sistemin Esasları",
+      "soru": 4
+     },
+     {
+      "kod": "B3.1",
+      "bolum": "Elektrik Gücü (ATA 24)",
+      "ad": "Elektrik Gücü (ATA 24)",
+      "soru": 13
+     },
+     {
+      "kod": "B4.1",
+      "bolum": "Işıklar (ATA 33)",
+      "ad": "Işıklar (ATA 33)",
+      "soru": 7
+     },
+     {
+      "kod": "B5.1",
+      "bolum": "İklimlendirme ve kabin basınçlandırma (ATA 21)",
+      "ad": "Basınçlandırma",
+      "soru": 2
+     },
+     {
+      "kod": "B5.2",
+      "bolum": "İklimlendirme ve kabin basınçlandırma (ATA 21)",
+      "ad": "Hava ikmali",
+      "soru": 2
+     },
+     {
+      "kod": "B5.3",
+      "bolum": "İklimlendirme ve kabin basınçlandırma (ATA 21)",
+      "ad": "İklimlendirme",
+      "soru": 2
+     },
+     {
+      "kod": "B5.4",
+      "bolum": "İklimlendirme ve kabin basınçlandırma (ATA 21)",
+      "ad": "Güvenlik ve uyarı cihazları",
+      "soru": 2
+     },
+     {
+      "kod": "B6.1",
+      "bolum": "Yangından Koruma (ATA 26)",
+      "ad": "Yangın-duman algılama, söndürme sistemleri",
+      "soru": 2
+     },
+     {
+      "kod": "B6.2",
+      "bolum": "Yangından Koruma (ATA 26)",
+      "ad": "Taşınabilir yangın söndürücüler",
+      "soru": 1
+     },
+     {
+      "kod": "B7.1",
+      "bolum": "Yakıt Sistemleri (ATA 28, ATA 47)",
+      "ad": "Sistem yerleşimi (Yakıt Sistemleri)",
+      "soru": 2
+     },
+     {
+      "kod": "B7.2",
+      "bolum": "Yakıt Sistemleri (ATA 28, ATA 47)",
+      "ad": "Yakıt Yönetimi/İşlemleri",
+      "soru": 2
+     },
+     {
+      "kod": "B7.3",
+      "bolum": "Yakıt Sistemleri (ATA 28, ATA 47)",
+      "ad": "Göstergeler ve uyarılar",
+      "soru": 2
+     },
+     {
+      "kod": "B7.4",
+      "bolum": "Yakıt Sistemleri (ATA 28, ATA 47)",
+      "ad": "Özel sistemler",
+      "soru": 2
+     },
+     {
+      "kod": "B7.5",
+      "bolum": "Yakıt Sistemleri (ATA 28, ATA 47)",
+      "ad": "Yakıt Dengeleme",
+      "soru": 1
+     },
+     {
+      "kod": "B8.1",
+      "bolum": "Hidrolik Güç (ATA 29)",
+      "ad": "Sistem yerleşimi (Hidrolik Güç)",
+      "soru": 1
+     },
+     {
+      "kod": "B8.2",
+      "bolum": "Hidrolik Güç (ATA 29)",
+      "ad": "Sistem çalışması (1)",
+      "soru": 5
+     },
+     {
+      "kod": "B8.3",
+      "bolum": "Hidrolik Güç (ATA 29)",
+      "ad": "Sistem çalışması (2)",
+      "soru": 5
+     },
+     {
+      "kod": "B9.1",
+      "bolum": "Buz ve Yağmurdan Koruma (ATA 30)",
+      "ad": "İlkeler",
+      "soru": 1
+     },
+     {
+      "kod": "B9.2",
+      "bolum": "Buz ve Yağmurdan Koruma (ATA 30)",
+      "ad": "Buz Çözme",
+      "soru": 2
+     },
+     {
+      "kod": "B9.3",
+      "bolum": "Buz ve Yağmurdan Koruma (ATA 30)",
+      "ad": "Buz Önleme",
+      "soru": 1
+     },
+     {
+      "kod": "B9.4",
+      "bolum": "Buz ve Yağmurdan Koruma (ATA 30)",
+      "ad": "Silecek sistemleri",
+      "soru": 1
+     },
+     {
+      "kod": "B9.5",
+      "bolum": "Buz ve Yağmurdan Koruma (ATA 30)",
+      "ad": "Su (yağmur) kaydırıcı sistemler",
+      "soru": 1
+     },
+     {
+      "kod": "B10.1",
+      "bolum": "İniş Takımları (ATA 32)",
+      "ad": "Tanımı",
+      "soru": 1
+     },
+     {
+      "kod": "B10.2",
+      "bolum": "İniş Takımları (ATA 32)",
+      "ad": "Sistemi",
+      "soru": 3
+     },
+     {
+      "kod": "B10.3",
+      "bolum": "İniş Takımları (ATA 32)",
+      "ad": "Hava yer algılaması",
+      "soru": 3
+     },
+     {
+      "kod": "B11.1",
+      "bolum": "Pnömatik/Vakum (ATA 36)",
+      "ad": "Pnömatik/Vakum (ATA 36)",
+      "soru": 6
+     },
+     {
+      "kod": "B12.1",
+      "bolum": "Su/Atık (ATA 38)",
+      "ad": "Su/Atık (ATA 38)",
+      "soru": 2
+     }
+    ]
+   },
+   {
+    "no": 2,
+    "ad": "Hava Aracı Aerodinamiği, Yapıları ve Sistemleri - 2",
+    "sure": 140,
+    "soruSayisi": 102,
+    "konular": [
+     {
+      "kod": "B1.1",
+      "bolum": "Otomatik Uçuş (ATA 22)",
+      "ad": "(a) Otomatik uçuş kontrol esasları",
+      "soru": 16
+     },
+     {
+      "kod": "B1.2",
+      "bolum": "Otomatik Uçuş (ATA 22)",
+      "ad": "(b) Otomatik gaz (Autothrottle) sistemleri ve otomatik iniş sistemleri",
+      "soru": 8
+     },
+     {
+      "kod": "B2.1",
+      "bolum": "Haberleşme/Navigasyon (ATA 23/24)",
+      "ad": "(a) Haberleşme ve navigasyon sistemlerinin temelleri",
+      "soru": 24
+     },
+     {
+      "kod": "B2.2",
+      "bolum": "Haberleşme/Navigasyon (ATA 23/24)",
+      "ad": "(b) Hava aracı gözetleme sistemlerinin temelleri",
+      "soru": 20
+     },
+     {
+      "kod": "B3.1",
+      "bolum": "Uçuş Kumandaları",
+      "ad": "(a) Birincil ve ikincil uçuş kumandaları (ATA 27)",
+      "soru": 4
+     },
+     {
+      "kod": "B3.2",
+      "bolum": "Uçuş Kumandaları",
+      "ad": "(b) Çalıştırma ve koruma",
+      "soru": 4
+     },
+     {
+      "kod": "B3.3",
+      "bolum": "Uçuş Kumandaları",
+      "ad": "(c) Sistem çalışması",
+      "soru": 3
+     },
+     {
+      "kod": "B3.4",
+      "bolum": "Uçuş Kumandaları",
+      "ad": "(d) Döner kanatlı uçuş kontrolleri (ATA 67)",
+      "soru": 3
+     },
+     {
+      "kod": "B4.1",
+      "bolum": "Göstergeler (ATA 31)",
+      "ad": "Göstergeler (ATA 31)",
+      "soru": 20
+     }
+    ]
+   },
+   {
+    "no": 3,
+    "ad": "Hava Aracı Aerodinamiği, Yapıları ve Sistemleri - 3",
+    "sure": 30,
+    "soruSayisi": 21,
+    "konular": [
+     {
+      "kod": "B1.1",
+      "bolum": "Ekipman ve teçhizat (ATA 25)",
+      "ad": "Ekipman ve teçhizat (ATA 25)",
+      "soru": 5
+     },
+     {
+      "kod": "B2.1",
+      "bolum": "Yerleşik Bakım Sistemleri (ATA 45)",
+      "ad": "Yerleşik Bakım Sistemleri (ATA 45)",
+      "soru": 5
+     },
+     {
+      "kod": "B3.1",
+      "bolum": "Oksijen (ATA 35)",
+      "ad": "Oksijen (ATA 35)",
+      "soru": 2
+     },
+     {
+      "kod": "B4.1",
+      "bolum": "Entegre Modüler Aviyonikler (ATA 42)",
+      "ad": "(a) Genel sistem tanımı ve teorisi",
+      "soru": 2
+     },
+     {
+      "kod": "B4.2",
+      "bolum": "Entegre Modüler Aviyonikler (ATA 42)",
+      "ad": "(b) Tipik sistem yerleşimleri",
+      "soru": 1
+     },
+     {
+      "kod": "B5.1",
+      "bolum": "Kabin Sistemleri (ATA 44)",
+      "ad": "Kabin Sistemleri (ATA 44)",
+      "soru": 3
+     },
+     {
+      "kod": "B6.1",
+      "bolum": "Bilgilendirme Sistemleri (ATA 46)",
+      "ad": "Bilgilendirme Sistemleri (ATA 46)",
+      "soru": 3
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "modul-14",
+  "numara": "14",
+  "ad": "Tahrik (İtme Gücü)",
+  "lisanslar": [
+   "B2"
+  ],
+  "parcalar": [
+   {
+    "no": 1,
+    "ad": "Tahrik (İtme Gücü)",
+    "sure": 40,
+    "soruSayisi": 32,
+    "konular": [
+     {
+      "kod": "B1.1",
+      "bolum": "Pervane Sistemleri",
+      "ad": "Pervane Sistemleri",
+      "soru": 2
+     },
+     {
+      "kod": "B2.1",
+      "bolum": "Motorlar",
+      "ad": "Türbinli Motorlar",
+      "soru": 3
+     },
+     {
+      "kod": "B2.2",
+      "bolum": "Motorlar",
+      "ad": "Yardımcı Güç Üniteleri (APU'lar)",
+      "soru": 4
+     },
+     {
+      "kod": "B2.3",
+      "bolum": "Motorlar",
+      "ad": "Piston Motorlar",
+      "soru": 2
+     },
+     {
+      "kod": "B2.4",
+      "bolum": "Motorlar",
+      "ad": "Elektrikli ve Hibrit Motorlar",
+      "soru": 4
+     },
+     {
+      "kod": "B2.5",
+      "bolum": "Motorlar",
+      "ad": "Motor Kontrolü",
+      "soru": 3
+     },
+     {
+      "kod": "B3.1",
+      "bolum": "Elektrikli/Elektronik Motor Gösterge Sistemleri",
+      "ad": "Elektrikli/Elektronik Motor Gösterge Sistemleri",
+      "soru": 10
+     },
+     {
+      "kod": "B4.1",
+      "bolum": "Çalıştırma ve Ateşleme Sistemleri",
+      "ad": "Çalıştırma ve Ateşleme Sistemleri",
+      "soru": 4
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "modul-15",
+  "numara": "15",
+  "ad": "Gaz Türbinli Motorlar",
+  "lisanslar": [
+   "B1"
+  ],
+  "parcalar": [
+   {
+    "no": 1,
+    "ad": "Gaz Türbinli Motorlar - 1",
+    "sure": 100,
+    "soruSayisi": 78,
+    "konular": [
+     {
+      "kod": "B1.1",
+      "bolum": "Temel Esaslar",
+      "ad": "Temel Esaslar",
+      "soru": 4
+     },
+     {
+      "kod": "B2.1",
+      "bolum": "Motor Bölümleri",
+      "ad": "Hava Girişi",
+      "soru": 4
+     },
+     {
+      "kod": "B2.2",
+      "bolum": "Motor Bölümleri",
+      "ad": "Kompresörler",
+      "soru": 7
+     },
+     {
+      "kod": "B2.3",
+      "bolum": "Motor Bölümleri",
+      "ad": "Yanma Bölümü",
+      "soru": 3
+     },
+     {
+      "kod": "B2.4",
+      "bolum": "Motor Bölümleri",
+      "ad": "Türbin Bölümü",
+      "soru": 5
+     },
+     {
+      "kod": "B2.5",
+      "bolum": "Motor Bölümleri",
+      "ad": "Egzoz",
+      "soru": 4
+     },
+     {
+      "kod": "B3.1",
+      "bolum": "Yağlayıcılar, Yakıtlar ve Sistemler",
+      "ad": "Yağlayıcılar ve Yakıtlar",
+      "soru": 4
+     },
+     {
+      "kod": "B3.2",
+      "bolum": "Yağlayıcılar, Yakıtlar ve Sistemler",
+      "ad": "Yağlama Sistemleri",
+      "soru": 4
+     },
+     {
+      "kod": "B3.3",
+      "bolum": "Yağlayıcılar, Yakıtlar ve Sistemler",
+      "ad": "Yakıt Sistemleri",
+      "soru": 5
+     },
+     {
+      "kod": "B3.4",
+      "bolum": "Yağlayıcılar, Yakıtlar ve Sistemler",
+      "ad": "Hava Sistemleri",
+      "soru": 3
+     },
+     {
+      "kod": "B3.5",
+      "bolum": "Yağlayıcılar, Yakıtlar ve Sistemler",
+      "ad": "Çalıştırma ve Ateşleme Sistemleri",
+      "soru": 4
+     },
+     {
+      "kod": "B3.6",
+      "bolum": "Yağlayıcılar, Yakıtlar ve Sistemler",
+      "ad": "Motor Gösterge Sistemleri",
+      "soru": 7
+     },
+     {
+      "kod": "B4.1",
+      "bolum": "Turboprop Motorlar",
+      "ad": "Turboprop Motorlar",
+      "soru": 5
+     },
+     {
+      "kod": "B5.1",
+      "bolum": "Turboşaft Motorlar",
+      "ad": "Turboşaft Motorlara Giriş",
+      "soru": 3
+     },
+     {
+      "kod": "B6.1",
+      "bolum": "Yardımcı Güç Üniteleri (APU'lar)",
+      "ad": "Yardımcı Güç Üniteleri (APU'lar)",
+      "soru": 3
+     },
+     {
+      "kod": "B7.1",
+      "bolum": "Motor Takılması",
+      "ad": "Motor Takılması",
+      "soru": 3
+     },
+     {
+      "kod": "B8.1",
+      "bolum": "Yangından Koruma Sistemleri",
+      "ad": "Yangından Koruma Sistemleri",
+      "soru": 3
+     },
+     {
+      "kod": "B9.1",
+      "bolum": "Motor İzleme ve Yerde Çalıştırma",
+      "ad": "Motor İzleme ve Yerde Çalıştırma",
+      "soru": 7
+     }
+    ]
+   },
+   {
+    "no": 2,
+    "ad": "Gaz Türbinli Motorlar - 2",
+    "sure": 20,
+    "soruSayisi": 14,
+    "konular": [
+     {
+      "kod": "B1.1",
+      "bolum": "Motor Performansı",
+      "ad": "Motor Performansı",
+      "soru": 6
+     },
+     {
+      "kod": "B2.1",
+      "bolum": "Yataklar ve Sızdırmazlık Elemanları",
+      "ad": "Yataklar ve Sızdırmazlık Elemanları",
+      "soru": 3
+     },
+     {
+      "kod": "B3.1",
+      "bolum": "Alternatif Türbin Yapıları",
+      "ad": "Alternatif Türbin Yapıları",
+      "soru": 2
+     },
+     {
+      "kod": "B4.1",
+      "bolum": "Motor Depolama ve Koruma",
+      "ad": "Motor Depolama ve Koruma",
+      "soru": 3
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "modul-17",
+  "numara": "17",
+  "ad": "Pervaneler",
+  "lisanslar": [
+   "B1"
+  ],
+  "parcalar": [
+   {
+    "no": 1,
+    "ad": "Pervaneler",
+    "sure": 40,
+    "soruSayisi": 32,
+    "konular": [
+     {
+      "kod": "B1.1",
+      "bolum": "Pervanelerin Temelleri",
+      "ad": "Pervanelerin Temelleri",
+      "soru": 8
+     },
+     {
+      "kod": "B2.1",
+      "bolum": "Pervane Yapısı",
+      "ad": "Pervane Yapısı",
+      "soru": 5
+     },
+     {
+      "kod": "B3.1",
+      "bolum": "Pervane Hatve (Pitch) Kontrolü",
+      "ad": "Pervane Hatve (Pitch) Kontrolü",
+      "soru": 6
+     },
+     {
+      "kod": "B4.1",
+      "bolum": "Pervane Senkronizasyonu",
+      "ad": "Pervane Senkronizasyonu",
+      "soru": 2
+     },
+     {
+      "kod": "B5.1",
+      "bolum": "Pervane Buzdan Koruma",
+      "ad": "Pervane Buzdan Koruma",
+      "soru": 3
+     },
+     {
+      "kod": "B6.1",
+      "bolum": "Pervane Bakımı, Depolama ve Koruma",
+      "ad": "Pervane Bakımı",
+      "soru": 6
+     },
+     {
+      "kod": "B6.2",
+      "bolum": "Pervane Bakımı, Depolama ve Koruma",
+      "ad": "Pervane Depolama ve Koruma",
+      "soru": 2
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -3,6 +3,11 @@
 Her iş bittiğinde en üste bir satır eklenir. Biçim: `- [görev no] Ne yapıldı (kim)`. Kararlar da buraya yazılır.
 
 ## 5 Aralık 2026
+- [0.8, 2.1, 2.3] Modül listesi Excel'den alındı (15 modül, 27 parça). Karar: B2 12 modül, test parça başına, ham veri depo dışında (Alper). `_ham/` (gitignore), `scripts/sorular.py` (`npm run sorular`), yeni şema (`moduller` + `testler`), örnek test Modül 14 Parça 1. Logo `src/assets/logo.png`, uygun ekran görüntüleri `src/assets/uygulama/`. Derleme başarılı (Claude).
+- [0.9] Karar: Tasarım yönü "Bakım İş Kartı" (Alper). Yön sözleşmesi `.impeccable/surfaces/` altına yazıldı (Claude).
+- [0.9] impeccable init: `PRODUCT.md` yazıldı. Telemetri açık bırakıldı. Tasarım yönü için 3 seçenek ve taslakları sunuldu (Alper, Claude).
+- [0.10] Onayla kuruldu: impeccable, emilkowalski/skills (21 skill), seo-audit, schema. impeccable'ın Codex kopyası Claude Code kopyasıyla değiştirildi. Snyk uyarısı incelendi: raporlar yalnızca `impeccable login` yapılırsa yükleniyor; login yapılmayacak (Alper, Claude).
+- [0.10] Skill repoları kurmadan önce incelendi. web-design-guidelines kuruldu (`.claude/skills/`, `skills-lock.json`). impeccable binary indirdiği için onaya sunuldu. seo-audit kaynağı coreyhaines31/marketingskills olarak bulundu (Claude).
 - [0.7, 6.3b] destek@havacilikmodul.com test edildi: Resend alıyor, Gmail'e yönlendiriyor (Alper).
 - [0.7] E-posta servisi Resend. Gelen e-postalar Resend paneline düşüyor, Gmail yönlendirmesi görev 6.3b olarak eklendi (Claude).
 - [0.4] Karar: 5 rehber yazısı listesi onaylandı (Alper).
