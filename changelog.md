@@ -3,6 +3,7 @@
 Her iş bittiğinde en üste bir satır eklenir. Biçim: `- [görev no] Ne yapıldı (kim)`. Kararlar da buraya yazılır.
 
 ## 5 Aralık 2026
+- [0.7] E-posta servisi Resend. Gelen e-postalar Resend paneline düşüyor, Gmail yönlendirmesi görev 6.3b olarak eklendi (Claude).
 - [0.4] Karar: 5 rehber yazısı listesi onaylandı (Alper).
 - [0.7] Destek adresi destek@havacilikmodul.com olacak, kurulumu e-posta servisine bağlı (Alper).
 - [1.4] HTTPS sertifikası çıktı. https://havacilikmodul.com yayında, http ve www yönlendiriliyor. Faz 1 tamamlandı (Alper, Claude).

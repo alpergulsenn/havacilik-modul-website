@@ -57,7 +57,7 @@
 - [x] 0.4 İlk rehber yazılarının listesi: bölüm 5'teki 5 yazı onaylandı.
 - [~] 0.5 URL yapısı. Ortak modüller kararlaştırıldı (bölüm 5), kalan öneri onay bekliyor.
 - [x] 0.6 Alan adı alındı: **havacilikmodul.com** (5 Aralık 2026).
-- [~] 0.7 Destek e-postası: **destek@havacilikmodul.com** olması isteniyor. Alan adının MX'i dış bir servise (receive-euw1.forge.rmta.net) gidiyor, adres o serviste açılmalı. Servisin adı Alper'den bekleniyor.
+- [~] 0.7 Destek e-postası: **destek@havacilikmodul.com** (site bu adresle kurulur). MX Resend'in gelen e-posta sunucusu (receive-euw1.forge.rmta.net), yani alan adına gelen e-postalar Resend paneline düşer. Alper test e-postasıyla doğrulayacak. **DNS'teki e-posta kayıtlarına dokunulmaz** (uygulama e-postaları).
 - [ ] 0.8 Modül adları, numaraları ve hangilerinin ortak olduğu: uygulamadan alınacak (Alper sağlar).
 - [?] 0.9 Tasarım yönü: skiller ve pluginler yüklendikten sonra konuşulacak. **Bu tamamlanmadan ön yüz tasarımına başlanmaz.**
 
@@ -104,6 +104,7 @@
 - [ ] 6.1 Mobil ve masaüstü test, kırık link kontrolü
 - [ ] 6.2 İçerik kuralları kontrolü ("çıkmış soru" geçmiyor, SHGM notu var, garanti vaadi yok)
 - [ ] 6.3 App Store linki ve uygulama kimliğini ekle
+- [ ] 6.3b destek@ e-postalarını Gmail'e yönlendir (Resend yönlendirme özelliği ya da uygulama arka ucunda webhook)
 - [ ] 6.4 `NOINDEX` bayrağını kaldır, Search Console'a ekle, sitemap gönder
 - [ ] 6.5 Instagram bio'suna ve LinkedIn sayfasına site linkini ekle (Alper)
 
@@ -146,6 +147,6 @@
 
 ## 7. Sıradaki adım
 - Alper: Tasarım yönü ve skiller (0.9), bir prompt ile anlatılacak.
-- Alper: Alan adındaki e-posta servisinin adı (MX: receive-euw1.forge.rmta.net), destek@ adresi için (0.7).
+- Alper: destek@havacilikmodul.com adresine test e-postası at, Resend panelinde görünüyor mu bak (0.7).
 - Alper: Uygulamadan modül listesi ve sorular (0.8, 2.3), hangi formatta olursa.
 - Claude: Rehber yazılarının taslakları (2.5) tasarımdan bağımsız başlatılabilir. Bilgiler SHGM kaynağından doğrulanır.
