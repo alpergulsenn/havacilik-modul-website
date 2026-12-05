@@ -65,7 +65,7 @@
 - [x] 1.1 Git deposu (`main` dalı), `.gitignore`, `.gitattributes`, klasör yapısı (README'de). İlk commit atıldı.
 - [x] 1.2 Astro 7 kuruldu, iskelet derleniyor (`npm run build`). `BaseLayout` sayfası tasarımsız: `lang="tr"` ve SHGM notu var.
 - [x] 1.3 GitHub Actions ile GitHub Pages'e otomatik yayın. Depo: github.com/alpergulsenn/havacilik-modul-website. `.github/workflows/deploy.yml` her `main` push'unda derleyip yayınlar. İlk çalıştırma başarılı, geçici adres alpergulsenn.github.io/havacilik-modul-website açılıyor. Site şimdilik `noindex` (BaseLayout'ta `NOINDEX`, yayın günü false yapılacak).
-- [ ] 1.4 Özel alan adı (CNAME, DNS, HTTPS)
+- [~] 1.4 Özel alan adı: havacilikmodul.com (turkticaret.net). Yapılacaklar: DNS'e 4 A ve 4 AAAA kaydı (GitHub Pages IP'leri) ile `www` → `alpergulsenn.github.io` CNAME'i ekle. Ardından GitHub Pages ayarlarında Custom domain girilir ve Enforce HTTPS açılır.
 
 ### Faz 2: İçerik ve veri modeli
 - [ ] 2.1 Soru veri şeması (JSON): modül, soru, şıklar, doğru cevap, açıklama, soru kimliği
@@ -146,6 +146,6 @@
 
 ## 7. Sıradaki adım
 - Alper: 0.8 (uygulamadan modül listesi ve sorular), 0.4 (rehber listesi onayı), 0.6 (alan adı), 0.7 (destek e-postası) ve skillerin yüklenmesi.
-- Alper: Alan adının hangi firmadan alındığını söyle (1.4 DNS tarifi için). GitHub Desktop'ın açtığı boş `havacilik-modul-website/` alt klasörünü Desktop'tan kaldır, sonra silinecek.
-- Claude: 1.4 (havacilikmodul.com bağlantısı), sonra 2.1-2.2.
+- Alper: turkticaret.net'te DNS kayıtları ve GitHub'da Custom domain (1.4, adımlar sohbette).
+- Claude: DNS yayılınca 1.4'ü kontrol et, sonra 2.1-2.2.
 - Claude: 2.1-2.2 (soru ve rehber veri şemaları), tasarımdan bağımsız.
