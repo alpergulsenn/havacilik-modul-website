@@ -1,0 +1,18 @@
+# Changelog
+
+Her iş bittiğinde en üste bir satır eklenir. Biçim: `- [görev no] Ne yapıldı (kim)`. Kararlar da buraya yazılır.
+
+## 5 Aralık 2026
+- [1.1] İlk commit atıldı (Claude, Alper onayıyla).
+- [1.2] Astro 7 (minimal şablon) kuruldu. `BaseLayout.astro` ve geçici ana sayfa eklendi, derleme başarılı (Claude).
+- [1.1] Git deposu açıldı (`main`). Klasör yapısı: `src/layouts`, `src/components`, `src/data/questions`, `src/content/rehber`. README Türkçeleştirildi. `CLAUDE.md`'ye çalışma kuralları yazıldı. Commit henüz atılmadı (Claude).
+
+## 4 Aralık 2026
+- [0.2] Karar: Teknoloji Astro (Alper).
+- [0.3] Karar: İlk sürümde B1 ve B2 birlikte olacak (Alper).
+- [0.8] Modül bilgileri ve sorular uygulamadan alınacak (Alper).
+- [0.5] Karar: B1 ve B2'de ortak olan modüller tek sayfa olacak, iki lisansta da ortak olduğu sayfada belirtilecek. URL önerisi `/modul-N/` olarak güncellendi (Alper).
+- [0.1] İptal: Ayrı bir web brief'i yok, kaynak Instagram brief'i (bölüm 14). Yanlış anlaşılma düzeltildi (Alper).
+- [0] Instagram brief'i analiz edildi. Web sitesi planı `project_status.md` dosyasında fazlara ve görevlere bölündü (Claude).
+- [0] `project_status.md` ve `changelog.md` oluşturuldu (Claude).
+- [0] Not: Ayrıntılı web brief'i (`claude/havacilik_modul_web_sitesi_brief.md`) klasörde yok. Eklenmesi görev 0.1 olarak açıldı.
