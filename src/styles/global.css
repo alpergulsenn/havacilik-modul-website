@@ -42,6 +42,8 @@
 	--damga-parlak: #3b9ae1; /* logodan gelen parlak mavi, dolgu ve çerçevede */
 	--dikkat: #ff8a1f;     /* yalnızca DİKKAT kutusu çerçevesi */
 	--damga-zemin: #dbe9f5; /* doğru şıkkın zemini */
+	--dogru: #2f7a57;      /* ilerleme çubuğu ve sayaçta doğru: kâğıt üstünde 4.5:1, sönük yeşil */
+	--yanlis: #a8423c;     /* ilerleme çubuğu ve sayaçta yanlış: kâğıt üstünde 5.2:1, kiremit kırmızısı */
 
 	--f-baslik: 'Archivo Narrow', 'Arial Narrow', sans-serif;
 	--f-govde: 'Archivo', system-ui, sans-serif;

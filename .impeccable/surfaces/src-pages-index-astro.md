@@ -27,3 +27,7 @@ FIRST VIEWPORT (mobil 390px): Üstte üç hücreli kart başlığı (KART NO · 
 FORM: Bakım İş Kartı, kendi listemde 1. sıra (IMPECCABLE'S PICK), seed:695334a27924289f. İmza etkileşimi: cevap seçilince imza hücresi dolar, doğruysa damga basılır (prefers-reduced-motion'da anında).
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+
+## Değişiklik (6 Aralık 2026, Alper)
+
+Deneme testi iş kartı gibi değil, sade sınav ekranı olarak çalışır: numara ve imza sütunu, soru başına TAMAM damgası yok. Üstte sabit "Soru N/15" + doğru/yanlış sayacı + 15 parçalı ilerleme çubuğu; altta sabit "Sıradaki soru". Soru, şıklar ve açıklama telefonda tek ekrana sığar. Sitenin renkleri, fontları, köşesiz/gölgesiz düzeni ve bantları aynen kalır. Sonuç ekranındaki GEÇTİ/KALDI damgası kalır.

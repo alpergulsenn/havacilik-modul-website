@@ -10,7 +10,11 @@ const { baslik = 'Yanlışlarını uygulamada çalış.' } = Astro.props;
 
 <section class="kapanis" aria-labelledby="kapanis-baslik">
 	<h2 id="kapanis-baslik">{baslik}</h2>
-	<p><slot>Uygulamada 300+ konunun anlatımı, konu başına 20+ pratik sorusu ve gerçek sınavla birebir deneme sınavları var.</slot></p>
+	<p>
+		Uygulamada 300+ konu anlatımı, toplamda 8000+ soru (hepsi sınav tarzında) ve gerçek sınavla birebir deneme sınavları
+		var.
+	</p>
+	<p class="kapanis__ucretsiz">Tamamen ücretsiz.</p>
 	<div class="kapanis__eylem" data-ana-eylem>
 		<IndirDugmesi tur="dolu" />
 		<span>Android sürümü yakında.</span>
@@ -21,6 +25,7 @@ const { baslik = 'Yanlışlarını uygulamada çalış.' } = Astro.props;
 	.kapanis { background: var(--murekkep); color: var(--kagit); padding: clamp(2rem, 6vw, 3.5rem) var(--ic); }
 	.kapanis h2 { font: 700 clamp(1.8rem, 5vw, 2.75rem)/1 var(--f-baslik); text-transform: uppercase; text-wrap: balance; }
 	.kapanis p { margin-top: 0.75rem; max-width: 52ch; color: var(--gri-mavi); }
+	.kapanis .kapanis__ucretsiz { margin-top: 0.4rem; color: var(--kagit); font-weight: 700; }
 	.kapanis__eylem { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.5rem; }
 	.kapanis__eylem :global(.dugme) { background: var(--kagit); color: var(--murekkep); border-color: var(--kagit); }
 	.kapanis__eylem :global(.dugme:hover) { background: var(--kagit-koyu); }

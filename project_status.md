@@ -82,7 +82,7 @@
 - [ ] 2.7 Gizlilik ve destek metinleri
 
 ### Faz 3: Test motoru (yalnızca istemci tarafında, veri saklamaz)
-- [x] 3.1 Soru gösterimi, cevap seçimi, doğru/yanlış ve açıklama (`SoruAdimi.astro`). Şıklar düğme oldu (ok tuşları artık yanlışlıkla cevaplamıyor). Animasyonlar emilkowalski `animate` kurallarıyla: TAMAM damgası 220 ms, yanlış X 160 ms, açıklama 180 ms, soru geçişi 200 ms; hareket azaltmada yalnızca belirme.
+- [x] 3.1 Soru gösterimi, cevap seçimi, doğru/yanlış ve açıklama (`SoruAdimi.astro`). Şıklar düğme oldu (ok tuşları artık yanlışlıkla cevaplamıyor). Sade sınav ekranı (Alper'in kararı, 6 Aralık): sabit sayaç ve ilerleme çubuğu, sabit "Sıradaki soru". Animasyonlar emilkowalski `animate` kurallarıyla: doğru/yanlış işareti 160 ms, açıklama 180 ms, soru geçişi 200 ms; hareket azaltmada yalnızca belirme.
 - [x] 3.2 Sonuç ekranı (`TestKarti.astro`): puan, yüzde, %75 eşiği, GEÇTİ/KALDI damgası, yanlış yapılan konular, uygulama çağrısı, tekrar çöz.
 - [x] 3.3 Sonucu paylaş: Web Share API, yoksa panoya kopyalama.
 - [x] 3.4 "Bu soruda hata var": açıklama kutusunda, soru kimliği ve yeri dolu `mailto:`.
@@ -154,5 +154,6 @@
 ## 7. Sıradaki adım
 - **Durum (6 Aralık 2026):** Faz 0'ın çoğu ve Faz 1 bitti; 2.1-2.2 bitti. Site https://havacilikmodul.com adresinde yayında ama boş iskelet ve `noindex`.
 - **Şu an: Adım 3, inşa (Faz 4).** Ana sayfa, modül sayfaları ve test bileşeni yapıldı (yalnızca Modül 14'ün testi var, diğerleri soru bekliyor). Sıradaki: rehber yazısı şablonu (4.5), SSS, gizlilik ve destek sayfaları (4.6); ardından web-design-guidelines taraması. App Store düğmesi şimdilik `/#uygulama`'ya gidiyor (App ID yok); yayından önce Apple'ın resmi rozeti konacak.
+- Alper: YouTube ve LinkedIn bağlantıları (alt bilgiye eklenecek, `src/site.ts`).
 - Alper: Gerçek sorular geldikçe `_ham/sorular/` altına JSON olarak konur, `npm run sorular` çalıştırılır (2.3).
 - Claude: İstenirse rehber yazısı taslakları (2.5). Bilgiler SHGM kaynağından doğrulanır.

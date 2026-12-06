@@ -4,7 +4,7 @@ import '../styles/global.css';
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.png';
 import IndirDugmesi from '../components/IndirDugmesi.astro';
-import { APP_ID, DESTEK_EPOSTA, INSTAGRAM_URL, SITE_ADI } from '../site';
+import { APP_ID, DESTEK_EPOSTA, INSTAGRAM_URL, LINKEDIN_URL, SITE_ADI, YOUTUBE_URL } from '../site';
 
 interface Props {
 	title: string;
@@ -74,6 +74,8 @@ const NOINDEX = true;
 			<ul class="alt__linkler">
 				<li><a href={`mailto:${DESTEK_EPOSTA}`}>{DESTEK_EPOSTA}</a></li>
 				<li><a href={INSTAGRAM_URL} rel="noopener">Instagram</a></li>
+				{YOUTUBE_URL && <li><a href={YOUTUBE_URL} rel="noopener">YouTube</a></li>}
+				{LINKEDIN_URL && <li><a href={LINKEDIN_URL} rel="noopener">LinkedIn</a></li>}
 			</ul>
 		</footer>
 

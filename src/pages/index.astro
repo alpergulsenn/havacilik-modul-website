@@ -5,6 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SoruAdimi from '../components/SoruAdimi.astro';
 import IndirDugmesi from '../components/IndirDugmesi.astro';
 import Ikon from '../components/Ikon.astro';
+import UygulamaKapanis from '../components/UygulamaKapanis.astro';
 
 import ekranModuller from '../assets/uygulama/moduller.png';
 import ekranModulDetay from '../assets/uygulama/modul-detay.png';
@@ -49,7 +50,7 @@ const ekranlar = [
 const ozellikler = [
 	{ ad: 'Konu anlatımı', aciklama: '300+ konu, madde madde. Not, Dikkat ve İpucu kutuları; her konunun sonunda "Akılda kalsın" özeti.' },
 	{ ad: 'Konu dağılımı', aciklama: 'Sınavda hangi konudan kaç soru çıktığı, her parça için konu konu.' },
-	{ ad: 'Konu pratiği', aciklama: 'Her konu için 20+ soru, açıklamalı. Toplamda 8000+ soru.' },
+	{ ad: 'Konu pratiği', aciklama: 'Konu konu, açıklamalı pratik soruları. Toplamda 8000+ soru, hepsi sınav tarzında.' },
 	{ ad: 'Deneme sınavı', aciklama: 'Gerçek sınavla birebir: aynı konu dağılımı, aynı soru sayısı, aynı süre. Geçme notu %75.' },
 	{ ad: 'Sınav takvimi', aciklama: 'Sınav tarihine geri sayım ve kişisel çalışma planı.' },
 	{ ad: '90 gün takibi', aciklama: 'Kalınan modülde tekrar girmeye kalan süre.' },
@@ -119,12 +120,11 @@ const ozellikler = [
 			ornekSoru && ornekModul && (
 				<section class="ornek" aria-labelledby="ornek-baslik">
 					<h2 class="bant" id="ornek-baslik">
-						Bir adımı imzala <span class="veri">Modül {ornekModul.numara} · Parça {ornekTest.data.parca}</span>
+						Örnek soru <span class="veri">Modül {ornekModul.numara} · Parça {ornekTest.data.parca}</span>
 					</h2>
 					<div class="ornek__ust">
 						<p>
-							Testlerin her sorusu bir iş kartı adımı. Cevabını seç: doğruysa adım damgalanır, yanlışsa doğrusu ve açıklaması
-							gösterilir.
+							Testlerdeki her soru böyle: cevabını seç, doğrusunu ve açıklamasını hemen gör.
 						</p>
 						<p class="dikkat">
 							<Ikon ad="dikkat" />
@@ -174,14 +174,7 @@ const ozellikler = [
 			</div>
 		</section>
 
-		<section class="kapanis" aria-labelledby="kapanis-baslik">
-			<h2 id="kapanis-baslik">Yanlışlarını uygulamada çalış.</h2>
-			<p>Testte takıldığın konuyu uygulamada aç, konu anlatımını oku, o konunun pratik sorularını çöz.</p>
-			<div class="kapanis__eylem" data-ana-eylem>
-				<IndirDugmesi tur="dolu" />
-				<span>Android sürümü yakında.</span>
-			</div>
-		</section>
+		<UygulamaKapanis />
 	</div>
 </BaseLayout>
 
@@ -294,15 +287,6 @@ const ozellikler = [
 	.ekranlar img { width: 100%; border: 1px solid var(--murekkep); aspect-ratio: 1179 / 2556; object-fit: cover; }
 	.ekranlar figcaption { margin-top: 0.5rem; font-size: 0.85rem; display: flex; gap: 0.5rem; }
 	.ekranlar figcaption .veri { color: var(--murekkep-2); }
-
-	/* Kapanış */
-	.kapanis { background: var(--murekkep); color: var(--kagit); padding: clamp(2rem, 6vw, 3.5rem) var(--ic); }
-	.kapanis h2 { font: 700 clamp(2rem, 6vw, 3.25rem)/1 var(--f-baslik); text-transform: uppercase; text-wrap: balance; }
-	.kapanis p { margin-top: 0.75rem; max-width: 52ch; color: var(--gri-mavi); }
-	.kapanis__eylem { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.5rem; }
-	.kapanis__eylem :global(.dugme) { background: var(--kagit); color: var(--murekkep); border-color: var(--kagit); }
-	.kapanis__eylem :global(.dugme:hover) { background: var(--kagit-koyu); }
-	.kapanis__eylem span { font-size: 0.9rem; color: var(--gri-mavi); }
 
 	@media (min-width: 56rem) {
 		.giris { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }

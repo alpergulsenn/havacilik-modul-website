@@ -7,4 +7,7 @@ export const APP_STORE_URL: string | null = APP_ID ? `https://apps.apple.com/tr/
 
 export const DESTEK_EPOSTA = 'destek@havacilikmodul.com';
 export const INSTAGRAM_URL = 'https://www.instagram.com/havacilikmodul/';
+// Bağlantılar gelince doldurulur; boşken alt bilgide görünmez.
+export const YOUTUBE_URL: string | null = null;
+export const LINKEDIN_URL: string | null = null;
 export const SITE_ADI = 'Havacılık Modül';
