@@ -7,7 +7,7 @@ Okur (depoya girmez, _ham/ gitignore'da):
 
 Yazar (depoya girer, sitede herkese açıktır):
   src/data/yapi.json                    Modüller, lisanslar, parçalar, süreler, konular
-  src/data/testler/modul-N-parca-K.json Parça başına 15 deneme sorusu, yalnızca gerekli alanlar
+  src/data/testler/modul-N-parca-K.json Parça başına 10 deneme sorusu, yalnızca gerekli alanlar
 
 Uygulama JSON'larındaki iç alanlar (model, kaynak, kor_cevap, zorluk vb.) siteye yazılmaz.
 """
@@ -25,7 +25,7 @@ SORU_KLASORU = HAM / "sorular"
 YAPI = KOK / "src" / "data" / "yapi.json"
 TESTLER = KOK / "src" / "data" / "testler"
 
-TEST_SORU_SAYISI = 15
+TEST_SORU_SAYISI = 10
 
 # Excel lisans bilgisi taşımıyor. Uygulamadaki dağılım (Alper onayı, 5 Aralık 2026):
 # B1 mekanik 13 modül, B2 aviyonik 12 modül; 1-10 ortak.
@@ -104,7 +104,7 @@ def sorulari_oku():
 
 
 def paylastir(konular, mevcut, toplam):
-    """15 soruyu konulara sınavdaki ağırlıklarına göre dağıtır (en büyük kalan yöntemi)."""
+    """Test sorularını konulara sınavdaki ağırlıklarına göre dağıtır (en büyük kalan yöntemi)."""
     adaylar = [k for k in konular if mevcut.get(k["kod"])]
     secim = {k["kod"]: 0 for k in adaylar}
     kalan = toplam

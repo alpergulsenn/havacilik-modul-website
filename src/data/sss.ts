@@ -2,7 +2,7 @@
 export const sss: { soru: string; cevap: string }[] = [
 	{
 		soru: 'Sitedeki deneme testleri ücretsiz mi?',
-		cevap: 'Evet. Üyelik ya da ödeme yok. Modülünü seç, 15 soruluk testi çöz; her cevaptan sonra doğrusu ve açıklaması gelir.',
+		cevap: 'Evet. Üyelik ya da ödeme yok. Modülünü seç, 10 soruluk testi çöz; her cevaptan sonra doğrusu ve açıklaması gelir.',
 	},
 	{
 		soru: 'Sorular gerçek sınav soruları mı?',
@@ -12,7 +12,7 @@ export const sss: { soru: string; cevap: string }[] = [
 	{
 		soru: 'Deneme testindeki sorular nasıl seçiliyor?',
 		cevap:
-			'Her parça sınavı için 15 soru, gerçek sınavdaki konu dağılımına göre seçilir: sınavda hangi konudan çok soru geliyorsa testte de o konudan daha çok soru vardır. Her modülün sayfasında bu dağılım tablo olarak yazar.',
+			'Her parça sınavı için 10 soru, gerçek sınavdaki konu dağılımına göre seçilir: sınavda hangi konudan çok soru geliyorsa testte de o konudan daha çok soru vardır. Her modülün sayfasında bu dağılım tablo olarak yazar.',
 	},
 	{
 		soru: 'Geçme notu kaç?',
@@ -38,6 +38,6 @@ export const sss: { soru: string; cevap: string }[] = [
 	{
 		soru: 'Bir soruda hata gördüm, nasıl bildiririm?',
 		cevap:
-			'Soruyu cevapladıktan sonra açıklamanın altındaki "Bu soruda hata var" bağlantısına dokun. Soru kimliği dolu bir e-posta açılır; hatayı yazıp gönder.',
+			'Soruyu cevapladıktan sonra açıklamanın altındaki “Bu soruda hata var” bağlantısına dokun. Soru kimliği dolu bir e-posta açılır; hatayı yazıp gönder.',
 	},
 ];

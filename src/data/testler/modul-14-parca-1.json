@@ -29,19 +29,6 @@
    "konu": "Pervane Sistemleri"
   },
   {
-   "id": "m14p1-15d8b98a",
-   "soru": "Kamalı milde oluk aşınması 'go/no-go' ölçü aletiyle kontrol edilir; aşınma oluk uzunluğunun yüzde kaçını aşarsa parça değiştirilmelidir?",
-   "siklar": [
-    "%30",
-    "%25",
-    "%10",
-    "%20"
-   ],
-   "dogru": 3,
-   "aciklama": "Go/no-go ölçü aletinin gösterge kısmı oluk uzunluğunun %20'sinden fazlasına giriyorsa krank mili veya göbek aşınmış kabul edilir ve değiştirilir.",
-   "konu": "Pervane Sistemleri"
-  },
-  {
    "id": "m14p1-034dbf79",
    "soru": "Merkez kesitinde çapı minimuma inen boruya ne ad verilir?",
    "siklar": [
@@ -78,19 +65,6 @@
    ],
    "dogru": 0,
    "aciklama": "Su buharı kuru havadan daha düşük yoğunluğa sahiptir (yaklaşık 0,55 kg/m³); bu nedenle nem arttıkça genel hava yoğunluğu ve itme kuvveti azalır.",
-   "konu": "Türbinli Motorlar"
-  },
-  {
-   "id": "m14p1-0ba95596",
-   "soru": "Çift millî motorlarda çalıştırma kolaylığı hangi kompresörün marş motoruyla döndürülmesiyle sağlanır?",
-   "siklar": [
-    "Yüksek basınç (HP) kompresörü",
-    "Alçak basınç (LP) kompresörü",
-    "Fan kanatçıkları",
-    "Türbin çarkı"
-   ],
-   "dogru": 0,
-   "aciklama": "Yalnızca daha küçük yüksek basınç kompresörünün marş motoruyla döndürülmesi yeterli olduğundan çalıştırma kolaylaşır; her milin kendi optimal hızında çalışabilmesi dalgalanma direncini de artırır.",
    "konu": "Türbinli Motorlar"
   },
   {
@@ -133,32 +107,6 @@
    "konu": "Yardımcı Güç Üniteleri (APU'lar)"
   },
   {
-   "id": "m14p1-20adc1d5",
-   "soru": "Ana motorun pnömatik starter'ını çalıştıran bleed havası hangi kaynaklardan sağlanabilir?",
-   "siklar": [
-    "APU, uçağın diğer motorları veya yer ekipmanı",
-    "Sadece yer ekipmanı",
-    "Sadece uçağın diğer motorları ve hidrolik sistem",
-    "Sadece APU"
-   ],
-   "dogru": 0,
-   "aciklama": "Pnömatik start havası APU'dan, çalışır durumdaki diğer motordan veya yer ekipmanından sağlanabilir; kaynak tek değildir.",
-   "konu": "Yardımcı Güç Üniteleri (APU'lar)"
-  },
-  {
-   "id": "m14p1-2b11360f",
-   "soru": "Çalıştırma sırasında asılı start (hung start) tespit edildiğinde nasıl bir işlem uygulanır?",
-   "siklar": [
-    "Motora giden yakıt hemen kesilir",
-    "Starter tekrar devreye alınarak yeniden çalıştırma denemesi yapılır",
-    "Motor durdurulur",
-    "EGT değerleri normale dönene kadar çalıştırma izlenmeye devam edilir"
-   ],
-   "dogru": 2,
-   "aciklama": "Asılı startta devir normal seviyeye ulaşamadığı için motor durdurulur; yakıt kesme işlemi ise sıcak start (hot start) durumunda uygulanır.",
-   "konu": "Yardımcı Güç Üniteleri (APU'lar)"
-  },
-  {
    "id": "m14p1-0289efda",
    "soru": "İki zamanlı motorlarda dört temel olayın (emme, sıkıştırma, güç, egzoz) gerçekleştiği krank mili devri sayısı kaçtır?",
    "siklar": [
@@ -182,19 +130,6 @@
    ],
    "dogru": 3,
    "aciklama": "Kızdırma bujisi, soğuk havada sıkıştırma sıcaklığının tutuşma noktasına ulaşmaması durumunda yakıtın tutuşmasını sağlar; dizel motorlarda kıvılcım bujisi bulunmaz.",
-   "konu": "Piston Motorlar"
-  },
-  {
-   "id": "m14p1-1a6323fc",
-   "soru": "Pistonun hareket yönünün aşağıdan yukarıya değişim noktasına ne ad verilir?",
-   "siklar": [
-    "Orta Nokta (MC)",
-    "Üst Ölü Nokta (TDC)",
-    "Kritik Basınç Noktası",
-    "Alt Ölü Nokta (BDC)"
-   ],
-   "dogru": 3,
-   "aciklama": "Alt Ölü Nokta, pistonun aşağıdan yukarıya yön değiştirdiği konumdur; Üst Ölü Nokta ise yukarıdan aşağıya geçiş noktasıdır. \"Ölü\" terimi hareketin durduğu ve zıt döngünün başlamak üzere olduğu konumu belirtir.",
    "konu": "Piston Motorlar"
   }
  ]

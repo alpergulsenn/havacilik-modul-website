@@ -17,10 +17,10 @@ Yeni soru eklemek: JSON'u `_ham/sorular/` içine at, `npm run sorular` çalışt
 ## Üretilen dosyalar
 
 - `yapi.json`: modüller, lisanslar (B1/B2), parçalar, sınav süreleri, konular ve sınavdaki soru sayıları.
-- `testler/modul-N-parca-K.json`: parça başına 15 deneme sorusu. Bir parçada 15'ten az uygun soru varsa test üretilmez.
+- `testler/modul-N-parca-K.json`: parça başına 10 deneme sorusu. Bir parçada 10'dan az uygun soru varsa test üretilmez.
 
 Seçim kuralları (`scripts/sorular.py`):
-- 15 soru, konulara sınavdaki ağırlıklarına göre dağıtılır.
+- 10 soru, konulara sınavdaki ağırlıklarına göre dağıtılır.
 - Seçim sabittir: aynı ham dosyalar her seferinde aynı soruları verir.
 - Kör çözümde (`kor_cevap`) farklı cevap çıkan sorular atlanır.
 - Uygulamanın iç alanları (model, kaynak, zorluk vb.) siteye yazılmaz.

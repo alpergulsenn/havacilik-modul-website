@@ -7,7 +7,7 @@ import { z } from 'astro/zod';
 // Bu iki koleksiyonun dosyaları elle düzenlenmez: `npm run sorular` ham veriden (_ham/) üretir.
 // Ayrıntı: src/data/README.md
 
-const SORU_SAYISI = 15;
+const SORU_SAYISI = 10;
 
 const konu = z.object({
 	kod: z.string().min(1),

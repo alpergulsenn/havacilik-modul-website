@@ -10,7 +10,7 @@ web
 
 - **Birincil:** Türkiye'de uçak bakım teknisyeni lisansına (B1 mekanik, B2 aviyonik) hazırlanan kişiler: SHMYO ve havacılık lisesi öğrencileri, kurs öğrencileri, lisans sınavına girecek teknisyenler, sektöre girmek isteyen gençler.
 - **Geliş durumu:** Çoğunlukla Google aramasından gelirler ("modül 14 soruları", "modül 13 sınavı kaç soru", "SHGM modül sınavı kaç soru"). Bir sorunun cevabını ya da kendini sınamanın bir yolunu ararlar. Siteyi ilk kez görürler, markayı tanımazlar.
-- **Yaptıkları iş:** Bir modülün 15 soruluk deneme testini çözüp nerede olduklarını görmek, sınav kuralları hakkında net ve güvenilir bilgi almak; işe yararsa uygulamayı indirmek.
+- **Yaptıkları iş:** Bir modülün 10 soruluk deneme testini çözüp nerede olduklarını görmek, sınav kuralları hakkında net ve güvenilir bilgi almak; işe yararsa uygulamayı indirmek.
 
 ## Product Purpose
 
@@ -25,7 +25,7 @@ Türkçe, B1 ve B2'ye özel, modül modül hazırlanmış deneme soruları ve a�
 ## Operating Context
 
 - Ziyaretçi büyük olasılıkla telefondadır (arama sonucundan, Instagram bio linkinden).
-- Test bir oturuşta çözülür: 15 soru, her cevapta doğru/yanlış ve açıklama, sonunda sonuç, "yanlışlarını uygulamada çalış" çağrısı, sonucu paylaş butonu. Her soruda "bu soruda hata var" e-posta bağlantısı.
+- Test bir oturuşta çözülür: 10 soru, her cevapta doğru/yanlış ve açıklama, sonunda sonuç, "yanlışlarını uygulamada çalış" çağrısı, sonucu paylaş butonu. Her soruda "bu soruda hata var" e-posta bağlantısı.
 - Instagram hesabı (@havacilikmodul) aynı kitleye konuşur ve siteye trafik getirir.
 
 ## Capabilities and Constraints

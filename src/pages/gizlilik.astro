@@ -5,8 +5,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import KartBasi from '../components/KartBasi.astro';
 import { DESTEK_EPOSTA } from '../site';
+import { tarihYaz, tarihKisa } from '../lib/rehber';
 
-const guncelleme = '6 Aralık 2026';
+const guncelleme = new Date('2026-12-06');
 ---
 
 <BaseLayout
@@ -15,7 +16,7 @@ const guncelleme = '6 Aralık 2026';
 >
 	<div class="kart">
 		<KartBasi
-			hucreler={[{ etiket: 'Bölüm', deger: 'Gizlilik' }, { etiket: 'Güncelleme', deger: '06.12.2026' }]}
+			hucreler={[{ etiket: 'Bölüm', deger: 'Gizlilik' }, { etiket: 'Güncelleme', deger: tarihKisa(guncelleme) }]}
 			yol={[{ ad: 'Ana sayfa', href: '/' }, { ad: 'Gizlilik' }]}
 			baslik="Gizlilik politikası"
 		>
@@ -86,7 +87,7 @@ const guncelleme = '6 Aralık 2026';
 					Bu politika değişirse bu sayfayı güncelleriz; en son güncelleme tarihi aşağıda yazar.
 					Sorun için <a href={`mailto:${DESTEK_EPOSTA}`}>{DESTEK_EPOSTA}</a> adresine yazabilirsin.
 				</p>
-				<p class="tarih">Son güncelleme: {guncelleme}</p>
+				<p class="tarih">Son güncelleme: {tarihYaz(guncelleme)}</p>
 			</section>
 		</div>
 	</div>
@@ -98,6 +99,7 @@ const guncelleme = '6 Aralık 2026';
 		margin-top: 2rem;
 		font: 700 clamp(1.25rem, 3vw, 1.5rem)/1.15 var(--f-baslik); text-transform: uppercase; letter-spacing: 0.01em;
 	}
+	.metin h2 { text-wrap: balance; }
 	.metin h2 + * { margin-top: 0.6rem; }
 	.metin p + p, .metin ul + p, .metin p + ul { margin-top: 0.85rem; }
 	.metin p, .metin ul { max-width: 64ch; }

@@ -38,7 +38,7 @@
 | Sayfa | İçerik |
 | --- | --- |
 | Ana sayfa | Değer önerisi, B1/B2 modül listesi, "Uygulamada neler var" bölümü, App Store butonu |
-| Modül test sayfası (her modüle bir sayfa, ortak modüller tek sayfa) | 15 soruluk deneme testi; doğru/yanlış açıklamalı. Sonunda "yanlışlarını uygulamada çalış" çağrısı, sonucu paylaş butonu. Her soruda "bu soruda hata var" (e-posta) bağlantısı |
+| Modül test sayfası (her modüle bir sayfa, ortak modüller tek sayfa) | 10 soruluk deneme testi; doğru/yanlış açıklamalı. Sonunda "yanlışlarını uygulamada çalış" çağrısı, sonucu paylaş butonu. Her soruda "bu soruda hata var" (e-posta) bağlantısı |
 | Rehber yazısı | Sınav yapısı (soru sayısı, süre, parça, geçme notu), B1/B2 farkı, 90 gün bekleme vb. |
 | SSS | Sık sorulan sorular (FAQ yapılandırılmış verisi) |
 | Gizlilik | Veri toplanmadığını açıklar (App Store için de gerekir) |
@@ -73,9 +73,9 @@
 - [x] 1.4 Özel alan adı: **havacilikmodul.com** (turkticaret.net). DNS: 4 A kaydı (185.199.108-111.153) ve `www` CNAME → alpergulsenn.github.io. Panelde AAAA yok. MX (receive-euw1.forge.rmta.net) e-posta için, dokunulmaz. HTTPS sertifikası çıktı (Let's Encrypt, otomatik yenilenir). `http` ve `www` adresleri https://havacilikmodul.com'a yönleniyor.
 
 ### Faz 2: İçerik ve veri modeli
-- [x] 2.1 Veri şeması (5 Aralık 2026'da yenilendi): `moduller` (`src/data/yapi.json`: modül, lisans, parça, süre, konu, sınavdaki soru sayısı) ve `testler` (`src/data/testler/modul-N-parca-K.json`, parça başına tam 15 soru). İkisi de `npm run sorular` ile ham veriden üretilir, elle düzenlenmez. Format: `src/data/README.md`.
+- [x] 2.1 Veri şeması (5 Aralık 2026'da yenilendi): `moduller` (`src/data/yapi.json`: modül, lisans, parça, süre, konu, sınavdaki soru sayısı) ve `testler` (`src/data/testler/modul-N-parca-K.json`, parça başına tam 10 soru). İkisi de `npm run sorular` ile ham veriden üretilir, elle düzenlenmez. Format: `src/data/README.md`.
 - [x] 2.2 Rehber şeması (`rehber` koleksiyonu): başlık, açıklama, yayın/güncelleme tarihi, en az 1 kaynak (zorunlu), ilgili modüller, SSS, taslak. Format: `src/content/rehber/README.md`.
-- [~] 2.3 Soruları aktar. **Ham veri depoya girmez** (depo herkese açık): Excel ve uygulama JSON'ları `_ham/` (gitignore). Alper JSON'ları olduğu gibi `_ham/sorular/`'a atar, `npm run sorular` parça başına 15 soru seçer (konu ağırlığına göre, kör çözümde tutmayanlar atlanır, iç alanlar yazılmaz). Şu an yalnızca örnek: Modül 14 Parça 1 (120 sorudan 15). Gerçek sorular bekleniyor.
+- [~] 2.3 Soruları aktar. **Ham veri depoya girmez** (depo herkese açık): Excel ve uygulama JSON'ları `_ham/` (gitignore). Alper JSON'ları olduğu gibi `_ham/sorular/`'a atar, `npm run sorular` parça başına 10 soru seçer (konu ağırlığına göre, kör çözümde tutmayanlar atlanır, iç alanlar yazılmaz). Şu an yalnızca örnek: Modül 14 Parça 1 (120 sorudan 10). Gerçek sorular bekleniyor.
 - [ ] 2.4 Soruların teknik kontrolü (Alper ve teknik destek)
 - [~] 2.5 Rehber yazıları. İlk yazı yayında: `b1-b2-modul-listesi.md` (Alper onayladı; %75 doğrulandı; kaynak SHGM SHT-66 talimatı, çünkü SHY-66 yerini SHY-CA ve SHT-66'ya bırakmış görünüyor). Kalan 4 yazı bekliyor.
 - [~] 2.6 SSS metinleri: ilk 9 soru, yalnızca doğrulanmış bilgiler (`src/data/sss.ts`).

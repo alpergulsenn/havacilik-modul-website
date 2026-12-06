@@ -29,8 +29,8 @@ const hazirTestVar = modul.parcalar.some((p) => testler.has(testAnahtari(modul.n
 const baslik = `Modül ${modul.numara}: ${modul.ad}`;
 const title = `Modül ${modul.numara} ${modul.ad} deneme testi (${modul.lisanslar.join(', ')}) | Havacılık Modül`;
 const description = tekParca
-	? `SHGM ${modul.lisanslar.join(' ve ')} Modül ${modul.numara} ${modul.ad} için 15 soruluk ücretsiz deneme testi ve sınavın konu dağılımı: ${soru} soru, ${sure} dakika.`
-	: `SHGM ${modul.lisanslar.join(' ve ')} Modül ${modul.numara} ${modul.ad}: ${modul.parcalar.length} parça sınavı, her parça için 15 soruluk ücretsiz deneme testi ve konu dağılımı.`;
+	? `SHGM ${modul.lisanslar.join(' ve ')} Modül ${modul.numara} ${modul.ad} için 10 soruluk ücretsiz deneme testi ve sınavın konu dağılımı: ${soru} soru, ${sure} dakika.`
+	: `SHGM ${modul.lisanslar.join(' ve ')} Modül ${modul.numara} ${modul.ad}: ${modul.parcalar.length} parça sınavı, her parça için 10 soruluk ücretsiz deneme testi ve konu dağılımı.`;
 ---
 
 <BaseLayout title={title} description={description}>
@@ -49,7 +49,7 @@ const description = tekParca
 			{
 				tekParca ? (
 					<p>
-						{modul.lisanslar.join(' ve ')} modül sınavı için 15 soruluk deneme testi. Her cevaptan sonra doğrusu ve açıklaması
+						{modul.lisanslar.join(' ve ')} modül sınavı için 10 soruluk deneme testi. Her cevaptan sonra doğrusu ve açıklaması
 						gelir. Gerçek sınav {soru} soru, {sure} dakika.
 					</p>
 				) : (

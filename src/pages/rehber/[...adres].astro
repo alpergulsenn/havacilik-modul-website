@@ -6,7 +6,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import KartBasi from '../../components/KartBasi.astro';
 import UygulamaKapanis from '../../components/UygulamaKapanis.astro';
 import Ikon from '../../components/Ikon.astro';
-import { rehberleriAl, tarihYaz, tarihMakine, okumaSuresi, type Rehber } from '../../lib/rehber';
+import { rehberleriAl, tarihYaz, tarihKisa, tarihMakine, okumaSuresi, type Rehber } from '../../lib/rehber';
 import { modulleriAl, modulKodu } from '../../lib/moduller';
 
 export async function getStaticPaths() {
@@ -30,7 +30,7 @@ const dakika = okumaSuresi(yazi.body);
 		<KartBasi
 			hucreler={[
 				{ etiket: 'Rehber', deger: d.taslak ? 'Taslak' : 'Yazı' },
-				{ etiket: 'Güncelleme', deger: tarihMakine(d.guncelleme).split('-').reverse().join('.') },
+				{ etiket: 'Güncelleme', deger: tarihKisa(d.guncelleme) },
 				{ etiket: 'Okuma', deger: `${dakika} dk` },
 			]}
 			yol={[{ ad: 'Rehber', href: '/rehber/' }, { ad: d.baslik }]}
@@ -145,9 +145,9 @@ const dakika = okumaSuresi(yazi.body);
 	.yazi :global(> * + *) { margin-top: 1rem; }
 	.yazi :global(h2) {
 		margin-top: 2.25rem; scroll-margin-top: 1rem;
-		font: 700 clamp(1.4rem, 3.5vw, 1.75rem)/1.1 var(--f-baslik); text-transform: uppercase; letter-spacing: 0.01em;
+		font: 700 clamp(1.4rem, 3.5vw, 1.75rem)/1.1 var(--f-baslik); text-transform: uppercase; letter-spacing: 0.01em; text-wrap: balance;
 	}
-	.yazi :global(h3) { margin-top: 1.75rem; font: 700 1.15rem/1.3 var(--f-govde); }
+	.yazi :global(h3) { margin-top: 1.75rem; font: 700 1.15rem/1.3 var(--f-govde); text-wrap: balance; }
 	.yazi :global(h2 + *), .yazi :global(h3 + *) { margin-top: 0.6rem; }
 	.yazi :global(ul), .yazi :global(ol) { padding-left: 1.25rem; }
 	.yazi :global(li + li) { margin-top: 0.35rem; }
@@ -184,6 +184,7 @@ const dakika = okumaSuresi(yazi.body);
 		display: flex; justify-content: space-between; gap: 1rem;
 	}
 	.sss summary::-webkit-details-marker { display: none; }
+	@media (hover: hover) and (pointer: fine) { .sss summary:hover { background: var(--kagit-koyu); } }
 	.sss summary::after { content: '+'; font: 700 1.1rem/1 var(--f-veri); color: var(--murekkep-2); }
 	.sss details[open] summary::after { content: '−'; }
 	.sss details p { padding-bottom: 1rem; max-width: 62ch; }

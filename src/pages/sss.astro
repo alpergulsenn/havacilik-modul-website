@@ -43,12 +43,13 @@ import { DESTEK_EPOSTA } from '../site';
 	.sss__liste { padding: 0.25rem var(--ic) 1.75rem; max-width: 48rem; }
 	.sss details { border-bottom: 1px solid var(--cizgi); }
 	.sss summary {
-		cursor: pointer; padding: 1rem 0; font-weight: 600; font-size: 1.05rem; line-height: 1.35; list-style: none;
+		cursor: pointer; padding: 1rem 0; font-weight: 600; font-size: 1.05rem; line-height: 1.35; list-style: none; text-wrap: pretty;
 		display: flex; justify-content: space-between; gap: 1rem;
 	}
 	.sss summary::-webkit-details-marker { display: none; }
 	.sss summary::after { content: '+'; font: 700 1.15rem/1.2 var(--f-veri); color: var(--murekkep-2); flex: none; }
 	.sss details[open] summary::after { content: '−'; }
+	@media (hover: hover) and (pointer: fine) { .sss summary:hover { background: var(--kagit-koyu); } }
 	.sss summary:focus-visible { outline: 2px solid var(--damga); outline-offset: 2px; }
 	.sss details p { padding-bottom: 1.1rem; max-width: 62ch; line-height: 1.6; color: var(--murekkep-2); }
 </style>

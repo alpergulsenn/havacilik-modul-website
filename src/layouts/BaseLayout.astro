@@ -53,7 +53,7 @@ const NOINDEX = true;
 		<header class="ust">
 			<a class="ust__marka" href="/">
 				<Image src={logo} alt="" width={36} height={36} loading="eager" />
-				<span>Havacılık Modül</span>
+				<span translate="no">Havacılık Modül</span>
 			</a>
 			<nav aria-label="Ana menü">
 				<ul>
@@ -143,6 +143,9 @@ const NOINDEX = true;
 	.alt__not { max-width: 62ch; }
 	.alt__linkler { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; list-style: none; padding: 0; }
 	.alt__linkler a { color: var(--acik); }
+	@media (hover: hover) and (pointer: fine) {
+		.alt__linkler a:hover { color: var(--damga-parlak); text-decoration-thickness: 2px; }
+	}
 
 	/* Mobilde sabit indirme çubuğu */
 	.sabit-indir {
@@ -150,6 +153,8 @@ const NOINDEX = true;
 		display: flex; align-items: center; gap: 0.6rem;
 		padding: 0.6rem 0.75rem;
 		padding-bottom: max(0.6rem, env(safe-area-inset-bottom));
+		padding-left: max(0.75rem, env(safe-area-inset-left));
+		padding-right: max(0.75rem, env(safe-area-inset-right));
 		background: var(--lacivert); border-top: 1px solid var(--murekkep-2);
 		font: 400 0.8rem/1.2 var(--f-govde); color: var(--gri-mavi);
 	}

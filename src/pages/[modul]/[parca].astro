@@ -31,7 +31,7 @@ const ad = `Modül ${modul.numara} Parça ${parca.no}`;
 const digerleri = modul.parcalar.filter((p) => p.no !== parca.no);
 
 const title = `${ad}: ${parca.ad} deneme testi (${modul.lisanslar.join(', ')}) | Havacılık Modül`;
-const description = `SHGM ${modul.lisanslar.join(' ve ')} ${ad} (${parca.ad}) için 15 soruluk ücretsiz deneme testi ve konu dağılımı: sınavda ${parca.soruSayisi} soru${parca.sure ? `, ${parca.sure} dakika` : ''}.`;
+const description = `SHGM ${modul.lisanslar.join(' ve ')} ${ad} (${parca.ad}) için 10 soruluk ücretsiz deneme testi ve konu dağılımı: sınavda ${parca.soruSayisi} soru${parca.sure ? `, ${parca.sure} dakika` : ''}.`;
 ---
 
 <BaseLayout title={title} description={description}>
@@ -50,7 +50,7 @@ const description = `SHGM ${modul.lisanslar.join(' ve ')} ${ad} (${parca.ad}) i�
 			baslik={`${ad}: ${parca.ad}`}
 		>
 			<p>
-				15 soruluk deneme testi. Her cevaptan sonra doğrusu ve açıklaması gelir. Gerçek sınav {parca.soruSayisi} soru{
+				10 soruluk deneme testi. Her cevaptan sonra doğrusu ve açıklaması gelir. Gerçek sınav {parca.soruSayisi} soru{
 					parca.sure ? `, ${parca.sure} dakika` : ''
 				}.
 			</p>

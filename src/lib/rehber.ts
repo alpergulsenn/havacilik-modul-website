@@ -10,7 +10,10 @@ export async function rehberleriAl(): Promise<Rehber[]> {
 }
 
 const TARIH = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const TARIH_KISA = new Intl.DateTimeFormat('tr-TR', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' });
 export const tarihYaz = (d: Date) => TARIH.format(d);
+/** 06.12.2026 biçimi, bilgi hücreleri için. */
+export const tarihKisa = (d: Date) => TARIH_KISA.format(d);
 export const tarihMakine = (d: Date) => d.toISOString().slice(0, 10);
 
 /** Dakikada ~200 kelimeyle okuma süresi, en az 1 dakika. */

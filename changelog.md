@@ -3,6 +3,8 @@
 Her iş bittiğinde en üste bir satır eklenir. Biçim: `- [görev no] Ne yapıldı (kim)`. Kararlar da buraya yazılır.
 
 ## 6 Aralık 2026
+- [2.1, 3.1] Deneme testi 15 sorudan 10 soruya indi (Alper): `sorular.py`, şema, sayfa metinleri, SSS, ilerleme çubuğu 10 parça. Geçme notu yüzdeyle hesaplanıyor (%75), yani 10 soruda en az 8 doğru gerekir (Claude).
+- [5, 6] web-design-guidelines taraması ve düzeltmeler: odaklanan öğe sabit çubukların arkasında kalmıyor (scroll-padding ve test içi scroll-margin), yatay telefonda çentik boşlukları, kıvrık tırnak, başlıklarda text-wrap, marka adında translate=no, tarihler Intl ile, alt bilgi ve SSS hover (Alper, Claude).
 - [4.6] Gizlilik: uygulama içindeki "Hesabı sil" düğmesi eklendi. KDM-ORG kaynakları (SHGM) okundu: dijital eğitim ve sınav platformunun kullanım kılavuzu, modül sınavı kuralı içermiyor; rehber kaynağı SHT-66 olarak kaldı (Alper, Claude).
 - [4.6] Gizlilik sayfası (`/gizlilik/`): Apple/Google/e-posta girişi, ad, e-posta, ilerleme, Supabase, KVKK hakları, sitenin çerezsiz olduğu. Üst menüye Rehber, alt bilgiye Rehber ve Gizlilik. Karar: site istatistiği şimdilik eklenmedi (Alper, Claude).
 - [2.5] "B1 ve B2 modül listesi" yayına alındı; kaynak SHGM SHT-66 talimatı (Alper onayı, Claude).

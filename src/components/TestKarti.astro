@@ -1,5 +1,5 @@
 ---
-// 15 soruluk deneme testi: iş kartı. JavaScript varsa sorular tek tek gelir,
+// 10 soruluk deneme testi: iş kartı. JavaScript varsa sorular tek tek gelir,
 // üstteki şerit hangi adımın imzalandığını gösterir, son adımdan sonra sonuç açılır.
 // JavaScript yoksa bütün adımlar alt alta görünür, her adımda "Cevabı göster" vardır.
 import SoruAdimi from './SoruAdimi.astro';
@@ -241,7 +241,7 @@ const GECME_YUZDESI = 75;
 <style>
 	.test { border-top: 2px solid var(--murekkep); scroll-margin-top: 0; }
 
-	/* Durum satırı: soru sayacı, doğru/yanlış ve 15 parçalı ilerleme çubuğu. Test sırasında üstte sabit. */
+	/* Durum satırı: soru sayacı, doğru/yanlış ve 10 parçalı ilerleme çubuğu. Test sırasında üstte sabit. */
 	.test__durum { background: var(--kagit); border-bottom: 1px solid var(--cizgi); padding: 0.55rem var(--ic) 0.6rem; }
 	.durum, .serit { max-width: calc(46rem - 2 * var(--ic)); margin-inline: auto; }
 	.durum { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
@@ -252,7 +252,7 @@ const GECME_YUZDESI = 75;
 	.durum__sayac :global(svg) { width: 0.95rem; height: 0.95rem; }
 	.durum__dogru { color: var(--dogru); }
 	.durum__yanlis { color: var(--yanlis); }
-	.serit { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 3px; list-style: none; padding: 0; margin-top: 0.5rem; }
+	.serit { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; list-style: none; padding: 0; margin-top: 0.5rem; }
 	.serit li { height: 6px; background: var(--cizgi); transition: background-color 160ms ease; }
 	.serit li[data-aktif] { background: transparent; box-shadow: inset 0 0 0 1.5px var(--murekkep-2); }
 	.serit li[data-durum='dogru'] { background: var(--dogru); }
@@ -269,6 +269,11 @@ const GECME_YUZDESI = 75;
 	.test--tek .test__adimlar.test__adimlar--kilitli { justify-content: flex-start; }
 	.test--tek :global([data-soru]) { width: 100%; margin-inline: auto; }
 	.test__durum { scroll-margin-top: 0; }
+	/* Odaklanan şık ya da başlık, sabit sayaç ile alttaki düğmenin arkasında kalmasın */
+	.test--tek :global(.adim :is(button, a, h3)) {
+		scroll-margin-top: calc(var(--durum-y, 4rem) + 1rem);
+		scroll-margin-bottom: calc(var(--gezinti-y, 4.5rem) + 1rem);
+	}
 	.test--tek :global(.adim--gecis) { animation: adim-gir 200ms var(--ease-out); }
 	.test--bitti .test__adimlar { display: none; }
 	.test--bitti .test__durum { position: static; }
