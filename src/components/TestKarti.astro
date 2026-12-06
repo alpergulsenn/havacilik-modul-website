@@ -17,10 +17,10 @@ const toplam = test.sorular.length;
 const GECME_YUZDESI = 75;
 ---
 
-<section class="test" id="test" data-test data-ana-eylem data-ad={ad} data-gecme={GECME_YUZDESI} aria-labelledby="test-baslik">
+<section class="test" data-test data-ana-eylem data-ad={ad} data-gecme={GECME_YUZDESI} aria-labelledby="test-baslik">
 	<h2 class="bant" id="test-baslik">Deneme testi <span class="veri">{toplam} soru</span></h2>
 
-	<div class="test__durum" aria-hidden="true">
+	<div class="test__durum" id="test" aria-hidden="true">
 		<p class="durum">
 			<span class="durum__soru">Soru <span class="veri"><span data-adim>1</span>/{toplam}</span></span>
 			<span class="durum__sayac">
@@ -97,12 +97,24 @@ const GECME_YUZDESI = 75;
 		// Bir seferde tek soru: geri kalanlar gizlenir. "Sıradaki soru" hep altta, cevaplanana kadar pasif.
 		test.classList.add('test--tek');
 		gezinti.hidden = false;
+
+		// Soru alanı ekran yüksekliğini doldurur: sayaç ile düğme arası. Ölçüler CSS'e değişken olarak gider.
+		const olc = () => {
+			test.style.setProperty('--durum-y', `${durumKutu.offsetHeight}px`);
+			test.style.setProperty('--gezinti-y', `${gezinti.offsetHeight}px`);
+		};
+		olc();
+		window.addEventListener('resize', olc);
+		const azHareket = window.matchMedia('(prefers-reduced-motion: reduce)');
 		const goster = (i: number, gecis: boolean) => {
 			adimlar.forEach((a, j) => {
 				a.toggleAttribute('data-aktif', j === i);
 				a.classList.toggle('adim--gecis', gecis && j === i);
 			});
 			seritler.forEach((s, j) => s.toggleAttribute('data-aktif', j === i));
+			// Yeni soru yine dikey ortada başlar.
+			adimKutu.classList.remove('test__adimlar--kilitli');
+			adimKutu.style.paddingTop = '';
 			yaz('[data-adim]', i + 1);
 			sonraki.disabled = true;
 			sonrakiMetin.textContent = i === adimlar.length - 1 ? 'Sonucu gör' : 'Sıradaki soru';
@@ -124,19 +136,26 @@ const GECME_YUZDESI = 75;
 			yaz('[data-dogru-sayi]', dogruSayisi);
 			yaz('[data-yanlis-sayi]', yanlisSayisi);
 			sonraki.disabled = false;
-			// Açıklama alttaki düğmenin arkasında kaldıysa soruyu sayaç satırının altına hizala (ilk soruda olur).
-			const aciklama = adim!.querySelector<HTMLElement>('.aciklama__ic');
-			if (aciklama && aciklama.getBoundingClientRect().bottom > window.innerHeight - gezinti.offsetHeight) {
-				hizala();
-			}
+			// Açıklama açılınca soru yerinden zıplamasın: ortadaki konumu sabitlenir, açıklama aşağı doğru açılır.
+			// Ekrana sığmıyorsa soru yalnızca gerektiği kadar yukarı çıkar.
+			const alan = adimKutu.clientHeight;
+			const yeniBoy = adim!.offsetHeight;
+			const eskiBoy = yeniBoy - (adim!.querySelector<HTMLElement>('.aciklama')?.offsetHeight ?? 0);
+			const eskiUst = Math.max(0, (alan - eskiBoy) / 2);
+			adimKutu.style.paddingTop = `${Math.max(0, Math.min(eskiUst, alan - yeniBoy))}px`;
+			adimKutu.classList.add('test__adimlar--kilitli');
+			// Sayfa başlığı hâlâ ekrandaysa test ekranına otur (ilk cevapta).
+			if (Math.abs(hedefKonum() - window.scrollY) > 4) hizala(azHareket.matches ? 'instant' : 'smooth');
 			// Açıklama ekran okuyucuda okunur. Klavyeyle cevaplayan için sıradaki hamle "Sıradaki soru".
 			if (klavye) sonraki.focus({ preventScroll: true });
 		});
 
-		// Soru, sabit sayaç satırının hemen altından başlasın.
-		function hizala() {
-			const hedef = adimKutu.getBoundingClientRect().top + window.scrollY - durumKutu.offsetHeight;
-			window.scrollTo({ top: hedef, behavior: 'instant' });
+		// Test ekranı: sayaç satırı en üstte, soru alanı ve düğme ekranı tam doldurur.
+		function hedefKonum() {
+			return adimKutu.getBoundingClientRect().top + window.scrollY - durumKutu.offsetHeight;
+		}
+		function hizala(davranis: ScrollBehavior = 'instant') {
+			window.scrollTo({ top: hedefKonum(), behavior: davranis });
 		}
 		const basaGel = (el: HTMLElement) => {
 			hizala();
@@ -224,7 +243,7 @@ const GECME_YUZDESI = 75;
 
 	/* Durum satırı: soru sayacı, doğru/yanlış ve 15 parçalı ilerleme çubuğu. Test sırasında üstte sabit. */
 	.test__durum { background: var(--kagit); border-bottom: 1px solid var(--cizgi); padding: 0.55rem var(--ic) 0.6rem; }
-	.durum, .serit { max-width: calc(46rem - 2 * var(--ic)); }
+	.durum, .serit { max-width: calc(46rem - 2 * var(--ic)); margin-inline: auto; }
 	.durum { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 	.durum__soru { font: 700 0.8rem/1 var(--f-baslik); letter-spacing: 0.12em; text-transform: uppercase; }
 	.durum__soru .veri { font-size: 0.95rem; letter-spacing: 0; margin-left: 0.3rem; }
@@ -242,6 +261,14 @@ const GECME_YUZDESI = 75;
 	/* JavaScript açıkken tek soru */
 	.test--tek .test__durum { position: sticky; top: 0; z-index: 2; }
 	.test--tek :global([data-soru]:not([data-aktif])) { display: none; }
+	/* Soru alanı: sayaç ile alttaki düğme arasındaki ekranı doldurur, soru dikey ortada */
+	.test--tek:not(.test--bitti) .test__adimlar {
+		min-height: calc(100svh - var(--durum-y, 4rem) - var(--gezinti-y, 4.5rem));
+		display: flex; flex-direction: column; justify-content: center;
+	}
+	.test--tek .test__adimlar.test__adimlar--kilitli { justify-content: flex-start; }
+	.test--tek :global([data-soru]) { width: 100%; margin-inline: auto; }
+	.test__durum { scroll-margin-top: 0; }
 	.test--tek :global(.adim--gecis) { animation: adim-gir 200ms var(--ease-out); }
 	.test--bitti .test__adimlar { display: none; }
 	.test--bitti .test__durum { position: static; }
@@ -254,11 +281,9 @@ const GECME_YUZDESI = 75;
 		background: var(--kagit); border-top: 1px solid var(--cizgi);
 	}
 	.test__gezinti[hidden] { display: none; }
-	.test__gezinti .dugme { width: 100%; min-height: 3rem; }
+	.test__gezinti { display: flex; justify-content: center; }
+	.test__gezinti .dugme { width: 100%; max-width: calc(46rem - 2 * var(--ic)); min-height: 3rem; }
 	.test__gezinti .dugme:disabled { opacity: 0.35; cursor: default; }
-	@media (min-width: 56rem) {
-		.test__gezinti .dugme { width: auto; min-width: 16rem; }
-	}
 
 	/* Sonuç */
 	.sonuc { animation: adim-gir 200ms var(--ease-out); }

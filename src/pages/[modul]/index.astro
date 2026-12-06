@@ -98,7 +98,7 @@ const description = tekParca
 							<div class="parca__ic">
 								<p class="parca__ad">{p.ad}</p>
 								{test ? (
-									<a class="dugme dugme--dolu" href={parcaAdresi(modul, p.no)}>
+									<a class="dugme dugme--dolu" href={`${parcaAdresi(modul, p.no)}#test`}>
 										Parça {p.no} testini çöz <Ikon ad="ok" />
 									</a>
 								) : (

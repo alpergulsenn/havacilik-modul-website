@@ -3,6 +3,7 @@
 Her iş bittiğinde en üste bir satır eklenir. Biçim: `- [görev no] Ne yapıldı (kim)`. Kararlar da buraya yazılır.
 
 ## 6 Aralık 2026
+- [3.1] Test ekranı: soru alanı ekranı dolduruyor, soru dikey ortada; açıklama açılınca soru yerinde kalıyor, sığmazsa gerektiği kadar yukarı çıkıyor. İlk cevapta sayfa test ekranına yumuşakça oturuyor. Teste giden bağlantılar `#test` ile açılıyor (Alper, Claude).
 - [4.2] Sekme simgesi (favicon) ve iPhone ana ekran simgesi logomuzla değiştirildi, Astro'nun varsayılan simgesi silindi. Alt bilgiye LinkedIn eklendi. "Tamamen ücretsiz" büyütüldü. Şıklar mavi/lacivert kalıyor (Alper, Claude).
 - [3.1, 4.2, 4.3] İlerleme çubuğu ve sayaçta doğru sönük yeşil (#2f7a57), yanlış kiremit kırmızısı (#a8423c). Kapanış metni: 300+ konu anlatımı, 8000+ soru (sınav tarzında), gerçek sınavla birebir denemeler, tamamen ücretsiz. "Konu başına 20+ soru" ifadesi kaldırıldı. Alt bilgiye YouTube ve LinkedIn yeri açıldı; bağlantılar `src/site.ts`'e girilince görünecek (Alper, Claude).
 - [3.1, 4.4] Karar: Deneme testi iş kartı değil, sade sınav ekranı (Alper, mobil denemeden sonra). Numara ve imza sütunu kaldırıldı, yazılar küçüldü, konu açıklamaya taşındı. Üstte sabit sayaç ve ilerleme çubuğu, altta sabit "Sıradaki soru"; soru telefonda tek ekrana sığıyor. Ana sayfadaki örnek soru metni güncellendi (Claude).
