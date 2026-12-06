@@ -154,6 +154,6 @@
 ## 7. Sıradaki adım
 - **Durum (6 Aralık 2026):** Faz 0'ın çoğu ve Faz 1 bitti; 2.1-2.2 bitti. Site https://havacilikmodul.com adresinde yayında ama boş iskelet ve `noindex`.
 - **Şu an: Adım 3, inşa (Faz 4).** Ana sayfa, modül sayfaları ve test bileşeni yapıldı (yalnızca Modül 14'ün testi var, diğerleri soru bekliyor). Sıradaki: rehber yazısı şablonu (4.5), SSS, gizlilik ve destek sayfaları (4.6); ardından web-design-guidelines taraması. App Store düğmesi şimdilik `/#uygulama`'ya gidiyor (App ID yok); yayından önce Apple'ın resmi rozeti konacak.
-- Alper: YouTube ve LinkedIn bağlantıları (alt bilgiye eklenecek, `src/site.ts`).
+- Alper: YouTube bağlantısı (alt bilgiye eklenecek, `src/site.ts`). LinkedIn eklendi.
 - Alper: Gerçek sorular geldikçe `_ham/sorular/` altına JSON olarak konur, `npm run sorular` çalıştırılır (2.3).
 - Claude: İstenirse rehber yazısı taslakları (2.5). Bilgiler SHGM kaynağından doğrulanır.
