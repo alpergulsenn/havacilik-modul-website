@@ -58,6 +58,7 @@ const NOINDEX = true;
 			<nav aria-label="Ana menü">
 				<ul>
 					<li><a href="/#moduller">Modüller</a></li>
+					<li><a href="/rehber/">Rehber</a></li>
 					<li><a href="/#uygulama">Uygulama</a></li>
 				</ul>
 			</nav>
@@ -75,7 +76,9 @@ const NOINDEX = true;
 			<ul class="alt__linkler" aria-label="Sayfalar">
 				<li><a href="/#moduller">Modüller</a></li>
 				<li><a href="/sss/">Sık sorulanlar</a></li>
+				<li><a href="/rehber/">Rehber</a></li>
 				<li><a href="/destek/">Destek</a></li>
+				<li><a href="/gizlilik/">Gizlilik</a></li>
 			</ul>
 			<ul class="alt__linkler" aria-label="İletişim">
 				<li><a href={`mailto:${DESTEK_EPOSTA}`}>{DESTEK_EPOSTA}</a></li>
@@ -125,7 +128,7 @@ const NOINDEX = true;
 	}
 	.ust nav a:hover { color: var(--acik); text-decoration: underline; }
 	@media (max-width: 30rem) {
-		.ust li + li { display: none; }
+		.ust li:nth-child(n + 3) { display: none; }
 		.ust__marka span { font-size: 0.95rem; }
 	}
 

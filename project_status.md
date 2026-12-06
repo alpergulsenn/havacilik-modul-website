@@ -77,7 +77,7 @@
 - [x] 2.2 Rehber şeması (`rehber` koleksiyonu): başlık, açıklama, yayın/güncelleme tarihi, en az 1 kaynak (zorunlu), ilgili modüller, SSS, taslak. Format: `src/content/rehber/README.md`.
 - [~] 2.3 Soruları aktar. **Ham veri depoya girmez** (depo herkese açık): Excel ve uygulama JSON'ları `_ham/` (gitignore). Alper JSON'ları olduğu gibi `_ham/sorular/`'a atar, `npm run sorular` parça başına 15 soru seçer (konu ağırlığına göre, kör çözümde tutmayanlar atlanır, iç alanlar yazılmaz). Şu an yalnızca örnek: Modül 14 Parça 1 (120 sorudan 15). Gerçek sorular bekleniyor.
 - [ ] 2.4 Soruların teknik kontrolü (Alper ve teknik destek)
-- [~] 2.5 Rehber yazıları. İlk taslak: `b1-b2-modul-listesi.md` (tablolar `yapi.json`'dan). Yayın öncesi Alper doğrulayacak: SHY-66 resmi bağlantısı, "geçme notu her parça için %75".
+- [~] 2.5 Rehber yazıları. İlk yazı yayında: `b1-b2-modul-listesi.md` (Alper onayladı; %75 doğrulandı; kaynak SHGM SHT-66 talimatı, çünkü SHY-66 yerini SHY-CA ve SHT-66'ya bırakmış görünüyor). Kalan 4 yazı bekliyor.
 - [~] 2.6 SSS metinleri: ilk 9 soru, yalnızca doğrulanmış bilgiler (`src/data/sss.ts`).
 - [ ] 2.7 Gizlilik ve destek metinleri
 
@@ -94,7 +94,7 @@
 - [~] 4.3 Ana sayfa yapıldı (`src/pages/index.astro`): kart başlığı, başlık, B1/B2 filtreli modül listesi, örnek soru adımı, uygulama özellikleri ve ekranlar, kapanış. impeccable gözden geçirmesindeki düzeltmeler yapıldı (mobil sabit çubuk iki eylem, DİKKAT kutusu, şık okunurluğu, ekranlar masaüstünde ızgara). Uygulama özellik rakamları Alper onayıyla eklendi (300+ konu, konu başına 20+ soru, 8000+ soru, birebir konu dağılımı).
 - [x] 4.4 Modül sayfası `/modul-N/` (kart başı, test ya da parça listesi, konu dağılımı tablosu) ve parça test sayfası `/modul-N/parca-K/` (yalnızca testi hazır parçalar). Testi olmayan parçada "hazırlanıyor".
 - [x] 4.5 Rehber şablonu: `/rehber/` listesi ve `/rehber/<adres>/` yazı sayfası (içindekiler, kaynaklar, son güncelleme, SSS, ilgili modüller). Taslaklar (`taslak: true`) yalnızca geliştirme sunucusunda görünür.
-- [~] 4.6 SSS (`/sss/`, sorular `src/data/sss.ts`) ve destek (`/destek/`, App Store destek bağlantısı olacak) yapıldı; alt bilgiden bağlı. Gizlilik sayfası, uygulamanın topladığı veriler Alper'den gelince yazılacak.
+- [x] 4.6 SSS (`/sss/`), destek (`/destek/`) ve gizlilik (`/gizlilik/`, App Store gizlilik bağlantısı) sayfaları. Gizlilik: giriş Apple/Google/e-posta; ad, e-posta, ilerleme; Supabase. Site istatistiği yok; eklenirse gizlilik sayfası güncellenir. Üst menüye ve alt bilgiye Rehber, alt bilgiye Gizlilik eklendi.
 - [~] 4.7 Open Graph görselleri. Genel görsel `public/og.png` (1200×630) hazır; modül başına görseller sonra.
 
 ### Faz 5: Teknik SEO
@@ -153,6 +153,6 @@
 
 ## 7. Sıradaki adım
 - **Durum (6 Aralık 2026):** Faz 0'ın çoğu ve Faz 1 bitti; 2.1-2.2 bitti. Site https://havacilikmodul.com adresinde yayında ama boş iskelet ve `noindex`.
-- **Şu an: Adım 3, inşa (Faz 4).** Ana sayfa, modül sayfaları ve test bileşeni yapıldı (yalnızca Modül 14'ün testi var, diğerleri soru bekliyor). Rehber şablonu (4.5), SSS ve destek hazır. Sıradaki: gizlilik sayfası (Alper'in bilgisiyle); ardından web-design-guidelines taraması. App Store düğmesi şimdilik `/#uygulama`'ya gidiyor (App ID yok); yayından önce Apple'ın resmi rozeti konacak.
+- **Şu an: Adım 3, inşa (Faz 4).** Ana sayfa, modül sayfaları ve test bileşeni yapıldı (yalnızca Modül 14'ün testi var, diğerleri soru bekliyor). Rehber (ilk yazı yayında), SSS, destek ve gizlilik hazır. Sıradaki: web-design-guidelines taraması (bulgular listelenir, düzeltmeler Alper'e sorulur). App Store düğmesi şimdilik `/#uygulama`'ya gidiyor (App ID yok); yayından önce Apple'ın resmi rozeti konacak.
 - Alper: Gerçek sorular geldikçe `_ham/sorular/` altına JSON olarak konur, `npm run sorular` çalıştırılır (2.3).
 - Claude: İstenirse rehber yazısı taslakları (2.5). Bilgiler SHGM kaynağından doğrulanır.

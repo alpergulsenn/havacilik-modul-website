@@ -1,0 +1,109 @@
+---
+// Gizlilik politikası: /gizlilik/ (App Store'daki "Gizlilik politikası bağlantısı" da bu sayfa)
+// Bilgiler Alper'in verdikleri: giriş Apple, Google ve e-posta; ad, e-posta, ilerleme; Supabase.
+// Siteye istatistik aracı eklenirse "Bu site" bölümü güncellenmeli.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import KartBasi from '../components/KartBasi.astro';
+import { DESTEK_EPOSTA } from '../site';
+
+const guncelleme = '6 Aralık 2026';
+---
+
+<BaseLayout
+	title="Gizlilik politikası | Havacılık Modül"
+	description="Havacılık Modül uygulaması ve sitesi hangi bilgileri toplar, nerede saklar, ne için kullanır; hesabını ve verilerini nasıl sildirirsin."
+>
+	<div class="kart">
+		<KartBasi
+			hucreler={[{ etiket: 'Bölüm', deger: 'Gizlilik' }, { etiket: 'Güncelleme', deger: '06.12.2026' }]}
+			yol={[{ ad: 'Ana sayfa', href: '/' }, { ad: 'Gizlilik' }]}
+			baslik="Gizlilik politikası"
+		>
+			<p>Kısaca: çalışmanı kaydetmek için gereken kadar bilgi alıyoruz, satmıyoruz, reklam için kullanmıyoruz.</p>
+		</KartBasi>
+
+		<div class="metin">
+			<section aria-labelledby="g-uygulama">
+				<h2 id="g-uygulama">Uygulamada toplanan bilgiler</h2>
+				<p>Hesap açtığında ve uygulamayı kullandığında şunlar kaydedilir:</p>
+				<ul>
+					<li><strong>Adın ve e-posta adresin.</strong> Apple ile girişte Apple'ın sana verdiği gizli e-posta adresini seçebilirsin; o zaman gerçek adresini görmeyiz.</li>
+					<li><strong>Çalışma ilerlemen.</strong> Çözdüğün sorular, cevapların ve deneme sonuçların.</li>
+				</ul>
+			</section>
+
+			<section aria-labelledby="g-giris">
+				<h2 id="g-giris">Giriş yöntemleri</h2>
+				<p>
+					Uygulamaya Apple, Google ya da e-posta ile girebilirsin. Apple veya Google ile girdiğinde şifren bize gelmez;
+					yalnızca girişin doğrulandığı bilgisi ve izin verdiğin ad ile e-posta gelir. Bu girişlerde Apple'ın ve Google'ın kendi gizlilik politikaları da geçerlidir.
+				</p>
+			</section>
+
+			<section aria-labelledby="g-kullanim">
+				<h2 id="g-kullanim">Bilgiler ne için kullanılır</h2>
+				<ul>
+					<li>Hesabını açmak ve seni tanımak.</li>
+					<li>İlerlemeni kaydetmek; telefon değiştirdiğinde ya da uygulamayı yeniden yüklediğinde kaldığın yerden devam edebilmen için.</li>
+					<li>Destek için bize yazdığında sana cevap vermek.</li>
+				</ul>
+				<p>Bilgilerini satmıyoruz, kiralamıyoruz ve reklam amacıyla kullanmıyoruz.</p>
+			</section>
+
+			<section aria-labelledby="g-saklama">
+				<h2 id="g-saklama">Nerede saklanır</h2>
+				<p>
+					Hesap ve ilerleme bilgilerin, uygulamanın altyapı hizmeti olan <strong>Supabase</strong> üzerinde saklanır.
+					Supabase bu bilgileri bizim adımıza tutar, kendi amaçları için kullanmaz. Bilgiler aktarım sırasında şifrelenir.
+				</p>
+			</section>
+
+			<section aria-labelledby="g-silme">
+				<h2 id="g-silme">Hesabını ve bilgilerini silmek</h2>
+				<p>
+					Hesabını istediğin zaman uygulamanın içindeki <strong>Hesabı sil</strong> düğmesiyle silebilirsin; hesabın ve ona bağlı
+					bilgilerin silinir. Uygulamaya giremiyorsan hesabındaki e-posta adresinden
+					<a href={`mailto:${DESTEK_EPOSTA}?subject=${encodeURIComponent('Hesap silme')}`}>{DESTEK_EPOSTA}</a> adresine yaz, biz sileriz.
+				</p>
+				<p>
+					6698 sayılı Kişisel Verilerin Korunması Kanunu'nun 11. maddesi gereği, hakkında hangi bilgilerin tutulduğunu öğrenme,
+					düzeltilmesini ya da silinmesini isteme hakkın var. Başvurularına en geç 30 gün içinde cevap veririz.
+				</p>
+			</section>
+
+			<section aria-labelledby="g-site">
+				<h2 id="g-site">Bu site</h2>
+				<p>
+					havacilikmodul.com çerez kullanmaz, ziyaretçi istatistiği toplamaz ve hesap istemez. Deneme testlerindeki cevapların
+					yalnızca tarayıcında kalır, bize gönderilmez. Site GitHub Pages üzerinde barındırılır; GitHub güvenlik amacıyla
+					ziyaretçilerin IP adreslerini kendi kayıtlarında tutabilir.
+				</p>
+			</section>
+
+			<section aria-labelledby="g-degisiklik">
+				<h2 id="g-degisiklik">Değişiklikler ve iletişim</h2>
+				<p>
+					Bu politika değişirse bu sayfayı güncelleriz; en son güncelleme tarihi aşağıda yazar.
+					Sorun için <a href={`mailto:${DESTEK_EPOSTA}`}>{DESTEK_EPOSTA}</a> adresine yazabilirsin.
+				</p>
+				<p class="tarih">Son güncelleme: {guncelleme}</p>
+			</section>
+		</div>
+	</div>
+</BaseLayout>
+
+<style>
+	.metin { border-top: 2px solid var(--murekkep); padding: 0.5rem var(--ic) 2.5rem; max-width: 48rem; font-size: 1.0625rem; line-height: 1.65; }
+	.metin h2 {
+		margin-top: 2rem;
+		font: 700 clamp(1.25rem, 3vw, 1.5rem)/1.15 var(--f-baslik); text-transform: uppercase; letter-spacing: 0.01em;
+	}
+	.metin h2 + * { margin-top: 0.6rem; }
+	.metin p + p, .metin ul + p, .metin p + ul { margin-top: 0.85rem; }
+	.metin p, .metin ul { max-width: 64ch; }
+	.metin ul { padding-left: 1.25rem; }
+	.metin li + li { margin-top: 0.4rem; }
+	.metin a { color: var(--damga); overflow-wrap: anywhere; }
+	.metin strong { font-weight: 700; }
+	.tarih { margin-top: 1.5rem !important; font-size: 0.9rem; color: var(--murekkep-2); }
+</style>

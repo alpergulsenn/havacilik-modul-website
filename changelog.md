@@ -3,6 +3,10 @@
 Her iş bittiğinde en üste bir satır eklenir. Biçim: `- [görev no] Ne yapıldı (kim)`. Kararlar da buraya yazılır.
 
 ## 6 Aralık 2026
+- [4.6] Gizlilik: uygulama içindeki "Hesabı sil" düğmesi eklendi. KDM-ORG kaynakları (SHGM) okundu: dijital eğitim ve sınav platformunun kullanım kılavuzu, modül sınavı kuralı içermiyor; rehber kaynağı SHT-66 olarak kaldı (Alper, Claude).
+- [4.6] Gizlilik sayfası (`/gizlilik/`): Apple/Google/e-posta girişi, ad, e-posta, ilerleme, Supabase, KVKK hakları, sitenin çerezsiz olduğu. Üst menüye Rehber, alt bilgiye Rehber ve Gizlilik. Karar: site istatistiği şimdilik eklenmedi (Alper, Claude).
+- [2.5] "B1 ve B2 modül listesi" yayına alındı; kaynak SHGM SHT-66 talimatı (Alper onayı, Claude).
+- [4.6] Destek başlıkları "Uygulamada sorun varsa", "Soruda hata varsa" (Alper).
 - [4.6, 2.6] SSS (`/sss/`, 9 soru) ve destek (`/destek/`: uygulama sorunu ve soru hatası için hazır e-posta şablonları, sosyal hesaplar) sayfaları. Alt bilgiye Modüller, Sık sorulanlar, Destek bağlantıları eklendi (Claude).
 - [4.2] Alt bilgiye YouTube bağlantısı eklendi (Alper, Claude).
 - [4.5, 2.5] Rehber şablonu: `/rehber/` ve `/rehber/<adres>/` (içindekiler, kaynaklar, son güncelleme, SSS, ilgili modüller, düzeltme e-postası). Taslaklar yalnızca geliştirme sunucusunda. İlk taslak "B1 ve B2 modül listesi" (Claude).
