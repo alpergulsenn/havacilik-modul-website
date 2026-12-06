@@ -131,10 +131,10 @@ const ozellikler = [
 							<span><strong>Dikkat.</strong> Sorular deneme sorularıdır. SHGM ile bağlantımız yoktur.</span>
 						</p>
 					</div>
-					<SoruAdimi no={1} soru={ornekSoru} />
+					<SoruAdimi no={1} soru={ornekSoru} kaynak={`Modül ${ornekModul.numara} Parça ${ornekTest.data.parca}`} />
 					<div class="ornek__devam">
 						<a class="dugme dugme--dolu" href={`/modul-${ornekModul.numara}/`}>
-							Kalan 14 adımı çöz <Ikon ad="ok" />
+							Testin tamamını çöz <Ikon ad="ok" />
 						</a>
 					</div>
 				</section>
@@ -242,7 +242,9 @@ const ozellikler = [
 		transition: background-color 120ms var(--ease-out);
 	}
 	.modul a:hover { background: var(--kagit-koyu); }
-	.modul a:hover :global(.modul__ok) { transform: translateX(3px); }
+	@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+		.modul a:hover :global(.modul__ok) { transform: translateX(3px); }
+	}
 	.modul__kod {
 		display: grid; place-items: center; font-weight: 700; font-size: 0.95rem;
 		border-right: 1px solid var(--cizgi);

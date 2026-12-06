@@ -3,6 +3,7 @@
 Her iş bittiğinde en üste bir satır eklenir. Biçim: `- [görev no] Ne yapıldı (kim)`. Kararlar da buraya yazılır.
 
 ## 6 Aralık 2026
+- [3.1-3.5, 4.4] Test bileşeni ve modül sayfaları: `/modul-N/` (15 sayfa) ve `/modul-N/parca-K/`, `TestKarti` (tek tek sorular, 15 hücrelik imza şeridi, sonuç ekranı, paylaş, tekrar çöz), `KonuDagilimi` tablosu, "Bu soruda hata var" e-postası. Şıklar radyodan düğmeye çevrildi. Global "hareketi sıfırla" kuralı kaldırıldı, her bileşen kendi azaltılmış hareketini taşıyor. Edge ile uçtan uca denendi, JS hatası yok (Claude).
 - [4.3] Uygulama özellikleri Alper'in verdiği bilgiyle güncellendi: 300+ konu, konu başına 20+ soru, toplam 8000+ soru, konu dağılımı bilgisi, denemeler gerçek sınavla birebir (konu dağılımı, soru sayısı, süre). Ana sayfa commit edilip yayına alındı (Alper, Claude).
 - [4.3, 4.7] Ana sayfa gözden geçirmesi sonrası düzeltmeler: mobil sabit çubukta "Modülünü seç" + "App Store", kartın içinde DİKKAT kutusu (deneme sorusu / SHGM notu), konu etiketi sorunun altına alındı, cevaplanan şıklar daha okunur, ekran görüntüleri masaüstünde kaydırmasız. Doğrulanmamış "300+ konu" ve "20+ soru" ifadeleri çıkarıldı. Genel paylaşım görseli `public/og.png` eklendi. Mobil sabit çubuk, sayfadaki asıl düğmeler ekrandayken gizleniyor; aynı eylem iki kez görünmüyor. Gözden geçirmedeki bütün maddeler kapandı (Claude).
 

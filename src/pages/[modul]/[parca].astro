@@ -1,0 +1,112 @@
+---
+// Parça test sayfası: /modul-N/parca-K/
+// Yalnızca çok parçalı modüllerde ve testi hazır olan parçalar için üretilir.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import KartBasi from '../../components/KartBasi.astro';
+import TestKarti from '../../components/TestKarti.astro';
+import KonuDagilimi from '../../components/KonuDagilimi.astro';
+import UygulamaKapanis from '../../components/UygulamaKapanis.astro';
+import {
+	modulleriAl, testleriAl, testAnahtari, modulKodu, lisansMetni, parcaAdresi, type Modul, type Parca, type Test,
+} from '../../lib/moduller';
+
+export async function getStaticPaths() {
+	const moduller = await modulleriAl();
+	const testler = await testleriAl();
+	return moduller
+		.filter((m) => m.parcalar.length > 1)
+		.flatMap((modul) =>
+			modul.parcalar
+				.filter((p) => testler.has(testAnahtari(modul.numara, p.no)))
+				.map((parca) => ({
+					params: { modul: modul.id, parca: `parca-${parca.no}` },
+					props: { modul, parca, test: testler.get(testAnahtari(modul.numara, parca.no))! },
+				})),
+		);
+}
+
+const { modul, parca, test } = Astro.props as { modul: Modul; parca: Parca; test: Test };
+const testler = await testleriAl();
+const ad = `Modül ${modul.numara} Parça ${parca.no}`;
+const digerleri = modul.parcalar.filter((p) => p.no !== parca.no);
+
+const title = `${ad}: ${parca.ad} deneme testi (${modul.lisanslar.join(', ')}) | Havacılık Modül`;
+const description = `SHGM ${modul.lisanslar.join(' ve ')} ${ad} (${parca.ad}) için 15 soruluk ücretsiz deneme testi ve konu dağılımı: sınavda ${parca.soruSayisi} soru${parca.sure ? `, ${parca.sure} dakika` : ''}.`;
+---
+
+<BaseLayout title={title} description={description}>
+	<div class="kart">
+		<KartBasi
+			hucreler={[
+				{ etiket: 'Modül', deger: modulKodu(modul.numara) },
+				{ etiket: 'Parça', deger: `${parca.no}/${modul.parcalar.length}` },
+				{ etiket: 'Lisans', deger: lisansMetni(modul) },
+			]}
+			yol={[
+				{ ad: 'Modüller', href: '/#moduller' },
+				{ ad: modulKodu(modul.numara), href: `/${modul.id}/` },
+				{ ad: `Parça ${parca.no}` },
+			]}
+			baslik={`${ad}: ${parca.ad}`}
+		>
+			<p>
+				15 soruluk deneme testi. Her cevaptan sonra doğrusu ve açıklaması gelir. Gerçek sınav {parca.soruSayisi} soru{
+					parca.sure ? `, ${parca.sure} dakika` : ''
+				}.
+			</p>
+		</KartBasi>
+
+		<TestKarti test={test} ad={ad} />
+
+		<section class="dagilim-bolumu" aria-labelledby="dagilim-baslik">
+			<h2 class="bant" id="dagilim-baslik">
+				Sınavda konu dağılımı <span class="veri">{parca.soruSayisi} soru{parca.sure ? ` · ${parca.sure} dk` : ''}</span>
+			</h2>
+			<div class="dagilim-bolumu__ic">
+				<p>Gerçek sınavda hangi konudan kaç soru çıkıyor. Deneme testindeki sorular da bu ağırlıkla seçildi.</p>
+				<KonuDagilimi parca={parca} />
+			</div>
+		</section>
+
+		<section class="diger" aria-labelledby="diger-baslik">
+			<h2 class="bant" id="diger-baslik">Modülün diğer parçaları</h2>
+			<ul role="list">
+				{
+					digerleri.map((p) => {
+						const hazir = testler.has(testAnahtari(modul.numara, p.no));
+						return (
+							<li>
+								{hazir ? (
+									<a href={parcaAdresi(modul, p.no)}>
+										<span class="veri">P{p.no}</span> {p.ad}
+									</a>
+								) : (
+									<span>
+										<span class="veri">P{p.no}</span> {p.ad} <em>hazırlanıyor</em>
+									</span>
+								)}
+							</li>
+						);
+					})
+				}
+			</ul>
+		</section>
+
+		<UygulamaKapanis />
+	</div>
+</BaseLayout>
+
+<style>
+	.dagilim-bolumu { border-top: 2px solid var(--murekkep); }
+	.dagilim-bolumu__ic { padding: 1.25rem var(--ic) 1.75rem; display: grid; gap: 1rem; max-width: 48rem; }
+	.dagilim-bolumu__ic > p { color: var(--murekkep-2); max-width: 56ch; }
+	.diger { border-top: 2px solid var(--murekkep); }
+	.diger ul { list-style: none; padding: 0; }
+	.diger li > * { display: block; padding: 0.85rem var(--ic); border-bottom: 1px solid var(--cizgi); }
+	.diger a { text-decoration: none; font-weight: 600; }
+	@media (hover: hover) and (pointer: fine) {
+		.diger a:hover { background: var(--kagit-koyu); }
+	}
+	.diger .veri { margin-right: 0.5rem; color: var(--murekkep-2); }
+	.diger em { font-style: normal; font-size: 0.85rem; color: var(--murekkep-2); margin-left: 0.5rem; }
+</style>

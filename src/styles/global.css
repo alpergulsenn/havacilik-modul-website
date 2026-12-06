@@ -139,9 +139,7 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 .dugme--acik { background: var(--acik); color: var(--lacivert); border-color: var(--acik); }
 .dugme--acik:hover { background: var(--kagit-koyu); border-color: var(--kagit-koyu); }
 
-@media (prefers-reduced-motion: reduce) {
-	*, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
-}
+/* Hareket azaltma her bileşenin kendi stilinde: kayma ve büyüme kalkar, yalnızca opaklık kalır. */
 
 /* DİKKAT kutusu: turuncunun tek kullanım yeri */
 .dikkat {

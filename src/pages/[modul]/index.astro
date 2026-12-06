@@ -1,0 +1,137 @@
+---
+// Modül sayfası: /modul-N/
+// Tek parçalı modülde test bu sayfadadır; çok parçalıda parçalar listelenir, testler /modul-N/parca-K/ sayfalarında.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import KartBasi from '../../components/KartBasi.astro';
+import TestKarti from '../../components/TestKarti.astro';
+import KonuDagilimi from '../../components/KonuDagilimi.astro';
+import UygulamaKapanis from '../../components/UygulamaKapanis.astro';
+import Ikon from '../../components/Ikon.astro';
+import {
+	modulleriAl, testleriAl, testAnahtari, modulKodu, lisansMetni, parcaAdresi, toplamSoru, toplamSure, type Modul,
+} from '../../lib/moduller';
+
+export async function getStaticPaths() {
+	const moduller = await modulleriAl();
+	return moduller.map((modul) => ({ params: { modul: modul.id }, props: { modul } }));
+}
+
+const { modul } = Astro.props as { modul: Modul };
+const testler = await testleriAl();
+const tekParca = modul.parcalar.length === 1;
+const ortak = modul.lisanslar.length === 2;
+const lisans = lisansMetni(modul);
+const soru = toplamSoru(modul);
+const sure = toplamSure(modul);
+const tekTest = tekParca ? testler.get(testAnahtari(modul.numara, 1)) : undefined;
+const hazirTestVar = modul.parcalar.some((p) => testler.has(testAnahtari(modul.numara, p.no)));
+
+const baslik = `Modül ${modul.numara}: ${modul.ad}`;
+const title = `Modül ${modul.numara} ${modul.ad} deneme testi (${modul.lisanslar.join(', ')}) | Havacılık Modül`;
+const description = tekParca
+	? `SHGM ${modul.lisanslar.join(' ve ')} Modül ${modul.numara} ${modul.ad} için 15 soruluk ücretsiz deneme testi ve sınavın konu dağılımı: ${soru} soru, ${sure} dakika.`
+	: `SHGM ${modul.lisanslar.join(' ve ')} Modül ${modul.numara} ${modul.ad}: ${modul.parcalar.length} parça sınavı, her parça için 15 soruluk ücretsiz deneme testi ve konu dağılımı.`;
+---
+
+<BaseLayout title={title} description={description}>
+	<div class="kart">
+		<KartBasi
+			hucreler={[
+				{ etiket: 'Modül', deger: modulKodu(modul.numara) },
+				{ etiket: 'Lisans', deger: lisans },
+				...(tekParca
+					? [{ etiket: 'Soru', deger: String(soru) }, { etiket: 'Süre', deger: `${sure} dk` }]
+					: [{ etiket: 'Parça', deger: String(modul.parcalar.length) }]),
+			]}
+			yol={[{ ad: 'Modüller', href: '/#moduller' }, { ad: modulKodu(modul.numara) }]}
+			baslik={baslik}
+		>
+			{
+				tekParca ? (
+					<p>
+						{modul.lisanslar.join(' ve ')} modül sınavı için 15 soruluk deneme testi. Her cevaptan sonra doğrusu ve açıklaması
+						gelir. Gerçek sınav {soru} soru, {sure} dakika.
+					</p>
+				) : (
+					<p>
+						Bu modülün sınavı {modul.parcalar.length} parçadan oluşur. Her parçanın kendi deneme testi ve sınavdaki konu
+						dağılımı aşağıda.
+					</p>
+				)
+			}
+			{ortak && <p>B1 ve B2 lisanslarında ortak modül: sınav iki lisans için de aynı.</p>}
+		</KartBasi>
+
+		{
+			tekParca && (
+				<>
+					{tekTest ? (
+						<TestKarti test={tekTest} ad={`Modül ${modul.numara}`} />
+					) : (
+						<section class="hazirlaniyor" aria-labelledby="test-baslik">
+							<h2 class="bant" id="test-baslik">Deneme testi</h2>
+							<p>Bu modülün testi hazırlanıyor. Konu dağılımına şimdiden bakabilirsin.</p>
+						</section>
+					)}
+					<section class="dagilim-bolumu" aria-labelledby="dagilim-baslik">
+						<h2 class="bant" id="dagilim-baslik">
+							Sınavda konu dağılımı <span class="veri">{soru} soru · {sure} dk</span>
+						</h2>
+						<div class="dagilim-bolumu__ic">
+							<p>Gerçek sınavda hangi konudan kaç soru çıkıyor. Deneme testindeki sorular da bu ağırlıkla seçildi.</p>
+							<KonuDagilimi parca={modul.parcalar[0]} />
+						</div>
+					</section>
+				</>
+			)
+		}
+
+		{
+			!tekParca &&
+				modul.parcalar.map((p) => {
+					const test = testler.get(testAnahtari(modul.numara, p.no));
+					return (
+						<section class="parca" aria-labelledby={`parca-${p.no}`}>
+							<h2 class="bant" id={`parca-${p.no}`}>
+								Parça {p.no} <span class="veri">{p.soruSayisi} soru{p.sure ? ` · ${p.sure} dk` : ''}</span>
+							</h2>
+							<div class="parca__ic">
+								<p class="parca__ad">{p.ad}</p>
+								{test ? (
+									<a class="dugme dugme--dolu" href={parcaAdresi(modul, p.no)}>
+										Parça {p.no} testini çöz <Ikon ad="ok" />
+									</a>
+								) : (
+									<p class="parca__yok">Bu parçanın testi hazırlanıyor.</p>
+								)}
+								<details class="parca__dagilim">
+									<summary>Konu dağılımı ({p.konular.length} konu)</summary>
+									<KonuDagilimi parca={p} baslik={`Parça ${p.no} konu dağılımı`} />
+								</details>
+							</div>
+						</section>
+					);
+				})
+		}
+
+		<UygulamaKapanis baslik={hazirTestVar ? undefined : 'Bu modülün tamamı uygulamada.'} />
+	</div>
+</BaseLayout>
+
+<style>
+	.hazirlaniyor p { padding: 1.25rem var(--ic) 1.5rem; max-width: 56ch; }
+	.dagilim-bolumu { border-top: 2px solid var(--murekkep); }
+	.dagilim-bolumu__ic { padding: 1.25rem var(--ic) 1.75rem; display: grid; gap: 1rem; max-width: 48rem; }
+	.dagilim-bolumu__ic > p { color: var(--murekkep-2); max-width: 56ch; }
+
+	.parca { border-top: 2px solid var(--murekkep); }
+	.parca__ic { padding: 1.1rem var(--ic) 1.4rem; display: grid; gap: 0.9rem; justify-items: start; }
+	.parca__ad { font: 600 1.15rem/1.3 var(--f-govde); }
+	.parca__yok { color: var(--murekkep-2); }
+	.parca__dagilim { width: 100%; max-width: 48rem; }
+	.parca__dagilim summary {
+		cursor: pointer; padding-block: 0.5rem;
+		font: 600 0.9rem/1.2 var(--f-baslik); letter-spacing: 0.08em; text-transform: uppercase;
+	}
+	.parca__dagilim[open] summary { margin-bottom: 0.5rem; }
+</style>

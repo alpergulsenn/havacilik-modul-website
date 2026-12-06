@@ -1,55 +1,64 @@
 ---
 // İş kartında bir adım: numara, soru ve şıklar, imza hücresi.
-// Cevap seçilince şıklar kilitlenir; doğruysa imza hücresine TAMAM damgası basılır,
+// Şıklar düğmedir: tıklama ya da Enter/Boşluk cevabı verir (radyoda ok tuşları yanlışlıkla cevaplıyordu).
+// Cevaptan sonra şıklar kilitlenir; doğruysa imza hücresine TAMAM damgası basılır,
 // yanlışsa doğru şık gösterilir. Açıklama her iki durumda da açılır.
+// Adım `adim-cevaplandi` olayı yayar; test bileşeni (TestKarti) ilerlemeyi bununla yürütür.
 import Ikon from './Ikon.astro';
+import { DESTEK_EPOSTA } from '../site';
 
 interface Props {
 	no: number;
 	soru: { id: string; soru: string; siklar: string[]; dogru: number; aciklama: string; konu: string };
+	/** Hata bildirimi e-postasında görünür, ör. "Modül 14 Parça 1" */
+	kaynak?: string;
 	baslikSeviyesi?: 'h2' | 'h3';
 }
-const { no, soru, baslikSeviyesi = 'h3' } = Astro.props;
+const { no, soru, kaynak = '', baslikSeviyesi = 'h3' } = Astro.props;
 const Baslik = baslikSeviyesi;
 const harfler = ['A', 'B', 'C', 'D', 'E'];
 const ad = `soru-${soru.id}`;
 const noMetni = String(no).padStart(2, '0');
+
+const hataKonu = `Soru hatası: ${soru.id}`;
+const hataGovde = `Soru kimliği: ${soru.id}\n${kaynak ? `Yer: ${kaynak}\n` : ''}Soru: ${soru.soru}\n\nHata nedir?\n`;
+const hataLinki = `mailto:${DESTEK_EPOSTA}?subject=${encodeURIComponent(hataKonu)}&body=${encodeURIComponent(hataGovde)}`;
 ---
 
-<article class="adim" data-soru data-dogru={soru.dogru} aria-labelledby={`${ad}-baslik`}>
+<article class="adim" data-soru data-no={no} data-dogru={soru.dogru} data-konu={soru.konu} aria-labelledby={`${ad}-baslik`}>
 	<div class="adim__no veri" aria-hidden="true">{noMetni}</div>
 	<div class="adim__govde">
-		<Baslik class="adim__soru" id={`${ad}-baslik`}><span class="sr-only">Soru {no}: </span>{soru.soru}</Baslik>
-		<fieldset class="siklar">
-			<legend class="sr-only">Şıklar</legend>
+		<Baslik class="adim__soru" id={`${ad}-baslik`} tabindex="-1"><span class="sr-only">Soru {no}: </span>{soru.soru}</Baslik>
+		<div class="siklar" role="group" aria-label="Şıklar">
 			{
 				soru.siklar.map((sik, i) => (
-					<label class="sik" data-sik={i}>
-						<input type="radio" name={ad} value={i} />
+					<button type="button" class="sik" data-sik={i}>
 						<span class="sik__harf veri" aria-hidden="true">{harfler[i]}</span>
-						<span class="sik__metin">{sik}</span>
+						<span class="sik__metin"><span class="sr-only">{harfler[i]}) </span>{sik}</span>
 						<span class="sik__isaret" aria-hidden="true">
 							<Ikon ad="dogru" class="isaret-dogru" />
 							<Ikon ad="yanlis" class="isaret-yanlis" />
 						</span>
-					</label>
+					</button>
 				))
 			}
-		</fieldset>
-		<div class="aciklama" role="status" aria-live="polite">
+		</div>
+		<div class="aciklama" role="status">
 			<div class="aciklama__ic" hidden>
 				<p class="aciklama__sonuc"></p>
 				{soru.aciklama && <p>{soru.aciklama}</p>}
+				<a class="aciklama__hata" href={hataLinki}>Bu soruda hata var</a>
 			</div>
 		</div>
-		<p class="adim__konu"><span class="etiket">Konu</span> {soru.konu}</p>
 		<noscript>
 			<details class="aciklama-yedek">
 				<summary>Cevabı göster</summary>
 				<p><strong>Doğru cevap: {harfler[soru.dogru]}) {soru.siklar[soru.dogru]}</strong></p>
 				{soru.aciklama && <p>{soru.aciklama}</p>}
+				<p><a href={hataLinki}>Bu soruda hata var</a></p>
 			</details>
 		</noscript>
+		<p class="adim__konu"><span class="etiket">Konu</span> {soru.konu}</p>
 	</div>
 	<div class="adim__imza" aria-hidden="true">
 		<span class="etiket">İmza</span>
@@ -62,26 +71,26 @@ const noMetni = String(no).padStart(2, '0');
 	const HARFLER = ['A', 'B', 'C', 'D', 'E'];
 	for (const adim of document.querySelectorAll<HTMLElement>('[data-soru]')) {
 		const dogru = Number(adim.dataset.dogru);
-		adim.addEventListener('change', (e) => {
-			const secim = e.target as HTMLInputElement;
-			if (adim.dataset.durum) return;
-			const secilen = Number(secim.value);
+		const siklar = [...adim.querySelectorAll<HTMLButtonElement>('.sik')];
+		adim.addEventListener('click', (e) => {
+			const sik = (e.target as Element).closest<HTMLButtonElement>('.sik');
+			if (!sik || adim.dataset.durum) return;
+			const secilen = Number(sik.dataset.sik);
 			const sonuc = secilen === dogru ? 'dogru' : 'yanlis';
 			adim.dataset.durum = sonuc;
-			adim.querySelector(`[data-sik="${secilen}"]`)?.classList.add('sik--secilen');
-			adim.querySelector(`[data-sik="${dogru}"]`)?.classList.add('sik--dogru');
-			for (const r of adim.querySelectorAll<HTMLInputElement>('input[type=radio]')) {
-				if (r !== secim) r.disabled = true;
-			}
+			sik.classList.add('sik--secilen');
+			sik.setAttribute('aria-pressed', 'true');
+			siklar[dogru]?.classList.add('sik--dogru');
+			for (const s of siklar) s.setAttribute('aria-disabled', 'true');
 			const ic = adim.querySelector<HTMLElement>('.aciklama__ic');
 			const metin = adim.querySelector<HTMLElement>('.aciklama__sonuc');
 			if (ic && metin) {
-				const dogruSik = adim.querySelector(`[data-sik="${dogru}"] .sik__metin`)?.textContent ?? '';
+				const dogruSik = siklar[dogru]?.querySelector('.sik__metin')?.textContent?.replace(/^[A-E]\)\s*/, '') ?? '';
 				metin.textContent =
 					sonuc === 'dogru' ? 'Doğru. Adım imzalandı.' : `Yanlış. Doğru cevap ${HARFLER[dogru]}) ${dogruSik}`;
 				ic.hidden = false;
 			}
-			adim.dispatchEvent(new CustomEvent('adim-cevaplandi', { bubbles: true, detail: { sonuc } }));
+			adim.dispatchEvent(new CustomEvent('adim-cevaplandi', { bubbles: true, detail: { sonuc, klavye: (e as MouseEvent).detail === 0 } }));
 		});
 	}
 </script>
@@ -101,29 +110,32 @@ const noMetni = String(no).padStart(2, '0');
 	.adim__soru {
 		font: 600 1.1rem/1.35 var(--f-govde); margin: 0.1rem 0 0.9rem; text-wrap: pretty;
 	}
-	.siklar { border: 0; padding: 0; display: grid; gap: 0.5rem; }
+	.adim__soru:focus { outline: none; }
+	.siklar { display: grid; gap: 0.5rem; }
 	.sik {
-		position: relative;
+		position: relative; width: 100%; text-align: left; color: inherit; font: inherit;
 		display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) 1.5rem; align-items: center;
-		min-height: 3rem; border: 1px solid var(--cizgi); background: var(--kagit);
+		min-height: 3rem; padding: 0; border: 1px solid var(--cizgi); background: var(--kagit);
 		cursor: pointer; font-size: 1rem; line-height: 1.35;
-		transition: background-color 120ms var(--ease-out), border-color 120ms var(--ease-out), opacity 160ms var(--ease-out);
+		transition: background-color 120ms ease, border-color 120ms ease, opacity 160ms var(--ease-out), transform 120ms var(--ease-out);
+		-webkit-tap-highlight-color: transparent;
 	}
-	.sik input { position: absolute; opacity: 0; pointer-events: none; }
+	.sik:focus-visible { outline: 2px solid var(--damga); outline-offset: 2px; }
+	.sik:not([aria-disabled]):active { transform: scale(0.99); }
 	.sik__harf {
 		align-self: stretch; display: grid; place-items: center;
 		border-right: 1px solid var(--cizgi); font-weight: 700;
 	}
 	.sik__metin { padding: 0.6rem 0.75rem; overflow-wrap: anywhere; }
 	.sik__isaret :global(svg) { width: 1.2rem; height: 1.2rem; display: none; }
-	.sik:hover { background: var(--kagit-koyu); border-color: var(--murekkep-2); }
-	.sik:has(input:focus-visible) { outline: 2px solid var(--damga); outline-offset: 2px; }
+	@media (hover: hover) and (pointer: fine) {
+		.sik:not([aria-disabled]):hover { background: var(--kagit-koyu); border-color: var(--murekkep-2); }
+	}
 
-	/* Cevap sonrası: seçilmeyenler soluk ama yerinde, seçilen ve doğru olan öne çıkar */
+	/* Cevap sonrası: seçilmeyenler soluk ama yerinde ve okunur, seçilen ve doğru olan öne çıkar */
 	[data-durum] .sik { cursor: default; opacity: 0.72; }
-	[data-durum] .sik:hover { background: var(--kagit); border-color: var(--cizgi); }
 	[data-durum] .sik--dogru, [data-durum] .sik--secilen { opacity: 1; }
-	.sik--dogru { border: 2px solid var(--damga); background: var(--damga-zemin) !important; }
+	.sik--dogru { border: 2px solid var(--damga); background: var(--damga-zemin); }
 	.sik--dogru .sik__harf { background: var(--damga); color: var(--kagit); border-color: var(--damga); }
 	.sik--dogru :global(.isaret-dogru) { display: block; color: var(--damga); }
 	.sik--secilen:not(.sik--dogru) { border: 2px solid var(--murekkep); }
@@ -134,9 +146,11 @@ const noMetni = String(no).padStart(2, '0');
 		margin-top: 0.9rem; padding: 0.75rem 0.9rem;
 		border: 1px solid var(--murekkep-2); background: var(--kagit-koyu);
 		display: grid; gap: 0.35rem; font-size: 0.95rem; max-width: 68ch;
+		animation: aciklama-ac 180ms var(--ease-out);
 	}
 	.aciklama__ic[hidden] { display: none; }
 	.aciklama__sonuc { font-weight: 700; }
+	.aciklama__hata { justify-self: start; margin-top: 0.25rem; font-size: 0.85rem; color: var(--murekkep-2); }
 	.aciklama-yedek { margin-top: 0.75rem; }
 	.adim__konu { margin-top: 0.9rem; font-size: 0.85rem; color: var(--murekkep-2); display: flex; gap: 0.5rem; align-items: baseline; }
 
@@ -154,11 +168,29 @@ const noMetni = String(no).padStart(2, '0');
 	}
 	.adim__imza :global(.imza-yanlis) { display: none; width: 1.75rem; height: 1.75rem; margin-top: 0.4rem; color: var(--murekkep); }
 	[data-durum='dogru'] .damga { display: block; animation: damga-bas 220ms var(--ease-out) both; }
-	[data-durum='yanlis'] .adim__imza :global(.imza-yanlis) { display: block; }
+	[data-durum='yanlis'] .adim__imza :global(.imza-yanlis) { display: block; animation: isaret-belir 160ms var(--ease-out) both; }
 
+	/* Damga yukarıdan bastırılır: büyükten gerçek boyuna. Adım başına bir kez oynar. */
 	@keyframes damga-bas {
 		from { opacity: 0; transform: rotate(-12deg) scale(1.5); }
 		to { opacity: 1; transform: rotate(-12deg) scale(1); }
+	}
+	@keyframes isaret-belir {
+		from { opacity: 0; transform: scale(0.9); }
+	}
+	@keyframes aciklama-ac {
+		from { opacity: 0; transform: translateY(-4px); }
+	}
+	@keyframes sadece-belir {
+		from { opacity: 0; }
+	}
+	/* Hareket azaltma: kayma ve büyüme yok, yalnızca belirme */
+	@media (prefers-reduced-motion: reduce) {
+		.sik { transition: background-color 120ms ease, border-color 120ms ease, opacity 160ms ease; }
+		.sik:not([aria-disabled]):active { transform: none; }
+		[data-durum='dogru'] .damga,
+		[data-durum='yanlis'] .adim__imza :global(.imza-yanlis),
+		.aciklama__ic { animation-name: sadece-belir; }
 	}
 
 	@media (min-width: 40rem) {

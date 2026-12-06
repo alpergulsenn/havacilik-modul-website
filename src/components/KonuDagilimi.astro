@@ -1,0 +1,67 @@
+---
+// Bir parça sınavında hangi konudan kaç soru geldiği (Excel'deki Konular sayfası).
+// Bölüm adı konudan farklıysa bölüm satırı ara başlık olur.
+import type { Parca } from '../lib/moduller';
+
+interface Props {
+	parca: Parca;
+	/** Tablo başlığı; ekran okuyucu için */
+	baslik?: string;
+}
+const { parca, baslik = 'Sınavda konu dağılımı' } = Astro.props;
+
+const gruplar: { bolum: string; konular: Parca['konular'] }[] = [];
+for (const k of parca.konular) {
+	const son = gruplar.at(-1);
+	if (son && son.bolum === k.bolum) son.konular.push(k);
+	else gruplar.push({ bolum: k.bolum, konular: [k] });
+}
+const bolumGoster = (g: (typeof gruplar)[number]) => g.konular.length > 1 || g.konular[0].ad !== g.bolum;
+---
+
+<table class="dagilim">
+	<caption class="sr-only">{baslik}</caption>
+	<thead>
+		<tr><th scope="col">Kod</th><th scope="col">Konu</th><th scope="col" class="sayi">Soru</th></tr>
+	</thead>
+	{
+		gruplar.map((g) => (
+			<tbody>
+				{bolumGoster(g) && (
+					<tr class="dagilim__bolum"><th colspan="3" scope="colgroup">{g.bolum}</th></tr>
+				)}
+				{g.konular.map((k) => (
+					<tr>
+						<td class="veri">{k.kod}</td>
+						<th scope="row">{k.ad}</th>
+						<td class="sayi veri">{k.soru}</td>
+					</tr>
+				))}
+			</tbody>
+		))
+	}
+	<tfoot>
+		<tr>
+			<td></td>
+			<th scope="row">Toplam{parca.sure ? `, ${parca.sure} dakika` : ''}</th>
+			<td class="sayi veri">{parca.soruSayisi}</td>
+		</tr>
+	</tfoot>
+</table>
+
+<style>
+	.dagilim { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+	.dagilim thead th {
+		text-align: left; font: 600 0.7rem var(--f-baslik); letter-spacing: 0.14em; text-transform: uppercase;
+		color: var(--murekkep-2); padding: 0 0.75rem 0.4rem 0; border-bottom: 2px solid var(--murekkep);
+	}
+	.dagilim td, .dagilim tbody th { padding: 0.55rem 0.75rem 0.55rem 0; border-bottom: 1px solid var(--cizgi); vertical-align: top; }
+	.dagilim tbody th { text-align: left; font-weight: 400; line-height: 1.4; }
+	.dagilim td.veri:first-child { width: 4.5rem; color: var(--murekkep-2); font-size: 0.85rem; padding-top: 0.65rem; }
+	.dagilim .sayi { text-align: right; width: 3.5rem; padding-right: 0; font-weight: 700; }
+	.dagilim__bolum th {
+		padding-top: 0.9rem; font: 700 0.85rem/1.3 var(--f-baslik) !important; letter-spacing: 0.08em; text-transform: uppercase;
+	}
+	.dagilim tfoot th, .dagilim tfoot td { padding: 0.65rem 0.75rem 0 0; border-top: 2px solid var(--murekkep); text-align: left; font-weight: 700; }
+	.dagilim tfoot .sayi { text-align: right; padding-right: 0; }
+</style>

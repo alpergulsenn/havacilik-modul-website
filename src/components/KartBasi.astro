@@ -1,0 +1,51 @@
+---
+// İç sayfaların kart başı: etiketli bilgi hücreleri, konum yolu, başlık ve kısa açıklama (slot).
+interface Props {
+	hucreler: { etiket: string; deger: string }[];
+	yol: { ad: string; href?: string }[];
+	baslik: string;
+}
+const { hucreler, yol, baslik } = Astro.props;
+---
+
+<dl class="kart-basi__hucreler" style={`--sutun: ${hucreler.length}`}>
+	{hucreler.map((h) => <div><dt class="etiket">{h.etiket}</dt><dd class="veri">{h.deger}</dd></div>)}
+</dl>
+<div class="kart-basi">
+	<nav aria-label="Konum">
+		<ol class="yol">
+			{
+				yol.map((y) => (
+					<li>{y.href ? <a href={y.href}>{y.ad}</a> : <span aria-current="page">{y.ad}</span>}</li>
+				))
+			}
+		</ol>
+	</nav>
+	<h1>{baslik}</h1>
+	<div class="kart-basi__lede"><slot /></div>
+</div>
+
+<style>
+	.kart-basi__hucreler {
+		display: grid; grid-template-columns: repeat(var(--sutun), minmax(0, 1fr));
+		border-bottom: 2px solid var(--murekkep);
+	}
+	.kart-basi__hucreler > div { padding: 0.55rem var(--ic) 0.6rem; border-right: 1px solid var(--cizgi); min-width: 0; }
+	.kart-basi__hucreler > div:last-child { border-right: 0; }
+	.kart-basi__hucreler dd { font-weight: 700; font-size: 1.05rem; margin-top: 0.2rem; }
+	.kart-basi { padding: 1.1rem var(--ic) 1.5rem; }
+	.yol { display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; list-style: none; padding: 0; font-size: 0.85rem; color: var(--murekkep-2); }
+	.yol li + li::before { content: '/'; margin-right: 0.5rem; color: var(--cizgi); }
+	.yol a { color: var(--murekkep-2); padding-block: 0.4rem; display: inline-block; }
+	.yol span { display: inline-block; padding-block: 0.4rem; }
+	h1 {
+		margin-top: 0.5rem;
+		font: 700 clamp(2rem, 6.5vw, 3.5rem)/0.98 var(--f-baslik);
+		text-transform: uppercase; letter-spacing: -0.005em; text-wrap: balance; max-width: 20ch;
+	}
+	.kart-basi__lede { margin-top: 0.9rem; font-size: 1.075rem; max-width: 56ch; color: var(--murekkep-2); display: grid; gap: 0.5rem; }
+	@media (max-width: 30rem) {
+		.kart-basi__hucreler > div { padding-inline: 0.75rem; }
+		.kart-basi__hucreler dd { font-size: 0.95rem; }
+	}
+</style>

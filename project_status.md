@@ -82,17 +82,17 @@
 - [ ] 2.7 Gizlilik ve destek metinleri
 
 ### Faz 3: Test motoru (yalnızca istemci tarafında, veri saklamaz)
-- [~] 3.1 Soru gösterimi, cevap seçimi, doğru/yanlış ve açıklama. İlk hâli `src/components/SoruAdimi.astro` (ana sayfadaki örnek adım); test sayfasında emilkowalski ile cilalanacak.
-- [ ] 3.2 Sonuç ekranı: puan, %75 eşiği, "yanlışlarını uygulamada çalış" çağrısı
-- [ ] 3.3 Sonucu paylaş (Web Share API, desteklenmiyorsa panoya kopyala)
-- [ ] 3.4 "Bu soruda hata var": soru kimliği dolu bir `mailto:` bağlantısı
-- [ ] 3.5 Erişilebilirlik: klavyeyle kullanım, ekran okuyucu etiketleri
+- [x] 3.1 Soru gösterimi, cevap seçimi, doğru/yanlış ve açıklama (`SoruAdimi.astro`). Şıklar düğme oldu (ok tuşları artık yanlışlıkla cevaplamıyor). Animasyonlar emilkowalski `animate` kurallarıyla: TAMAM damgası 220 ms, yanlış X 160 ms, açıklama 180 ms, soru geçişi 200 ms; hareket azaltmada yalnızca belirme.
+- [x] 3.2 Sonuç ekranı (`TestKarti.astro`): puan, yüzde, %75 eşiği, GEÇTİ/KALDI damgası, yanlış yapılan konular, uygulama çağrısı, tekrar çöz.
+- [x] 3.3 Sonucu paylaş: Web Share API, yoksa panoya kopyalama.
+- [x] 3.4 "Bu soruda hata var": açıklama kutusunda, soru kimliği ve yeri dolu `mailto:`.
+- [~] 3.5 Erişilebilirlik: klavyeyle cevap ve ilerleme, ekran okuyucu duyurusu, adım değişince odak soruya. web-design-guidelines taramasında tekrar bakılacak.
 
 ### Faz 4: Ön yüz (skiller yüklendikten ve 0.9 kararlaştırıldıktan sonra)
 - [~] 4.1 Tasarım sistemi: `src/styles/global.css` (renkler, kendi sunucumuzdan fontlar `public/fonts/`, düğmeler, bant, etiket). DESIGN.md site bitince yazılacak.
 - [x] 4.2 Ortak düzen (`BaseLayout.astro`): üst menü, alt bilgi ve SHGM notu, mobilde sabit indirme çubuğu, Open Graph etiketleri, canonical, App ID gelince akıllı banner. Sabitler `src/site.ts`.
 - [~] 4.3 Ana sayfa yapıldı (`src/pages/index.astro`): kart başlığı, başlık, B1/B2 filtreli modül listesi, örnek soru adımı, uygulama özellikleri ve ekranlar, kapanış. impeccable gözden geçirmesindeki düzeltmeler yapıldı (mobil sabit çubuk iki eylem, DİKKAT kutusu, şık okunurluğu, ekranlar masaüstünde ızgara). Uygulama özellik rakamları Alper onayıyla eklendi (300+ konu, konu başına 20+ soru, 8000+ soru, birebir konu dağılımı).
-- [ ] 4.4 Modül test sayfası şablonu
+- [x] 4.4 Modül sayfası `/modul-N/` (kart başı, test ya da parça listesi, konu dağılımı tablosu) ve parça test sayfası `/modul-N/parca-K/` (yalnızca testi hazır parçalar). Testi olmayan parçada "hazırlanıyor".
 - [ ] 4.5 Rehber yazısı şablonu
 - [ ] 4.6 SSS, gizlilik ve destek sayfaları
 - [~] 4.7 Open Graph görselleri. Genel görsel `public/og.png` (1200×630) hazır; modül başına görseller sonra.
@@ -153,6 +153,6 @@
 
 ## 7. Sıradaki adım
 - **Durum (6 Aralık 2026):** Faz 0'ın çoğu ve Faz 1 bitti; 2.1-2.2 bitti. Site https://havacilikmodul.com adresinde yayında ama boş iskelet ve `noindex`.
-- **Şu an: Adım 3, inşa (Faz 4).** Ana sayfa yapıldı ve gözden geçirme düzeltmeleri uygulandı. Sıradaki: modül ve parça test sayfaları (`/modul-N/`, `/modul-N/parca-K/`), test bileşeni emilkowalski ile. App Store düğmesi şimdilik `/#uygulama`'ya gidiyor (App ID yok); yayından önce Apple'ın resmi rozeti konacak.
+- **Şu an: Adım 3, inşa (Faz 4).** Ana sayfa, modül sayfaları ve test bileşeni yapıldı (yalnızca Modül 14'ün testi var, diğerleri soru bekliyor). Sıradaki: rehber yazısı şablonu (4.5), SSS, gizlilik ve destek sayfaları (4.6); ardından web-design-guidelines taraması. App Store düğmesi şimdilik `/#uygulama`'ya gidiyor (App ID yok); yayından önce Apple'ın resmi rozeti konacak.
 - Alper: Gerçek sorular geldikçe `_ham/sorular/` altına JSON olarak konur, `npm run sorular` çalıştırılır (2.3).
 - Claude: İstenirse rehber yazısı taslakları (2.5). Bilgiler SHGM kaynağından doğrulanır.

@@ -1,0 +1,281 @@
+---
+// 15 soruluk deneme testi: iş kartı. JavaScript varsa sorular tek tek gelir,
+// üstteki şerit hangi adımın imzalandığını gösterir, son adımdan sonra sonuç açılır.
+// JavaScript yoksa bütün adımlar alt alta görünür, her adımda "Cevabı göster" vardır.
+import SoruAdimi from './SoruAdimi.astro';
+import IndirDugmesi from './IndirDugmesi.astro';
+import Ikon from './Ikon.astro';
+import type { Test } from '../lib/moduller';
+
+interface Props {
+	test: Test;
+	/** "Modül 14 Parça 1" gibi; paylaşım ve hata bildiriminde kullanılır */
+	ad: string;
+}
+const { test, ad } = Astro.props;
+const toplam = test.sorular.length;
+const GECME_YUZDESI = 75;
+---
+
+<section class="test" id="test" data-test data-ana-eylem data-ad={ad} data-gecme={GECME_YUZDESI} aria-labelledby="test-baslik">
+	<h2 class="bant" id="test-baslik">Deneme testi <span class="veri">{toplam} soru</span></h2>
+
+	<div class="test__durum" aria-hidden="true">
+		<dl>
+			<div><dt class="etiket">Adım</dt><dd class="veri"><span data-adim>01</span>/{toplam}</dd></div>
+			<div><dt class="etiket">Doğru</dt><dd class="veri" data-dogru-sayi>0</dd></div>
+			<div><dt class="etiket">Yanlış</dt><dd class="veri" data-yanlis-sayi>0</dd></div>
+		</dl>
+		<ol class="serit">
+			{test.sorular.map((_, i) => <li data-serit={i + 1}>{String(i + 1).padStart(2, '0')}</li>)}
+		</ol>
+	</div>
+
+	<div class="test__adimlar">
+		{test.sorular.map((s, i) => <SoruAdimi no={i + 1} soru={s} kaynak={ad} />)}
+	</div>
+
+	<div class="test__gezinti" data-gezinti hidden>
+		<button type="button" class="dugme dugme--dolu" data-sonraki>
+			<span data-sonraki-metin>Sonraki adım</span>
+			<Ikon ad="ok" />
+		</button>
+	</div>
+
+	<section class="sonuc" data-sonuc hidden tabindex="-1" aria-labelledby="sonuc-baslik">
+		<h2 class="bant" id="sonuc-baslik">Sonuç <span class="veri">{ad}</span></h2>
+		<div class="sonuc__ic">
+			<div class="sonuc__puan">
+				<p class="sonuc__sayi veri"><span data-puan>0</span><span class="sonuc__bolu">/{toplam}</span></p>
+				<p class="sonuc__yuzde">
+					<span class="veri" data-yuzde>%0</span> doğru · geçme notu <span class="veri">%{GECME_YUZDESI}</span>
+				</p>
+				<span class="sonuc__damga" data-sonuc-damga aria-hidden="true"></span>
+			</div>
+			<p class="sonuc__mesaj" data-mesaj></p>
+
+			<div class="sonuc__konular" data-konular-kutu hidden>
+				<h3 class="etiket">Yanlış yaptığın konular</h3>
+				<ul data-konular></ul>
+			</div>
+
+			<div class="sonuc__eylem">
+				<IndirDugmesi tur="dolu" />
+				<button type="button" class="dugme dugme--cizgi" data-paylas>Sonucu paylaş</button>
+				<button type="button" class="dugme dugme--cizgi" data-tekrar>Testi tekrar çöz</button>
+			</div>
+			<p class="sonuc__not">Takıldığın konuların anlatımı ve konu başına pratik soruları uygulamada.</p>
+		</div>
+	</section>
+</section>
+
+<script>
+	for (const test of document.querySelectorAll<HTMLElement>('[data-test]')) {
+		const adimlar = [...test.querySelectorAll<HTMLElement>('[data-soru]')];
+		const seritler = [...test.querySelectorAll<HTMLElement>('[data-serit]')];
+		const gezinti = test.querySelector<HTMLElement>('[data-gezinti]')!;
+		const sonraki = test.querySelector<HTMLButtonElement>('[data-sonraki]')!;
+		const sonrakiMetin = test.querySelector<HTMLElement>('[data-sonraki-metin]')!;
+		const sonuc = test.querySelector<HTMLElement>('[data-sonuc]')!;
+		const gecme = Number(test.dataset.gecme);
+		const ad = test.dataset.ad ?? '';
+		let aktif = 0;
+		let dogruSayisi = 0;
+		let yanlisSayisi = 0;
+		const yanlisKonular = new Map<string, number>();
+
+		const yaz = (sec: string, deger: string | number) => {
+			const el = test.querySelector(sec);
+			if (el) el.textContent = String(deger);
+		};
+
+		// Bir seferde tek adım: geri kalanlar gizlenir.
+		test.classList.add('test--tek');
+		const goster = (i: number, gecis: boolean) => {
+			adimlar.forEach((a, j) => {
+				a.toggleAttribute('data-aktif', j === i);
+				a.classList.toggle('adim--gecis', gecis && j === i);
+			});
+			seritler.forEach((s, j) => s.toggleAttribute('data-aktif', j === i));
+			yaz('[data-adim]', String(i + 1).padStart(2, '0'));
+			gezinti.hidden = true;
+		};
+		goster(0, false);
+
+		test.addEventListener('adim-cevaplandi', (e) => {
+			const adim = (e.target as HTMLElement).closest<HTMLElement>('[data-soru]');
+			const i = adim ? adimlar.indexOf(adim) : -1;
+			if (i < 0) return;
+			const { sonuc: durum, klavye } = (e as CustomEvent<{ sonuc: 'dogru' | 'yanlis'; klavye: boolean }>).detail;
+			seritler[i].dataset.durum = durum;
+			if (durum === 'dogru') dogruSayisi++;
+			else {
+				yanlisSayisi++;
+				const konu = adim!.dataset.konu ?? '';
+				yanlisKonular.set(konu, (yanlisKonular.get(konu) ?? 0) + 1);
+			}
+			yaz('[data-dogru-sayi]', dogruSayisi);
+			yaz('[data-yanlis-sayi]', yanlisSayisi);
+			sonrakiMetin.textContent = i === adimlar.length - 1 ? 'Sonucu gör' : 'Sonraki adım';
+			gezinti.hidden = false;
+			// Açıklama ekran okuyucuda okunur. Klavyeyle cevaplayan için sıradaki hamle "Sonraki adım".
+			if (klavye) sonraki.focus({ preventScroll: true });
+			if (sonraki.getBoundingClientRect().bottom > window.innerHeight) {
+				sonraki.scrollIntoView({ block: 'nearest' });
+			}
+		});
+
+		const basaGel = (el: HTMLElement) => {
+			if (test.getBoundingClientRect().top < 0) test.scrollIntoView({ block: 'start' });
+			el.focus({ preventScroll: true });
+		};
+
+		sonraki.addEventListener('click', () => {
+			if (aktif < adimlar.length - 1) {
+				aktif++;
+				goster(aktif, true);
+				basaGel(adimlar[aktif].querySelector<HTMLElement>('.adim__soru')!);
+				return;
+			}
+			sonucuGoster();
+		});
+
+		function sonucuGoster() {
+			const toplam = adimlar.length;
+			const yuzde = Math.round((dogruSayisi / toplam) * 100);
+			const gecti = yuzde >= gecme;
+			test.classList.add('test--bitti');
+			adimlar.forEach((a) => a.removeAttribute('data-aktif'));
+			gezinti.hidden = true;
+			yaz('[data-puan]', dogruSayisi);
+			yaz('[data-yuzde]', `%${yuzde}`);
+			yaz('[data-sonuc-damga]', gecti ? 'Geçti' : 'Kaldı');
+			sonuc.dataset.durum = gecti ? 'gecti' : 'kaldi';
+			yaz(
+				'[data-mesaj]',
+				gecti
+					? `${toplam} sorudan ${dogruSayisi} doğru. Bu parçada geçme notunun üstündesin.`
+					: `${toplam} sorudan ${dogruSayisi} doğru. Geçmek için en az %${gecme} gerekiyor.`,
+			);
+			const liste = test.querySelector<HTMLElement>('[data-konular]')!;
+			liste.replaceChildren(
+				...[...yanlisKonular].map(([konu, sayi]) => {
+					const li = document.createElement('li');
+					li.textContent = konu;
+					if (sayi > 1) {
+						const s = document.createElement('span');
+						s.className = 'veri';
+						s.textContent = ` ×${sayi}`;
+						li.append(s);
+					}
+					return li;
+				}),
+			);
+			test.querySelector<HTMLElement>('[data-konular-kutu]')!.hidden = yanlisKonular.size === 0;
+			sonuc.hidden = false;
+			basaGel(sonuc);
+		}
+
+		const paylas = test.querySelector<HTMLButtonElement>('[data-paylas]')!;
+		paylas.addEventListener('click', async () => {
+			const url = location.origin + location.pathname;
+			const metin = `Havacılık Modül deneme testi, ${ad}: ${adimlar.length} sorudan ${dogruSayisi} doğru. Sen de dene:`;
+			if (navigator.share) {
+				try {
+					await navigator.share({ title: 'Havacılık Modül', text: metin, url });
+				} catch {
+					/* paylaşım penceresi kapatıldı */
+				}
+				return;
+			}
+			try {
+				await navigator.clipboard.writeText(`${metin} ${url}`);
+				paylas.textContent = 'Panoya kopyalandı';
+			} catch {
+				paylas.textContent = 'Kopyalanamadı';
+			}
+			setTimeout(() => (paylas.textContent = 'Sonucu paylaş'), 2000);
+		});
+
+		test.querySelector('[data-tekrar]')!.addEventListener('click', () => {
+			location.hash = 'test';
+			location.reload();
+		});
+	}
+</script>
+
+<style>
+	.test { border-top: 2px solid var(--murekkep); scroll-margin-top: 0; }
+
+	/* Durum satırı: adım, doğru, yanlış ve 15 hücrelik imza şeridi */
+	.test__durum { border-bottom: 1px solid var(--cizgi); }
+	.test__durum dl { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--cizgi); }
+	.test__durum dl > div { padding: 0.45rem var(--ic) 0.5rem; border-right: 1px solid var(--cizgi); }
+	.test__durum dl > div:last-child { border-right: 0; }
+	.test__durum dd { font-weight: 700; font-size: 1.05rem; margin-top: 0.15rem; }
+	.serit { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); list-style: none; padding: 0; }
+	.serit li {
+		display: grid; place-items: center; min-height: 1.9rem;
+		font: 700 0.62rem/1 var(--f-veri); color: var(--murekkep-2);
+		border-right: 1px solid var(--cizgi);
+		transition: background-color 160ms ease, color 160ms ease;
+	}
+	.serit li:last-child { border-right: 0; }
+	.serit li[data-aktif] { box-shadow: inset 0 0 0 2px var(--murekkep); color: var(--murekkep); }
+	.serit li[data-durum='dogru'] { background: var(--damga); color: var(--kagit); }
+	.serit li[data-durum='yanlis'] { background: var(--murekkep); color: var(--gri-mavi); text-decoration: line-through; }
+
+	/* JavaScript açıkken tek adım */
+	.test--tek :global([data-soru]:not([data-aktif])) { display: none; }
+	.test--tek :global(.adim--gecis) { animation: adim-gir 200ms var(--ease-out); }
+	.test--bitti .test__adimlar { display: none; }
+	.test:not(.test--tek) .test__durum { display: none; }
+
+	.test__gezinti { padding: 1rem var(--ic) 1.25rem; border-bottom: 1px solid var(--cizgi); }
+	.test__gezinti[hidden] { display: none; }
+	.test__gezinti .dugme { width: 100%; }
+
+	/* Sonuç */
+	.sonuc { animation: adim-gir 200ms var(--ease-out); }
+	.sonuc:focus { outline: none; }
+	.sonuc__ic { padding: 1.5rem var(--ic) 1.75rem; display: grid; gap: 1.25rem; }
+	.sonuc__puan { position: relative; }
+	.sonuc__sayi { font-size: clamp(3.5rem, 14vw, 5.5rem); line-height: 0.9; font-weight: 700; }
+	.sonuc__bolu { font-size: 0.45em; color: var(--murekkep-2); }
+	.sonuc__yuzde { margin-top: 0.5rem; color: var(--murekkep-2); }
+	.sonuc__damga {
+		position: absolute; top: 0.25rem; right: 0;
+		padding: 0.35rem 0.6rem; border: 3px solid currentColor;
+		font: 700 clamp(1.1rem, 4vw, 1.5rem)/1 var(--f-veri); letter-spacing: 0.08em; text-transform: uppercase;
+		transform: rotate(-11deg);
+		animation: sonuc-damga 260ms var(--ease-out) 120ms both;
+	}
+	[data-durum='gecti'] .sonuc__damga { color: var(--damga); }
+	[data-durum='kaldi'] .sonuc__damga { color: var(--murekkep); }
+	.sonuc__mesaj { font-size: 1.125rem; max-width: 46ch; }
+	.sonuc__konular ul { margin-top: 0.5rem; padding: 0; list-style: none; border-top: 1px solid var(--cizgi); }
+	.sonuc__konular li { padding: 0.5rem 0; border-bottom: 1px solid var(--cizgi); }
+	.sonuc__konular[hidden] { display: none; }
+	.sonuc__eylem { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+	.sonuc__eylem > :global(*) { flex: 1 1 13rem; }
+	.sonuc__not { font-size: 0.9rem; color: var(--murekkep-2); }
+
+	@keyframes adim-gir {
+		from { opacity: 0; transform: translateY(8px); }
+	}
+	@keyframes sonuc-damga {
+		from { opacity: 0; transform: rotate(-11deg) scale(1.4); }
+		to { opacity: 1; transform: rotate(-11deg) scale(1); }
+	}
+	@keyframes sadece-belir {
+		from { opacity: 0; }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.test--tek :global(.adim--gecis), .sonuc, .sonuc__damga { animation-name: sadece-belir; }
+		.serit li { transition: none; }
+	}
+
+	@media (min-width: 40rem) {
+		.serit li { min-height: 2.2rem; font-size: 0.75rem; }
+	}
+</style>
