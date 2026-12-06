@@ -4,7 +4,14 @@ import '../styles/global.css';
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.png';
 import IndirDugmesi from '../components/IndirDugmesi.astro';
-import { APP_ID, DESTEK_EPOSTA, INSTAGRAM_URL, LINKEDIN_URL, SITE_ADI, YOUTUBE_URL } from '../site';
+import Ikon from '../components/Ikon.astro';
+import { APP_ID, INSTAGRAM_URL, LINKEDIN_URL, SITE_ADI, YOUTUBE_URL } from '../site';
+
+const sosyal = [
+	{ ad: 'Instagram', ikon: 'instagram', url: INSTAGRAM_URL },
+	{ ad: 'YouTube', ikon: 'youtube', url: YOUTUBE_URL },
+	{ ad: 'LinkedIn', ikon: 'linkedin', url: LINKEDIN_URL },
+] as const;
 
 interface Props {
 	title: string;
@@ -79,12 +86,16 @@ const NOINDEX = true;
 				<li><a href="/rehber/">Rehber</a></li>
 				<li><a href="/destek/">Destek</a></li>
 				<li><a href="/gizlilik/">Gizlilik</a></li>
+				<li><a href="/iletisim/">İletişim</a></li>
 			</ul>
-			<ul class="alt__linkler" aria-label="İletişim">
-				<li><a href={`mailto:${DESTEK_EPOSTA}`}>{DESTEK_EPOSTA}</a></li>
-				<li><a href={INSTAGRAM_URL} rel="noopener">Instagram</a></li>
-				{YOUTUBE_URL && <li><a href={YOUTUBE_URL} rel="noopener">YouTube</a></li>}
-				{LINKEDIN_URL && <li><a href={LINKEDIN_URL} rel="noopener">LinkedIn</a></li>}
+			<ul class="alt__sosyal" aria-label="Sosyal medya">
+				{
+					sosyal.filter((s) => s.url).map((s) => (
+						<li>
+							<a href={s.url} rel="noopener" aria-label={s.ad}><Ikon ad={s.ikon} /></a>
+						</li>
+					))
+				}
 			</ul>
 		</footer>
 
@@ -143,6 +154,16 @@ const NOINDEX = true;
 	.alt__not { max-width: 62ch; }
 	.alt__linkler { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; list-style: none; padding: 0; }
 	.alt__linkler a { color: var(--acik); }
+	.alt__sosyal { display: flex; gap: 0.6rem; list-style: none; padding: 0; }
+	.alt__sosyal a {
+		display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
+		border: 1px solid var(--murekkep-2); color: var(--acik);
+		transition: background-color 120ms var(--ease-out), border-color 120ms var(--ease-out);
+	}
+	.alt__sosyal :global(svg) { width: 1.4rem; height: 1.4rem; }
+	@media (hover: hover) and (pointer: fine) {
+		.alt__sosyal a:hover { background: var(--lacivert-2); border-color: var(--damga-parlak); color: var(--damga-parlak); }
+	}
 	@media (hover: hover) and (pointer: fine) {
 		.alt__linkler a:hover { color: var(--damga-parlak); text-decoration-thickness: 2px; }
 	}

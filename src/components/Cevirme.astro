@@ -1,0 +1,43 @@
+---
+// Çevirmeli pano (split-flap) levhası: ana sayfa başlığındaki modül numarası ve eki.
+// Hareket ana sayfadaki betikte; betik yokken ya da hareket azaltılmışken ilk değer sabit durur.
+interface Props {
+	ad: string;
+	deger: string;
+	/** Levhanın genişliği (em): en uzun değere göre sabit, yazı değişince yerleşim kaymaz */
+	genislik: number;
+}
+const { ad, deger, genislik } = Astro.props;
+---
+
+<span class="flap" data-flap={ad} style={`--g: ${genislik}em`}>
+	<span class="flap__yari flap__ust"><span class="flap__yazi" data-ust>{deger}</span></span>
+	<span class="flap__yari flap__alt"><span class="flap__yazi" data-alt>{deger}</span></span>
+	<span class="flap__yari flap__dus-ust" data-dus-ust><span class="flap__yazi">{deger}</span></span>
+	<span class="flap__yari flap__dus-alt" data-dus-alt><span class="flap__yazi">{deger}</span></span>
+</span>
+
+<style is:global>
+	.flap {
+		position: relative; display: inline-block; width: var(--g); height: 1.04em;
+		margin-inline: 0.05em; vertical-align: -0.12em; perspective: 6em;
+	}
+	.flap__yari {
+		position: absolute; left: 0; right: 0; height: 50%; overflow: hidden;
+		background: var(--murekkep); color: var(--kagit); backface-visibility: hidden;
+	}
+	.flap__ust, .flap__dus-ust { top: 0; transform-origin: 50% 100%; }
+	.flap__alt, .flap__dus-alt { bottom: 0; transform-origin: 50% 0; }
+	.flap__dus-ust, .flap__dus-alt { opacity: 0; z-index: 2; }
+	.flap__yazi {
+		position: absolute; left: 0; right: 0; height: 200%;
+		display: grid; place-items: center; line-height: 1; white-space: nowrap;
+	}
+	.flap__ust .flap__yazi, .flap__dus-ust .flap__yazi { top: 0; }
+	.flap__alt .flap__yazi, .flap__dus-alt .flap__yazi { bottom: 0; }
+	/* Ortadaki ayrım çizgisi */
+	.flap::after {
+		content: ''; position: absolute; left: 0; right: 0; top: calc(50% - 1px); height: 2px;
+		background: var(--kagit); opacity: 0.22; z-index: 3;
+	}
+</style>

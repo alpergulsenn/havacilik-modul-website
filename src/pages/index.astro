@@ -6,6 +6,7 @@ import SoruAdimi from '../components/SoruAdimi.astro';
 import IndirDugmesi from '../components/IndirDugmesi.astro';
 import Ikon from '../components/Ikon.astro';
 import UygulamaKapanis from '../components/UygulamaKapanis.astro';
+import Cevirme from '../components/Cevirme.astro';
 
 import ekranModuller from '../assets/uygulama/moduller.png';
 import ekranModulDetay from '../assets/uygulama/modul-detay.png';
@@ -47,14 +48,23 @@ const ekranlar = [
 	{ src: ekranGecmis, baslik: 'Sınav geçmişi', alt: 'Girilen sınavlar ve 90 günlük bekleme süreleri' },
 ];
 
+// Başlıktaki çevirmeli pano: modül numarası ve Türkçe yönelme eki (1'e, 2'ye, 6'ya, 9'a, 10'a ...)
+const EK: Record<string, string> = { '0': 'a', '1': 'e', '2': 'ye', '3': 'e', '4': 'e', '5': 'e', '6': 'ya', '7': 'ye', '8': 'e', '9': 'a' };
+const adimlar = moduller.map((m) => ({ n: m.numara, ek: `’${EK[m.numara.slice(-1)]}` }));
+
+const rakamlar = [
+	{ deger: '300+', etiket: 'konu anlatımı' },
+	{ deger: '8000+', etiket: 'sınav tarzı soru' },
+	{ deger: 'Birebir', etiket: 'deneme sınavları' },
+];
+
 const ozellikler = [
-	{ ad: 'Konu anlatımı', aciklama: '300+ konu, madde madde. Not, Dikkat ve İpucu kutuları; her konunun sonunda “Akılda kalsın” özeti.' },
-	{ ad: 'Konu dağılımı', aciklama: 'Sınavda hangi konudan kaç soru çıktığı, her parça için konu konu.' },
-	{ ad: 'Konu pratiği', aciklama: 'Konu konu, açıklamalı pratik soruları. Toplamda 8000+ soru, hepsi sınav tarzında.' },
-	{ ad: 'Deneme sınavı', aciklama: 'Gerçek sınavla birebir: aynı konu dağılımı, aynı soru sayısı, aynı süre. Geçme notu %75.' },
-	{ ad: 'Sınav takvimi', aciklama: 'Sınav tarihine geri sayım ve kişisel çalışma planı.' },
-	{ ad: '90 gün takibi', aciklama: 'Kalınan modülde tekrar girmeye kalan süre.' },
-	{ ad: 'İlerleme', aciklama: 'Modül modül ilerleme ve sınav geçmişi.' },
+	{ ad: 'Konu anlatımı', aciklama: 'Madde madde, görselli, özetli.' },
+	{ ad: 'Konu dağılımı', aciklama: 'Sınavda hangi konudan kaç soru çıkar.' },
+	{ ad: 'Konu pratiği', aciklama: 'Açıklamalı, sınav tarzı sorular.' },
+	{ ad: 'Deneme sınavı', aciklama: 'Gerçek sınavla aynı konu, soru ve süre.' },
+	{ ad: 'Sınav takvimi', aciklama: 'Geri sayım ve çalışma planı.' },
+	{ ad: '90 gün takibi', aciklama: 'Tekrar girmene kalan süre.' },
 ];
 ---
 
@@ -71,16 +81,22 @@ const ozellikler = [
 
 		<div class="giris">
 			<section class="giris__metin" aria-labelledby="baslik">
-				<h1 id="baslik">Modül sınavına kaç adım kaldı?</h1>
+				<h1 id="baslik" class="hazir" aria-label="Modüle hazır mısın?" data-hazir data-adimlar={JSON.stringify(adimlar)}>
+					<span class="hazir__satir" aria-hidden="true">
+						<span>Modül</span>
+						<Cevirme ad="sayi" deger={adimlar[0].n} genislik={1.12} />
+						<Cevirme ad="ek" deger={adimlar[0].ek} genislik={1.5} />
+					</span>
+					<span class="hazir__satir" aria-hidden="true">hazır mısın?</span>
+				</h1>
 				<p class="giris__lede">
-					B1 ve B2 modül sınavları için parça parça deneme testleri. 10 soru, her cevapta açıklama.
-					Üyelik yok, ücret yok.
+					Burada birkaç test var, çok daha fazlası uygulamada: 300+ konu, 8000+ soru, gerçek sınav formatında denemeler.
 				</p>
 				<div class="giris__eylem" data-ana-eylem>
 					<a class="dugme dugme--dolu" href="#moduller">Modülünü seç <Ikon ad="ok" /></a>
 					<IndirDugmesi tur="cizgi" />
 				</div>
-				<span class="giris__damga" aria-hidden="true">Ücretsiz<br />deneme</span>
+				<p class="giris__ucretsiz">Uygulama tamamen ücretsiz.</p>
 			</section>
 
 			<section class="moduller" id="moduller" aria-labelledby="moduller-baslik">
@@ -126,15 +142,12 @@ const ozellikler = [
 						<p>
 							Testlerdeki her soru böyle: cevabını seç, doğrusunu ve açıklamasını hemen gör.
 						</p>
-						<p class="dikkat">
-							<Ikon ad="dikkat" />
-							<span><strong>Dikkat.</strong> Sorular deneme sorularıdır. SHGM ile bağlantımız yoktur.</span>
-						</p>
+						<p class="ornek__not">Sorular deneme sorularıdır; SHGM ile bağlantımız yoktur.</p>
 					</div>
 					<SoruAdimi no={1} soru={ornekSoru} kaynak={`Modül ${ornekModul.numara} Parça ${ornekTest.data.parca}`} />
 					<div class="ornek__devam">
-						<a class="dugme dugme--dolu" href={`/modul-${ornekModul.numara}/#test`}>
-							Testin tamamını çöz <Ikon ad="ok" />
+						<a class="dugme dugme--dolu" href="#moduller">
+							Daha fazla soru <Ikon ad="ok" />
 						</a>
 					</div>
 				</section>
@@ -143,28 +156,36 @@ const ozellikler = [
 
 		<section class="uygulama" id="uygulama" aria-labelledby="uygulama-baslik">
 			<h2 class="bant" id="uygulama-baslik">Uygulamada neler var</h2>
-			<div class="uygulama__ic">
-				<p class="uygulama__giris">
-					Sitedeki testler bir tadım. Konu anlatımları, konu başına pratik soruları ve gerçek sınav formatındaki deneme
-					sınavları Havacılık Modül uygulamasında.
-				</p>
-				<table class="ozellikler">
-					<caption class="sr-only">Uygulamanın özellikleri</caption>
-					<thead>
-						<tr><th scope="col">Kalem</th><th scope="col">Ne yapar</th></tr>
-					</thead>
-					<tbody>
-						{ozellikler.map((o) => (
-							<tr><th scope="row">{o.ad}</th><td>{o.aciklama}</td></tr>
-						))}
-					</tbody>
-				</table>
+			<div class="uygulama__ust">
+				<div class="uygulama__metin">
+					<h3>Bu sitedeki testler bir önizleme. Gerçeği, çok daha fazlası uygulamada.</h3>
+					<p>
+						Konu anlatımları, konu başına pratik soruları ve gerçek sınav formatındaki deneme sınavları
+						Havacılık Modül uygulamasında.
+					</p>
+				</div>
+				<dl class="rakamlar">
+					{rakamlar.map((r) => <div><dd class="rakamlar__deger">{r.deger}</dd><dt class="etiket">{r.etiket}</dt></div>)}
+				</dl>
+			</div>
+			<ul class="ozellikler" role="list" aria-label="Uygulamanın özellikleri">
+				{
+					ozellikler.map((o, i) => (
+						<li>
+							<span class="veri ozellikler__no">{String(i + 1).padStart(2, '0')}</span>
+							<strong>{o.ad}</strong>
+							<span>{o.aciklama}</span>
+						</li>
+					))
+				}
+			</ul>
+			<div class="vitrin">
 				<ul class="ekranlar" role="list" aria-label="Uygulama ekranları">
 					{
 						ekranlar.map((e, i) => (
 							<li>
 								<figure>
-									<Image src={e.src} alt={e.alt} widths={[240, 480]} sizes="(min-width: 56rem) 15rem, 60vw" loading="lazy" />
+									<Image src={e.src} alt={e.alt} widths={[240, 480]} sizes="(min-width: 56rem) 13rem, 60vw" loading="lazy" />
 									<figcaption><span class="veri">Şekil {i + 1}</span> {e.baslik}</figcaption>
 								</figure>
 							</li>
@@ -191,20 +212,17 @@ const ozellikler = [
 	/* Giriş */
 	.giris__metin { position: relative; padding: clamp(1.5rem, 5vw, 3rem) var(--ic) 1.75rem; }
 	h1 {
-		font: 700 clamp(2.6rem, 9vw, 4.75rem)/0.95 var(--f-baslik);
-		text-transform: uppercase; letter-spacing: -0.01em; text-wrap: balance;
-		max-width: 12ch;
+		font: 700 clamp(2.5rem, 9vw, 4rem)/1.12 var(--f-baslik);
+		text-transform: uppercase; letter-spacing: -0.01em;
 	}
-	.giris__lede { margin-top: 1rem; font-size: 1.125rem; max-width: 38ch; color: var(--murekkep-2); }
+	.hazir__satir { display: block; white-space: nowrap; }
+	.hazir :global([data-flap="sayi"]) { margin-left: 0.2em; }
+	/* Başlığın üstündeyken çevirme durur: okunabilsin */
+	.hazir { cursor: default; }
+	.giris__lede { margin-top: 1rem; font-size: 1.125rem; max-width: 34ch; color: var(--murekkep-2); }
 	.giris__eylem { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
 	.giris__eylem .dugme { flex: 1 1 14rem; }
-	.giris__damga {
-		position: absolute; top: clamp(1.25rem, 4vw, 2.5rem); right: var(--ic);
-		border: 3px solid var(--damga); color: var(--damga);
-		padding: 0.3rem 0.5rem; text-align: center;
-		font: 700 0.8rem/1.05 var(--f-veri); letter-spacing: 0.08em; text-transform: uppercase;
-		transform: rotate(-11deg); opacity: 0.9;
-	}
+	.giris__ucretsiz { margin-top: 0.7rem; font-size: 0.85rem; color: var(--murekkep-2); }
 
 	/* Modüller */
 	.filtre {
@@ -259,34 +277,60 @@ const ozellikler = [
 	.ornek { border-top: 2px solid var(--murekkep); }
 	.ornek__ust { padding: 1rem var(--ic) 1.1rem; border-bottom: 1px solid var(--cizgi); display: grid; gap: 0.9rem; justify-items: start; }
 	.ornek__ust > p:first-child { max-width: 60ch; color: var(--murekkep-2); }
+	.ornek__not { font-style: italic; font-weight: 300; font-size: 0.85rem; line-height: 1.4; color: var(--murekkep-2); max-width: 60ch; }
 	.ornek__devam { padding: 1.25rem var(--ic) 1.75rem; }
 
 	/* Uygulama */
 	.uygulama { border-top: 2px solid var(--murekkep); }
-	.uygulama__ic { padding: 1.5rem var(--ic) 2rem; display: grid; gap: 1.75rem; }
-	.uygulama__giris { font-size: 1.125rem; max-width: 52ch; }
-	.ozellikler { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
-	.ozellikler thead th {
-		text-align: left; font: 600 0.7rem var(--f-baslik); letter-spacing: 0.14em; text-transform: uppercase;
-		color: var(--murekkep-2); padding: 0 0.75rem 0.4rem 0; border-bottom: 2px solid var(--murekkep);
+	.uygulama__ust { padding: 1.75rem var(--ic) 1.5rem; display: grid; gap: 1.5rem; }
+	.uygulama__metin h3 {
+		font: 700 clamp(1.7rem, 4.5vw, 2.6rem)/1.02 var(--f-baslik); text-transform: uppercase; text-wrap: balance; max-width: 22ch;
 	}
-	.ozellikler tbody th {
-		text-align: left; vertical-align: top; white-space: nowrap;
-		font: 700 0.95rem/1.35 var(--f-baslik); letter-spacing: 0.06em; text-transform: uppercase;
-		padding: 0.7rem 1rem 0.7rem 0; border-bottom: 1px solid var(--cizgi);
-	}
-	.ozellikler td { padding: 0.7rem 0; border-bottom: 1px solid var(--cizgi); line-height: 1.45; }
+	.uygulama__metin p { margin-top: 0.75rem; max-width: 46ch; color: var(--murekkep-2); }
+	.rakamlar { display: grid; grid-template-columns: 1fr 1.15fr 1.25fr; border: 1px solid var(--cizgi); align-self: start; }
+	.rakamlar > div { padding: 0.75rem 0.85rem; border-right: 1px solid var(--cizgi); display: flex; flex-direction: column-reverse; gap: 0.35rem; justify-content: flex-end; }
+	.rakamlar > div:last-child { border-right: 0; }
+	.rakamlar__deger { font: 700 clamp(1.35rem, 5vw, 2rem)/1 var(--f-baslik); color: var(--damga); letter-spacing: 0.01em; text-transform: uppercase; }
 
+	.ozellikler { list-style: none; padding: 0; border-top: 1px solid var(--cizgi); display: grid; grid-template-columns: 1fr; }
+	.ozellikler li {
+		display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); column-gap: 0.5rem; align-items: baseline;
+		padding: 0.8rem var(--ic); border-bottom: 1px solid var(--cizgi);
+	}
+	.ozellikler__no { grid-row: span 2; font-size: 0.85rem; color: var(--murekkep-2); }
+	.ozellikler strong { font: 700 0.95rem/1.3 var(--f-baslik); letter-spacing: 0.08em; text-transform: uppercase; }
+	.ozellikler li > span:last-child { font-size: 0.92rem; color: var(--murekkep-2); line-height: 1.4; }
+
+	/* Vitrin: koyu zemin, uygulamanın açık mavisi lacivertin içinde öne çıkar */
+	.vitrin {
+		padding: 2.25rem var(--ic) 1.5rem;
+		background:
+			linear-gradient(rgba(159, 184, 201, 0.07) 1px, transparent 1px) 0 0 / 100% 2.5rem,
+			radial-gradient(75% 100% at 50% 0%, #17497a 0%, var(--lacivert-2) 80%);
+		color: var(--gri-mavi);
+	}
 	.ekranlar {
-		list-style: none; padding: 0 0 0.75rem; margin-inline: calc(var(--ic) * -1); padding-inline: var(--ic);
-		display: grid; grid-auto-flow: column; grid-auto-columns: min(60vw, 15rem); gap: 1rem;
+		list-style: none; padding: 1rem var(--ic) 0.75rem; margin-inline: calc(var(--ic) * -1);
+		display: grid; grid-auto-flow: column; grid-auto-columns: min(60vw, 14rem); gap: 1rem;
 		overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
 		scrollbar-color: var(--murekkep-2) transparent;
 	}
 	.ekranlar li { scroll-snap-align: start; }
-	.ekranlar img { width: 100%; border: 1px solid var(--murekkep); aspect-ratio: 1179 / 2556; object-fit: cover; }
-	.ekranlar figcaption { margin-top: 0.5rem; font-size: 0.85rem; display: flex; gap: 0.5rem; }
-	.ekranlar figcaption .veri { color: var(--murekkep-2); }
+	.ekranlar img {
+		width: 100%; aspect-ratio: 1179 / 2556; object-fit: cover;
+		border: 2px solid rgba(159, 184, 201, 0.55);
+		filter: saturate(1.15) contrast(1.05);
+	}
+	.ekranlar figcaption { margin-top: 0.6rem; font-size: 0.85rem; display: flex; gap: 0.5rem; color: var(--acik); }
+	.ekranlar figcaption .veri { color: var(--gri-mavi); }
+	@media (hover: hover) and (pointer: fine) {
+		.ekranlar li:hover img { border-color: var(--damga-parlak); }
+	}
+	@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+		.ekranlar li { transition: transform 200ms var(--ease-out); }
+		.ekranlar li img { transition: border-color 200ms var(--ease-out); }
+		.ekranlar li:hover { transform: translateY(-0.7rem) scale(1.05); position: relative; z-index: 2; }
+	}
 
 	@media (min-width: 56rem) {
 		.giris { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
@@ -295,14 +339,78 @@ const ozellikler = [
 		.moduller { border-left: 2px solid var(--murekkep); }
 		.moduller { border-top: 0; }
 		.modul a { grid-template-columns: 4.25rem minmax(0, 1fr) 3rem; }
-		.uygulama__ic { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: start; }
+
+		.uygulama__ust { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: end; gap: 3rem; padding-block: 2.25rem 2rem; }
+		.rakamlar > div { padding: 1rem 1.25rem; }
+		.ozellikler { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+		.ozellikler li { grid-template-columns: 2.25rem minmax(0, 1fr); padding: 1rem var(--ic); border-right: 1px solid var(--cizgi); }
+		.ozellikler li:nth-child(3n) { border-right: 0; }
 		/* Masaüstünde kaydırma yok: beş ekran tek satırda, hepsi görünür */
+		.vitrin { padding: 3rem var(--ic) 2.25rem; }
 		.ekranlar {
-			grid-column: 1 / -1; margin: 0; padding: 0;
-			grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 1fr)); overflow: visible;
+			margin: 0; padding: 0; gap: 1.25rem;
+			grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-columns: auto; overflow: visible;
 		}
 	}
 	@media (max-width: 55.99rem) {
 		.moduller { border-top: 2px solid var(--murekkep); }
 	}
 </style>
+
+<script>
+	// Başlıktaki çevirmeli pano: modül numarası ve eki 2 saniyede bir değişir.
+	// Hareket azaltılmışsa, başlık üstündeyken, sekme gizliyken ya da ekran dışındayken durur.
+	const baslik = document.querySelector<HTMLElement>('[data-hazir]');
+	const azalt = matchMedia('(prefers-reduced-motion: reduce)');
+	if (baslik && !azalt.matches) {
+		const adimlar: { n: string; ek: string }[] = JSON.parse(baslik.dataset.adimlar ?? '[]');
+		const SURE = 2000;
+
+		const levha = (ad: string) => {
+			const f = baslik.querySelector<HTMLElement>(`[data-flap="${ad}"]`)!;
+			const ust = f.querySelector<HTMLElement>('[data-ust]')!;
+			const alt = f.querySelector<HTMLElement>('[data-alt]')!;
+			const dusUst = f.querySelector<HTMLElement>('[data-dus-ust]')!;
+			const dusAlt = f.querySelector<HTMLElement>('[data-dus-alt]')!;
+			let simdiki = ust.textContent ?? '';
+			let animler: Animation[] = [];
+			return (yeni: string) => {
+				if (yeni === simdiki) return;
+				animler.forEach((a) => a.cancel());
+				alt.textContent = simdiki;
+				(dusUst.firstElementChild as HTMLElement).textContent = simdiki;
+				(dusAlt.firstElementChild as HTMLElement).textContent = yeni;
+				ust.textContent = yeni;
+				// Eski üst yarı öne düşer, yeni alt yarı yerine oturur: yalnızca transform ve opacity
+				const bir = dusUst.animate(
+					[{ opacity: 1, transform: 'rotateX(0deg)' }, { opacity: 1, transform: 'rotateX(-90deg)' }],
+					{ duration: 150, easing: 'linear', fill: 'forwards' },
+				);
+				const iki = dusAlt.animate(
+					[{ opacity: 1, transform: 'rotateX(90deg)' }, { opacity: 1, transform: 'rotateX(0deg)' }],
+					{ duration: 200, delay: 150, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'both' },
+				);
+				animler = [bir, iki];
+				iki.finished.then(() => { alt.textContent = yeni; bir.cancel(); iki.cancel(); }).catch(() => {});
+				simdiki = yeni;
+			};
+		};
+
+		const sayi = levha('sayi');
+		const ek = levha('ek');
+		let i = 0;
+		let ustunde = false;
+		let ekranda = true;
+		baslik.addEventListener('pointerenter', () => (ustunde = true));
+		baslik.addEventListener('pointerleave', () => (ustunde = false));
+		if ('IntersectionObserver' in window) {
+			new IntersectionObserver(([k]) => (ekranda = k.isIntersecting)).observe(baslik);
+		}
+		setInterval(() => {
+			if (document.hidden || ustunde || !ekranda || azalt.matches || adimlar.length < 2) return;
+			i = (i + 1) % adimlar.length;
+			sayi(adimlar[i].n);
+			ek(adimlar[i].ek);
+		}, SURE);
+	}
+</script>

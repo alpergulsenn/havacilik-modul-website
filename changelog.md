@@ -3,6 +3,8 @@
 Her iş bittiğinde en üste bir satır eklenir. Biçim: `- [görev no] Ne yapıldı (kim)`. Kararlar da buraya yazılır.
 
 ## 6 Aralık 2026
+- [4.1, 4.6] "Ücretsiz deneme" damgası kaldırıldı, düğmelerin altına küçük "Uygulama tamamen ücretsiz." notu; örnek sorunun düğmesi "Daha fazla soru" (modül listesine gider); uygulama bölümü başlığı değişti. İletişim sayfası formsuz: e-posta, yazarken ipuçları ve sosyal hesaplar. Karar: form servisi sonraya (Alper, Claude).
+- [4.1] Ana sayfa güncellemesi (Alper'in isteğiyle): başlık "Modül N'e hazır mısın?" ve çevirmeli pano (numara ve ek 2 sn'de bir değişir; hareket azaltılmışsa, başlık üstündeyken ve ekran dışındayken durur), kısa uygulama odaklı giriş metni, dikkat kutusu yerine ince italik not, "Uygulamada neler var" yeniden tasarlandı (rakamlar, 6 kısa özellik, koyu vitrin, hover'da öne çıkan ekranlar), alt bilgide sosyal ikonlar ve e-posta yerine İletişim sayfası (`/iletisim/`, form servisi seçilene kadar e-posta uygulamasını açar) (Claude).
 - [2.1, 3.1] Deneme testi 15 sorudan 10 soruya indi (Alper): `sorular.py`, şema, sayfa metinleri, SSS, ilerleme çubuğu 10 parça. Geçme notu yüzdeyle hesaplanıyor (%75), yani 10 soruda en az 8 doğru gerekir (Claude).
 - [5, 6] web-design-guidelines taraması ve düzeltmeler: odaklanan öğe sabit çubukların arkasında kalmıyor (scroll-padding ve test içi scroll-margin), yatay telefonda çentik boşlukları, kıvrık tırnak, başlıklarda text-wrap, marka adında translate=no, tarihler Intl ile, alt bilgi ve SSS hover (Alper, Claude).
 - [4.6] Gizlilik: uygulama içindeki "Hesabı sil" düğmesi eklendi. KDM-ORG kaynakları (SHGM) okundu: dijital eğitim ve sınav platformunun kullanım kılavuzu, modül sınavı kuralı içermiyor; rehber kaynağı SHT-66 olarak kaldı (Alper, Claude).

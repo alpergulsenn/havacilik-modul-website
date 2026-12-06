@@ -1,0 +1,94 @@
+---
+// İletişim: /iletisim/. Yalnızca e-posta; form servisi kullanılmıyor.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import KartBasi from '../components/KartBasi.astro';
+import Ikon from '../components/Ikon.astro';
+import { DESTEK_EPOSTA, INSTAGRAM_URL, LINKEDIN_URL, YOUTUBE_URL } from '../site';
+
+const ipuclari = [
+	{ ad: 'Uygulamada sorun', metin: 'Ne olduğunu ve hangi ekranda olduğunu yaz; iPhone modelini, iOS sürümünü ve mümkünse bir ekran görüntüsünü ekle.' },
+	{ ad: 'Soruda hata', metin: 'Modülü, parçayı ve soru metnini yaz. Sitedeki testlerde “Bu soruda hata var” bağlantısı bunları kendiliğinden ekler.' },
+	{ ad: 'Öneri', metin: 'Ne istediğini kısaca yaz; hangi ekranda ya da hangi modülde olduğunu eklersen daha kolay anlarız.' },
+	{ ad: 'Hesabı silme', metin: 'Uygulamadaki “Hesabı sil” düğmesini kullan. Giremiyorsan hesabındaki e-posta adresinden yaz.' },
+];
+const sosyal = [
+	{ ad: 'Instagram', url: INSTAGRAM_URL, ikon: 'instagram' },
+	{ ad: 'YouTube', url: YOUTUBE_URL, ikon: 'youtube' },
+	{ ad: 'LinkedIn', url: LINKEDIN_URL, ikon: 'linkedin' },
+] as const;
+---
+
+<BaseLayout
+	title="İletişim | Havacılık Modül"
+	description="Havacılık Modül ekibine e-postayla ulaş: uygulama sorunu, soru hatası, öneri ve hesap silme için nereye ve nasıl yazacağın."
+>
+	<div class="kart">
+		<KartBasi
+			hucreler={[{ etiket: 'Bölüm', deger: 'İletişim' }, { etiket: 'Kanal', deger: 'E-posta' }]}
+			yol={[{ ad: 'Ana sayfa', href: '/' }, { ad: 'İletişim' }]}
+			baslik="İletişim"
+		>
+			<p>Bize e-postayla yazabilirsin.</p>
+		</KartBasi>
+
+		<section class="eposta" aria-labelledby="eposta-baslik">
+			<h2 class="bant" id="eposta-baslik">E-posta</h2>
+			<div class="eposta__ic">
+				<a class="eposta__adres" href={`mailto:${DESTEK_EPOSTA}`}>{DESTEK_EPOSTA}</a>
+				<a class="dugme dugme--dolu" href={`mailto:${DESTEK_EPOSTA}`}>E-posta yaz <Ikon ad="ok" /></a>
+			</div>
+		</section>
+
+		<section class="ipuclari" aria-labelledby="ipucu-baslik">
+			<h2 class="bant" id="ipucu-baslik">Yazarken</h2>
+			<dl class="liste">
+				{ipuclari.map((i) => <div><dt class="etiket">{i.ad}</dt><dd>{i.metin}</dd></div>)}
+			</dl>
+		</section>
+
+		<section class="diger" aria-labelledby="diger-baslik">
+			<h2 class="bant" id="diger-baslik">Başka yollar</h2>
+			<div class="diger__ic">
+				<ul class="sosyal" aria-label="Sosyal medya">
+					{
+						sosyal.filter((s) => s.url).map((s) => (
+							<li>
+								<a href={s.url} rel="noopener"><Ikon ad={s.ikon} /><span>{s.ad}</span></a>
+							</li>
+						))
+					}
+				</ul>
+				<p class="yonlendir">
+					Önce <a href="/sss/">sık sorulan sorulara</a> ve <a href="/destek/">destek sayfasına</a> bakabilirsin.
+				</p>
+			</div>
+		</section>
+	</div>
+</BaseLayout>
+
+<style>
+	.eposta, .ipuclari, .diger { border-top: 2px solid var(--murekkep); }
+	.eposta__ic { padding: 1.5rem var(--ic) 1.75rem; display: grid; gap: 1.1rem; justify-items: start; }
+	.eposta__adres {
+		font: 700 clamp(1.25rem, 5vw, 2rem)/1.2 var(--f-veri); color: var(--damga); overflow-wrap: anywhere;
+	}
+	.liste { padding: 0.25rem var(--ic) 0.5rem; max-width: 48rem; }
+	.liste > div {
+		display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.3rem;
+		padding: 0.9rem 0; border-bottom: 1px solid var(--cizgi);
+	}
+	.liste dd { line-height: 1.55; max-width: 62ch; }
+	@media (min-width: 40rem) {
+		.liste > div { grid-template-columns: 9rem minmax(0, 1fr); gap: 1rem; align-items: baseline; }
+	}
+	.diger__ic { padding: 1.25rem var(--ic) 1.75rem; display: grid; gap: 1.1rem; }
+	.sosyal { display: flex; flex-wrap: wrap; gap: 0.6rem; list-style: none; padding: 0; }
+	.sosyal a {
+		display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; padding: 0 1rem 0 0.8rem;
+		border: 1px solid var(--murekkep-2); text-decoration: none; font-weight: 600;
+		transition: background-color 120ms var(--ease-out);
+	}
+	.sosyal :global(svg) { width: 1.3rem; height: 1.3rem; }
+	@media (hover: hover) and (pointer: fine) { .sosyal a:hover { background: var(--kagit-koyu); } }
+	.yonlendir a { color: var(--damga); }
+</style>
