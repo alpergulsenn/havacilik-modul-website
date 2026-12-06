@@ -68,6 +68,8 @@ html {
 
 body {
 	font: 400 1rem/1.5 var(--f-govde);
+	/* Büyük harfe çevirme Türkçe kurallarıyla (i → İ) */
+	-webkit-locale: 'tr';
 	color: var(--acik);
 	min-height: 100dvh;
 	/* Yatay telefonda çentiğin altında kalmasın */

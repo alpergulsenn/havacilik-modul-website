@@ -6,7 +6,6 @@ import SoruAdimi from '../components/SoruAdimi.astro';
 import IndirDugmesi from '../components/IndirDugmesi.astro';
 import Ikon from '../components/Ikon.astro';
 import UygulamaKapanis from '../components/UygulamaKapanis.astro';
-import Cevirme from '../components/Cevirme.astro';
 
 import ekranModuller from '../assets/uygulama/moduller.png';
 import ekranModulDetay from '../assets/uygulama/modul-detay.png';
@@ -20,8 +19,6 @@ const moduller = (await getCollection('moduller'))
 const testler = await getCollection('testler');
 
 const parcaSayisi = moduller.reduce((t, m) => t + m.parcalar.length, 0);
-const b1Sayisi = moduller.filter((m) => m.lisanslar.includes('B1')).length;
-const b2Sayisi = moduller.filter((m) => m.lisanslar.includes('B2')).length;
 
 const satirlar = moduller.map((m) => {
 	const ortak = m.lisanslar.length === 2;
@@ -48,7 +45,7 @@ const ekranlar = [
 	{ src: ekranGecmis, baslik: 'Sınav geçmişi', alt: 'Girilen sınavlar ve 90 günlük bekleme süreleri' },
 ];
 
-// Başlıktaki çevirmeli pano: modül numarası ve Türkçe yönelme eki (1'e, 2'ye, 6'ya, 9'a, 10'a ...)
+// Başlıkta sırayla değişen kısım: modül numarası ve Türkçe yönelme eki (1'e, 2'ye, 6'ya, 9'a, 10'a ...)
 const EK: Record<string, string> = { '0': 'a', '1': 'e', '2': 'ye', '3': 'e', '4': 'e', '5': 'e', '6': 'ya', '7': 'ye', '8': 'e', '9': 'a' };
 const adimlar = moduller.map((m) => ({ n: m.numara, ek: `’${EK[m.numara.slice(-1)]}` }));
 
@@ -83,9 +80,7 @@ const ozellikler = [
 			<section class="giris__metin" aria-labelledby="baslik">
 				<h1 id="baslik" class="hazir" aria-label="Modüle hazır mısın?" data-hazir data-adimlar={JSON.stringify(adimlar)}>
 					<span class="hazir__satir" aria-hidden="true">
-						<span>Modül</span>
-						<Cevirme ad="sayi" deger={adimlar[0].n} genislik={1.12} />
-						<Cevirme ad="ek" deger={adimlar[0].ek} genislik={1.5} />
+						Modül <span class="degisen" data-degisen>{adimlar[0].n}{adimlar[0].ek}</span>
 					</span>
 					<span class="hazir__satir" aria-hidden="true">hazır mısın?</span>
 				</h1>
@@ -100,12 +95,12 @@ const ozellikler = [
 			</section>
 
 			<section class="moduller" id="moduller" aria-labelledby="moduller-baslik">
-				<h2 class="bant" id="moduller-baslik">Modüller <span class="veri">{moduller.length} modül</span></h2>
+				<h2 class="bant" id="moduller-baslik">Modüller <span class="veri" data-modul-sayisi aria-live="polite">{moduller.length} modül</span></h2>
 				<fieldset class="filtre">
 					<legend class="sr-only">Lisansa göre göster</legend>
 					<label><input type="radio" name="lisans" value="hepsi" checked /> <span>Tümü</span></label>
-					<label><input type="radio" name="lisans" value="B1" /> <span>B1 Mekanik <span class="veri">{b1Sayisi}</span></span></label>
-					<label><input type="radio" name="lisans" value="B2" /> <span>B2 Aviyonik <span class="veri">{b2Sayisi}</span></span></label>
+					<label><input type="radio" name="lisans" value="B1" /> <span>B1 Mekanik</span></label>
+					<label><input type="radio" name="lisans" value="B2" /> <span>B2 Aviyonik</span></label>
 				</fieldset>
 				<ol class="modul-listesi" role="list">
 					{
@@ -142,7 +137,6 @@ const ozellikler = [
 						<p>
 							Testlerdeki her soru böyle: cevabını seç, doğrusunu ve açıklamasını hemen gör.
 						</p>
-						<p class="ornek__not">Sorular deneme sorularıdır; SHGM ile bağlantımız yoktur.</p>
 					</div>
 					<SoruAdimi no={1} soru={ornekSoru} kaynak={`Modül ${ornekModul.numara} Parça ${ornekTest.data.parca}`} />
 					<div class="ornek__devam">
@@ -216,9 +210,7 @@ const ozellikler = [
 		text-transform: uppercase; letter-spacing: -0.01em;
 	}
 	.hazir__satir { display: block; white-space: nowrap; }
-	.hazir :global([data-flap="sayi"]) { margin-left: 0.2em; }
-	/* Başlığın üstündeyken çevirme durur: okunabilsin */
-	.hazir { cursor: default; }
+	.degisen { display: inline-block; color: var(--damga); }
 	.giris__lede { margin-top: 1rem; font-size: 1.125rem; max-width: 34ch; color: var(--murekkep-2); }
 	.giris__eylem { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
 	.giris__eylem .dugme { flex: 1 1 14rem; }
@@ -243,7 +235,7 @@ const ozellikler = [
 	.filtre input:checked + span { background: var(--murekkep-2); color: var(--kagit); }
 	.filtre input:focus-visible + span { outline: 2px solid var(--damga); outline-offset: -4px; }
 
-	.modul-listesi { list-style: none; padding: 0; }
+	.modul-listesi { list-style: none; padding: 0; overflow-x: clip; }
 	.moduller:has(input[value='B1']:checked) .modul:not([data-b1]),
 	.moduller:has(input[value='B2']:checked) .modul:not([data-b2]) { display: none; }
 
@@ -277,7 +269,6 @@ const ozellikler = [
 	.ornek { border-top: 2px solid var(--murekkep); }
 	.ornek__ust { padding: 1rem var(--ic) 1.1rem; border-bottom: 1px solid var(--cizgi); display: grid; gap: 0.9rem; justify-items: start; }
 	.ornek__ust > p:first-child { max-width: 60ch; color: var(--murekkep-2); }
-	.ornek__not { font-style: italic; font-weight: 300; font-size: 0.85rem; line-height: 1.4; color: var(--murekkep-2); max-width: 60ch; }
 	.ornek__devam { padding: 1.25rem var(--ic) 1.75rem; }
 
 	/* Uygulama */
@@ -323,13 +314,12 @@ const ozellikler = [
 	}
 	.ekranlar figcaption { margin-top: 0.6rem; font-size: 0.85rem; display: flex; gap: 0.5rem; color: var(--acik); }
 	.ekranlar figcaption .veri { color: var(--gri-mavi); }
+	/* Fareyle üstüne gelince ekran büyür; hareket azaltılmışsa geçişsiz büyür */
 	@media (hover: hover) and (pointer: fine) {
-		.ekranlar li:hover img { border-color: var(--damga-parlak); }
+		.ekranlar li:hover { transform: translateY(-0.75rem) scale(1.1); position: relative; z-index: 2; }
 	}
-	@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-		.ekranlar li { transition: transform 200ms var(--ease-out); }
-		.ekranlar li img { transition: border-color 200ms var(--ease-out); }
-		.ekranlar li:hover { transform: translateY(-0.7rem) scale(1.05); position: relative; z-index: 2; }
+	@media (prefers-reduced-motion: no-preference) {
+		.ekranlar li { transition: transform 260ms var(--ease-out); }
 	}
 
 	@media (min-width: 56rem) {
@@ -358,59 +348,68 @@ const ozellikler = [
 </style>
 
 <script>
-	// Başlıktaki çevirmeli pano: modül numarası ve eki 2 saniyede bir değişir.
-	// Hareket azaltılmışsa, başlık üstündeyken, sekme gizliyken ya da ekran dışındayken durur.
-	const baslik = document.querySelector<HTMLElement>('[data-hazir]');
+	// Başlıktaki modül numarası ve eki 1,5 saniyede bir, karışık sırayla değişir.
+	// Hareket azaltılmışsa yalnızca solup belirir. Sekme gizliyken ve ekran dışındayken durur.
 	const azalt = matchMedia('(prefers-reduced-motion: reduce)');
-	if (baslik && !azalt.matches) {
+	const EASE = 'cubic-bezier(0.23, 1, 0.32, 1)';
+	const baslik = document.querySelector<HTMLElement>('[data-hazir]');
+	const degisen = baslik?.querySelector<HTMLElement>('[data-degisen]');
+	if (baslik && degisen) {
 		const adimlar: { n: string; ek: string }[] = JSON.parse(baslik.dataset.adimlar ?? '[]');
-		const SURE = 2000;
-
-		const levha = (ad: string) => {
-			const f = baslik.querySelector<HTMLElement>(`[data-flap="${ad}"]`)!;
-			const ust = f.querySelector<HTMLElement>('[data-ust]')!;
-			const alt = f.querySelector<HTMLElement>('[data-alt]')!;
-			const dusUst = f.querySelector<HTMLElement>('[data-dus-ust]')!;
-			const dusAlt = f.querySelector<HTMLElement>('[data-dus-alt]')!;
-			let simdiki = ust.textContent ?? '';
-			let animler: Animation[] = [];
-			return (yeni: string) => {
-				if (yeni === simdiki) return;
-				animler.forEach((a) => a.cancel());
-				alt.textContent = simdiki;
-				(dusUst.firstElementChild as HTMLElement).textContent = simdiki;
-				(dusAlt.firstElementChild as HTMLElement).textContent = yeni;
-				ust.textContent = yeni;
-				// Eski üst yarı öne düşer, yeni alt yarı yerine oturur: yalnızca transform ve opacity
-				const bir = dusUst.animate(
-					[{ opacity: 1, transform: 'rotateX(0deg)' }, { opacity: 1, transform: 'rotateX(-90deg)' }],
-					{ duration: 150, easing: 'linear', fill: 'forwards' },
-				);
-				const iki = dusAlt.animate(
-					[{ opacity: 1, transform: 'rotateX(90deg)' }, { opacity: 1, transform: 'rotateX(0deg)' }],
-					{ duration: 200, delay: 150, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'both' },
-				);
-				animler = [bir, iki];
-				iki.finished.then(() => { alt.textContent = yeni; bir.cancel(); iki.cancel(); }).catch(() => {});
-				simdiki = yeni;
-			};
+		const SURE = 1500;
+		// Torbadan çekme: her modül bir kez gelmeden tekrar etmez
+		let torba: { n: string; ek: string }[] = [];
+		let son = adimlar[0];
+		const sec = () => {
+			if (!torba.length) {
+				torba = adimlar.filter((a) => a !== son);
+				for (let i = torba.length - 1; i > 0; i--) {
+					const j = Math.floor(Math.random() * (i + 1));
+					[torba[i], torba[j]] = [torba[j], torba[i]];
+				}
+			}
+			son = torba.pop()!;
+			return son;
 		};
-
-		const sayi = levha('sayi');
-		const ek = levha('ek');
-		let i = 0;
-		let ustunde = false;
+		const degistir = async () => {
+			const yeni = sec();
+			const kay = (y: string) => (azalt.matches ? 'none' : `translateY(${y})`);
+			const cikis = degisen.animate(
+				[{ opacity: 1, transform: 'none' }, { opacity: 0, transform: kay('-0.45em') }],
+				{ duration: 140, easing: EASE, fill: 'forwards' },
+			);
+			await cikis.finished;
+			degisen.textContent = `${yeni.n}${yeni.ek}`;
+			cikis.cancel();
+			degisen.animate([{ opacity: 0, transform: kay('0.45em') }, { opacity: 1, transform: 'none' }], { duration: 220, easing: EASE });
+		};
 		let ekranda = true;
-		baslik.addEventListener('pointerenter', () => (ustunde = true));
-		baslik.addEventListener('pointerleave', () => (ustunde = false));
 		if ('IntersectionObserver' in window) {
 			new IntersectionObserver(([k]) => (ekranda = k.isIntersecting)).observe(baslik);
 		}
 		setInterval(() => {
-			if (document.hidden || ustunde || !ekranda || azalt.matches || adimlar.length < 2) return;
-			i = (i + 1) % adimlar.length;
-			sayi(adimlar[i].n);
-			ek(adimlar[i].ek);
+			if (!document.hidden && ekranda && adimlar.length > 1) degistir();
 		}, SURE);
+	}
+
+	// Lisans filtresi değişince liste yana kayarak gelir: ilk sıralar aynı kalsa da geçiş fark edilir.
+	const filtre = document.querySelector<HTMLElement>('.filtre');
+	const sayac = document.querySelector<HTMLElement>('[data-modul-sayisi]');
+	if (filtre && sayac) {
+		const secenekler = [...filtre.querySelectorAll<HTMLInputElement>('input')];
+		let onceki = 0;
+		filtre.addEventListener('change', () => {
+			const simdiki = secenekler.findIndex((s) => s.checked);
+			const yon = simdiki > onceki ? 1 : -1;
+			onceki = simdiki;
+			const gorunen = [...document.querySelectorAll<HTMLElement>('.modul')].filter((m) => m.offsetParent !== null);
+			sayac.textContent = `${gorunen.length} modül`;
+			const bas = azalt.matches ? 'none' : `translateX(${yon * 2.5}rem)`;
+			gorunen.forEach((m, i) =>
+				m.animate([{ opacity: 0, transform: bas }, { opacity: 1, transform: 'none' }], {
+					duration: 240, delay: Math.min(i, 9) * 25, easing: EASE, fill: 'backwards',
+				}),
+			);
+		});
 	}
 </script>

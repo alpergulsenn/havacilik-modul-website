@@ -4,7 +4,7 @@ import '../styles/global.css';
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.png';
 import IndirDugmesi from '../components/IndirDugmesi.astro';
-import Ikon from '../components/Ikon.astro';
+import SosyalIkon from '../components/SosyalIkon.astro';
 import { APP_ID, INSTAGRAM_URL, LINKEDIN_URL, SITE_ADI, YOUTUBE_URL } from '../site';
 
 const sosyal = [
@@ -54,7 +54,8 @@ const NOINDEX = true;
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="generator" content={Astro.generator} />
 	</head>
-	<body>
+	<!-- lang burada da yazılı: <html lang> bir eklenti ya da çeviri aracıyla değişse bile büyük harfte i → İ kalır -->
+	<body lang="tr">
 		<a class="atla" href="#icerik">İçeriğe geç</a>
 
 		<header class="ust">
@@ -92,7 +93,7 @@ const NOINDEX = true;
 				{
 					sosyal.filter((s) => s.url).map((s) => (
 						<li>
-							<a href={s.url} rel="noopener" aria-label={s.ad}><Ikon ad={s.ikon} /></a>
+							<a href={s.url} rel="noopener" aria-label={s.ad}><SosyalIkon ad={s.ikon} /></a>
 						</li>
 					))
 				}
@@ -145,9 +146,11 @@ const NOINDEX = true;
 
 	main { padding: 0 clamp(0.5rem, 2vw, 1.5rem); }
 
+	/* Alt bilgi: ekran boyunca bir ton açık lacivert bant; sayfa zemininden ayrılır */
 	.alt {
-		max-width: var(--kart-genislik); margin-inline: auto;
-		padding: 2rem var(--ic) 2.5rem;
+		margin-top: 2rem;
+		padding: 2rem max(var(--ic), calc((100% - var(--kart-genislik)) / 2 + var(--ic))) 2.5rem;
+		background: var(--lacivert-2); border-top: 2px solid var(--murekkep-2);
 		color: var(--gri-mavi); font-size: 0.875rem;
 		display: grid; gap: 1rem;
 	}
@@ -157,12 +160,12 @@ const NOINDEX = true;
 	.alt__sosyal { display: flex; gap: 0.6rem; list-style: none; padding: 0; }
 	.alt__sosyal a {
 		display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
-		border: 1px solid var(--murekkep-2); color: var(--acik);
+		border: 1px solid rgba(159, 184, 201, 0.45); color: var(--acik);
 		transition: background-color 120ms var(--ease-out), border-color 120ms var(--ease-out);
 	}
-	.alt__sosyal :global(svg) { width: 1.4rem; height: 1.4rem; }
+	.alt__sosyal :global(svg) { width: 1.25rem; height: 1.25rem; }
 	@media (hover: hover) and (pointer: fine) {
-		.alt__sosyal a:hover { background: var(--lacivert-2); border-color: var(--damga-parlak); color: var(--damga-parlak); }
+		.alt__sosyal a:hover { background: var(--lacivert); border-color: var(--damga-parlak); color: var(--damga-parlak); }
 	}
 	@media (hover: hover) and (pointer: fine) {
 		.alt__linkler a:hover { color: var(--damga-parlak); text-decoration-thickness: 2px; }

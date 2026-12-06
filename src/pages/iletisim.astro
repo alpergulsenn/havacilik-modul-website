@@ -3,6 +3,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import KartBasi from '../components/KartBasi.astro';
 import Ikon from '../components/Ikon.astro';
+import SosyalIkon from '../components/SosyalIkon.astro';
 import { DESTEK_EPOSTA, INSTAGRAM_URL, LINKEDIN_URL, YOUTUBE_URL } from '../site';
 
 const ipuclari = [
@@ -53,7 +54,7 @@ const sosyal = [
 					{
 						sosyal.filter((s) => s.url).map((s) => (
 							<li>
-								<a href={s.url} rel="noopener"><Ikon ad={s.ikon} /><span>{s.ad}</span></a>
+								<a href={s.url} rel="noopener"><SosyalIkon ad={s.ikon} /><span>{s.ad}</span></a>
 							</li>
 						))
 					}
@@ -88,7 +89,7 @@ const sosyal = [
 		border: 1px solid var(--murekkep-2); text-decoration: none; font-weight: 600;
 		transition: background-color 120ms var(--ease-out);
 	}
-	.sosyal :global(svg) { width: 1.3rem; height: 1.3rem; }
+	.sosyal :global(svg) { width: 1.15rem; height: 1.15rem; }
 	@media (hover: hover) and (pointer: fine) { .sosyal a:hover { background: var(--kagit-koyu); } }
 	.yonlendir a { color: var(--damga); }
 </style>
