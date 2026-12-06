@@ -1,0 +1,21 @@
+---
+// App Store'a giden indirme düğmesi. Uygulama kimliği (src/site.ts) gelene kadar
+// ana sayfadaki "Uygulamada neler var" bölümüne gider.
+// Yayın öncesi: Apple'ın resmi "Download on the App Store" rozeti ile değiştirilecek.
+import Ikon from './Ikon.astro';
+import { APP_STORE_URL } from '../site';
+
+interface Props {
+	tur?: 'dolu' | 'cizgi' | 'acik';
+	class?: string;
+	/** Dar yerler için kısa metin */
+	kisa?: boolean;
+}
+const { tur = 'dolu', class: sinif, kisa = false } = Astro.props;
+const href = APP_STORE_URL ?? '/#uygulama';
+---
+
+<a class:list={['dugme', `dugme--${tur}`, sinif]} href={href}>
+	<Ikon ad="indir" />
+	{kisa ? 'App Store' : "App Store'dan indir"}
+</a>

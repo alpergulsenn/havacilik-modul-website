@@ -2,7 +2,12 @@
 
 Her iş bittiğinde en üste bir satır eklenir. Biçim: `- [görev no] Ne yapıldı (kim)`. Kararlar da buraya yazılır.
 
+## 6 Aralık 2026
+- [4.3] Uygulama özellikleri Alper'in verdiği bilgiyle güncellendi: 300+ konu, konu başına 20+ soru, toplam 8000+ soru, konu dağılımı bilgisi, denemeler gerçek sınavla birebir (konu dağılımı, soru sayısı, süre). Ana sayfa commit edilip yayına alındı (Alper, Claude).
+- [4.3, 4.7] Ana sayfa gözden geçirmesi sonrası düzeltmeler: mobil sabit çubukta "Modülünü seç" + "App Store", kartın içinde DİKKAT kutusu (deneme sorusu / SHGM notu), konu etiketi sorunun altına alındı, cevaplanan şıklar daha okunur, ekran görüntüleri masaüstünde kaydırmasız. Doğrulanmamış "300+ konu" ve "20+ soru" ifadeleri çıkarıldı. Genel paylaşım görseli `public/og.png` eklendi. Mobil sabit çubuk, sayfadaki asıl düğmeler ekrandayken gizleniyor; aynı eylem iki kez görünmüyor. Gözden geçirmedeki bütün maddeler kapandı (Claude).
+
 ## 5 Aralık 2026
+- [4.1-4.3, 3.1] Ana sayfa ve ortak düzen yapıldı (Bakım İş Kartı): kendi sunucumuzdan fontlar, B1/B2 filtreli modül listesi, Modül 14 Parça 1'den canlı örnek soru adımı, uygulama ekranları. impeccable denetimi temiz (Claude).
 - [0.8, 2.1, 2.3] Modül listesi Excel'den alındı (15 modül, 27 parça). Karar: B2 12 modül, test parça başına, ham veri depo dışında (Alper). `_ham/` (gitignore), `scripts/sorular.py` (`npm run sorular`), yeni şema (`moduller` + `testler`), örnek test Modül 14 Parça 1. Logo `src/assets/logo.png`, uygun ekran görüntüleri `src/assets/uygulama/`. Derleme başarılı (Claude).
 - [0.9] Karar: Tasarım yönü "Bakım İş Kartı" (Alper). Yön sözleşmesi `.impeccable/surfaces/` altına yazıldı (Claude).
 - [0.9] impeccable init: `PRODUCT.md` yazıldı. Telemetri açık bırakıldı. Tasarım yönü için 3 seçenek ve taslakları sunuldu (Alper, Claude).

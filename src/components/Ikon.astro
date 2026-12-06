@@ -1,0 +1,16 @@
+---
+// Elle çizilmiş ikonlar: 24'lük ızgara, 2px çizgi, köşeli uçlar (iş kartı dili).
+interface Props {
+	ad: 'ok' | 'dogru' | 'yanlis' | 'indir' | 'dikkat';
+	class?: string;
+}
+const { ad, class: sinif } = Astro.props;
+---
+
+<svg class={sinif} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false">
+	{ad === 'ok' && <path d="M4 12h15M13 6l6 6-6 6" />}
+	{ad === 'dogru' && <path d="M4 12.5l5 5L20 6.5" />}
+	{ad === 'yanlis' && <path d="M6 6l12 12M18 6L6 18" />}
+	{ad === 'indir' && <path d="M12 3v12M6.5 9.5L12 15l5.5-5.5M4 20h16" />}
+	{ad === 'dikkat' && <><path d="M12 3L22 20H2L12 3z" /><path d="M12 10v4M12 16.5v1" /></>}
+</svg>

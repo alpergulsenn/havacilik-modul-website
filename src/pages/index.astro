@@ -1,10 +1,322 @@
 ---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SoruAdimi from '../components/SoruAdimi.astro';
+import IndirDugmesi from '../components/IndirDugmesi.astro';
+import Ikon from '../components/Ikon.astro';
+
+import ekranModuller from '../assets/uygulama/moduller.png';
+import ekranModulDetay from '../assets/uygulama/modul-detay.png';
+import ekranKonu from '../assets/uygulama/konu-detay-1.png';
+import ekranSinavlar from '../assets/uygulama/sinavlar.png';
+import ekranGecmis from '../assets/uygulama/sinav-gecmisi.png';
+
+const moduller = (await getCollection('moduller'))
+	.map((m) => m.data)
+	.sort((a, b) => Number(a.numara) - Number(b.numara));
+const testler = await getCollection('testler');
+
+const parcaSayisi = moduller.reduce((t, m) => t + m.parcalar.length, 0);
+const b1Sayisi = moduller.filter((m) => m.lisanslar.includes('B1')).length;
+const b2Sayisi = moduller.filter((m) => m.lisanslar.includes('B2')).length;
+
+const satirlar = moduller.map((m) => {
+	const ortak = m.lisanslar.length === 2;
+	return {
+		...m,
+		kod: `M${m.numara.padStart(2, '0')}`,
+		lisansMetni: ortak ? 'Ortak' : m.lisanslar[0],
+		ortak,
+		soru: m.parcalar.reduce((t, p) => t + p.soruSayisi, 0),
+		sure: m.parcalar.reduce((t, p) => t + (p.sure ?? 0), 0),
+	};
+});
+
+// Örnek adım: hazır olan ilk testin ilk sorusu.
+const ornekTest = testler.sort((a, b) => a.id.localeCompare(b.id))[0];
+const ornekModul = ornekTest && moduller.find((m) => m.numara === ornekTest.data.modul);
+const ornekSoru = ornekTest?.data.sorular[0];
+
+const ekranlar = [
+	{ src: ekranModuller, baslik: 'Modüller', alt: 'Uygulamada B2 Aviyonik modüllerinin listesi' },
+	{ src: ekranModulDetay, baslik: 'Modül ve parça', alt: 'Bir parçanın deneme sınavı ve konu listesi' },
+	{ src: ekranKonu, baslik: 'Konu anlatımı', alt: 'Görselli, madde madde konu anlatımı' },
+	{ src: ekranSinavlar, baslik: 'Sınavlar', alt: 'Deneme sınavı sonuçları ve modül performansı' },
+	{ src: ekranGecmis, baslik: 'Sınav geçmişi', alt: 'Girilen sınavlar ve 90 günlük bekleme süreleri' },
+];
+
+const ozellikler = [
+	{ ad: 'Konu anlatımı', aciklama: '300+ konu, madde madde. Not, Dikkat ve İpucu kutuları; her konunun sonunda "Akılda kalsın" özeti.' },
+	{ ad: 'Konu dağılımı', aciklama: 'Sınavda hangi konudan kaç soru çıktığı, her parça için konu konu.' },
+	{ ad: 'Konu pratiği', aciklama: 'Her konu için 20+ soru, açıklamalı. Toplamda 8000+ soru.' },
+	{ ad: 'Deneme sınavı', aciklama: 'Gerçek sınavla birebir: aynı konu dağılımı, aynı soru sayısı, aynı süre. Geçme notu %75.' },
+	{ ad: 'Sınav takvimi', aciklama: 'Sınav tarihine geri sayım ve kişisel çalışma planı.' },
+	{ ad: '90 gün takibi', aciklama: 'Kalınan modülde tekrar girmeye kalan süre.' },
+	{ ad: 'İlerleme', aciklama: 'Modül modül ilerleme ve sınav geçmişi.' },
+];
 ---
 
-<BaseLayout title="Havacılık Modül">
-	<main>
-		<h1>Havacılık Modül</h1>
-		<p>Site iskeleti çalışıyor. Tasarım Faz 4'te eklenecek.</p>
-	</main>
+<BaseLayout
+	title="Havacılık Modül: B1 ve B2 modül sınavı deneme testleri"
+	description="SHGM B1 ve B2 modül sınavlarına hazırlık: parça parça 15 soruluk ücretsiz deneme testleri, her cevapta açıklama. Tam hazırlık Havacılık Modül uygulamasında."
+>
+	<div class="kart">
+		<dl class="kart__bas">
+			<div><dt class="etiket">Lisans</dt><dd class="veri">B1 · B2</dd></div>
+			<div><dt class="etiket">Modül</dt><dd class="veri">{moduller.length}</dd></div>
+			<div><dt class="etiket">Sınav parçası</dt><dd class="veri">{parcaSayisi}</dd></div>
+		</dl>
+
+		<div class="giris">
+			<section class="giris__metin" aria-labelledby="baslik">
+				<h1 id="baslik">Modül sınavına kaç adım kaldı?</h1>
+				<p class="giris__lede">
+					B1 ve B2 modül sınavları için parça parça deneme testleri. 15 soru, her cevapta açıklama.
+					Üyelik yok, ücret yok.
+				</p>
+				<div class="giris__eylem" data-ana-eylem>
+					<a class="dugme dugme--dolu" href="#moduller">Modülünü seç <Ikon ad="ok" /></a>
+					<IndirDugmesi tur="cizgi" />
+				</div>
+				<span class="giris__damga" aria-hidden="true">Ücretsiz<br />deneme</span>
+			</section>
+
+			<section class="moduller" id="moduller" aria-labelledby="moduller-baslik">
+				<h2 class="bant" id="moduller-baslik">Modüller <span class="veri">{moduller.length} modül</span></h2>
+				<fieldset class="filtre">
+					<legend class="sr-only">Lisansa göre göster</legend>
+					<label><input type="radio" name="lisans" value="hepsi" checked /> <span>Tümü</span></label>
+					<label><input type="radio" name="lisans" value="B1" /> <span>B1 Mekanik <span class="veri">{b1Sayisi}</span></span></label>
+					<label><input type="radio" name="lisans" value="B2" /> <span>B2 Aviyonik <span class="veri">{b2Sayisi}</span></span></label>
+				</fieldset>
+				<ol class="modul-listesi" role="list">
+					{
+						satirlar.map((m) => (
+							<li class="modul" data-b1={m.lisanslar.includes('B1') || undefined} data-b2={m.lisanslar.includes('B2') || undefined}>
+								<a href={`/modul-${m.numara}/`}>
+									<span class="modul__kod veri">{m.kod}</span>
+									<span class="modul__ad">
+										<span class="modul__isim">{m.ad}</span>
+										<span class="modul__bilgi">
+											<span class:list={['modul__lisans', { 'modul__lisans--ozel': !m.ortak }]}>{m.lisansMetni}</span>
+											<span class="veri">{m.parcalar.length} parça</span>
+											{m.soru > 0 && <span class="veri">{m.soru} soru</span>}
+											{m.sure > 0 && <span class="veri">{m.sure} dk</span>}
+										</span>
+									</span>
+									<Ikon ad="ok" class="modul__ok" />
+								</a>
+							</li>
+						))
+					}
+				</ol>
+				<p class="moduller__not">Soru ve süreler, her modülün parça sınavlarının toplamıdır.</p>
+			</section>
+		</div>
+
+		{
+			ornekSoru && ornekModul && (
+				<section class="ornek" aria-labelledby="ornek-baslik">
+					<h2 class="bant" id="ornek-baslik">
+						Bir adımı imzala <span class="veri">Modül {ornekModul.numara} · Parça {ornekTest.data.parca}</span>
+					</h2>
+					<div class="ornek__ust">
+						<p>
+							Testlerin her sorusu bir iş kartı adımı. Cevabını seç: doğruysa adım damgalanır, yanlışsa doğrusu ve açıklaması
+							gösterilir.
+						</p>
+						<p class="dikkat">
+							<Ikon ad="dikkat" />
+							<span><strong>Dikkat.</strong> Sorular deneme sorularıdır. SHGM ile bağlantımız yoktur.</span>
+						</p>
+					</div>
+					<SoruAdimi no={1} soru={ornekSoru} />
+					<div class="ornek__devam">
+						<a class="dugme dugme--dolu" href={`/modul-${ornekModul.numara}/`}>
+							Kalan 14 adımı çöz <Ikon ad="ok" />
+						</a>
+					</div>
+				</section>
+			)
+		}
+
+		<section class="uygulama" id="uygulama" aria-labelledby="uygulama-baslik">
+			<h2 class="bant" id="uygulama-baslik">Uygulamada neler var</h2>
+			<div class="uygulama__ic">
+				<p class="uygulama__giris">
+					Sitedeki testler bir tadım. Konu anlatımları, konu başına pratik soruları ve gerçek sınav formatındaki deneme
+					sınavları Havacılık Modül uygulamasında.
+				</p>
+				<table class="ozellikler">
+					<caption class="sr-only">Uygulamanın özellikleri</caption>
+					<thead>
+						<tr><th scope="col">Kalem</th><th scope="col">Ne yapar</th></tr>
+					</thead>
+					<tbody>
+						{ozellikler.map((o) => (
+							<tr><th scope="row">{o.ad}</th><td>{o.aciklama}</td></tr>
+						))}
+					</tbody>
+				</table>
+				<ul class="ekranlar" role="list" aria-label="Uygulama ekranları">
+					{
+						ekranlar.map((e, i) => (
+							<li>
+								<figure>
+									<Image src={e.src} alt={e.alt} widths={[240, 480]} sizes="(min-width: 56rem) 15rem, 60vw" loading="lazy" />
+									<figcaption><span class="veri">Şekil {i + 1}</span> {e.baslik}</figcaption>
+								</figure>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</section>
+
+		<section class="kapanis" aria-labelledby="kapanis-baslik">
+			<h2 id="kapanis-baslik">Yanlışlarını uygulamada çalış.</h2>
+			<p>Testte takıldığın konuyu uygulamada aç, konu anlatımını oku, o konunun pratik sorularını çöz.</p>
+			<div class="kapanis__eylem" data-ana-eylem>
+				<IndirDugmesi tur="dolu" />
+				<span>Android sürümü yakında.</span>
+			</div>
+		</section>
+	</div>
 </BaseLayout>
+
+<style>
+	/* Kart başlığı: üç hücreli form alanı */
+	.kart__bas {
+		display: grid; grid-template-columns: repeat(3, 1fr);
+		border-bottom: 2px solid var(--murekkep);
+	}
+	.kart__bas > div { padding: 0.55rem var(--ic) 0.6rem; border-right: 1px solid var(--cizgi); }
+	.kart__bas > div:last-child { border-right: 0; }
+	.kart__bas dd { font-weight: 700; font-size: 1.15rem; margin-top: 0.2rem; }
+
+	/* Giriş */
+	.giris__metin { position: relative; padding: clamp(1.5rem, 5vw, 3rem) var(--ic) 1.75rem; }
+	h1 {
+		font: 700 clamp(2.6rem, 9vw, 4.75rem)/0.95 var(--f-baslik);
+		text-transform: uppercase; letter-spacing: -0.01em; text-wrap: balance;
+		max-width: 12ch;
+	}
+	.giris__lede { margin-top: 1rem; font-size: 1.125rem; max-width: 38ch; color: var(--murekkep-2); }
+	.giris__eylem { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+	.giris__eylem .dugme { flex: 1 1 14rem; }
+	.giris__damga {
+		position: absolute; top: clamp(1.25rem, 4vw, 2.5rem); right: var(--ic);
+		border: 3px solid var(--damga); color: var(--damga);
+		padding: 0.3rem 0.5rem; text-align: center;
+		font: 700 0.8rem/1.05 var(--f-veri); letter-spacing: 0.08em; text-transform: uppercase;
+		transform: rotate(-11deg); opacity: 0.9;
+	}
+
+	/* Modüller */
+	.filtre {
+		display: flex; flex-wrap: wrap; border: 0; padding: 0;
+		border-bottom: 1px solid var(--cizgi);
+	}
+	.filtre label {
+		flex: 1 1 auto; position: relative; cursor: pointer;
+		border-right: 1px solid var(--cizgi);
+	}
+	.filtre label:last-child { border-right: 0; }
+	.filtre input { position: absolute; opacity: 0; }
+	.filtre label > span {
+		display: flex; justify-content: center; align-items: center; gap: 0.4rem; min-height: 2.9rem; padding: 0 0.75rem;
+		font: 600 0.9rem/1 var(--f-baslik); letter-spacing: 0.08em; text-transform: uppercase;
+	}
+	.filtre label:hover > span { background: var(--kagit-koyu); }
+	.filtre input:checked + span { background: var(--murekkep-2); color: var(--kagit); }
+	.filtre input:focus-visible + span { outline: 2px solid var(--damga); outline-offset: -4px; }
+
+	.modul-listesi { list-style: none; padding: 0; }
+	.moduller:has(input[value='B1']:checked) .modul:not([data-b1]),
+	.moduller:has(input[value='B2']:checked) .modul:not([data-b2]) { display: none; }
+
+	.modul a {
+		display: grid; grid-template-columns: 3.75rem minmax(0, 1fr) 3rem; align-items: stretch;
+		min-height: 3.75rem; text-decoration: none; border-bottom: 1px solid var(--cizgi);
+		transition: background-color 120ms var(--ease-out);
+	}
+	.modul a:hover { background: var(--kagit-koyu); }
+	.modul a:hover :global(.modul__ok) { transform: translateX(3px); }
+	.modul__kod {
+		display: grid; place-items: center; font-weight: 700; font-size: 0.95rem;
+		border-right: 1px solid var(--cizgi);
+	}
+	.modul__ad { display: grid; align-content: center; gap: 0.25rem; padding: 0.55rem 0.9rem; min-width: 0; }
+	.modul__isim { font: 600 1.05rem/1.2 var(--f-govde); }
+	.modul__bilgi {
+		display: flex; flex-wrap: wrap; gap: 0.2rem 0.85rem; font-size: 0.8rem; color: var(--murekkep-2);
+	}
+	.modul__lisans { font: 700 0.75rem/1.25 var(--f-baslik); letter-spacing: 0.1em; text-transform: uppercase; }
+	.modul__lisans--ozel { color: var(--damga); }
+	.modul :global(.modul__ok) {
+		width: 1.25rem; height: 1.25rem; align-self: center; justify-self: center;
+		border-left: 0; transition: transform 160ms var(--ease-out);
+	}
+	.moduller__not { padding: 0.75rem var(--ic) 1.25rem; font-size: 0.85rem; color: var(--murekkep-2); }
+
+	/* Örnek adım */
+	.ornek { border-top: 2px solid var(--murekkep); }
+	.ornek__ust { padding: 1rem var(--ic) 1.1rem; border-bottom: 1px solid var(--cizgi); display: grid; gap: 0.9rem; justify-items: start; }
+	.ornek__ust > p:first-child { max-width: 60ch; color: var(--murekkep-2); }
+	.ornek__devam { padding: 1.25rem var(--ic) 1.75rem; }
+
+	/* Uygulama */
+	.uygulama { border-top: 2px solid var(--murekkep); }
+	.uygulama__ic { padding: 1.5rem var(--ic) 2rem; display: grid; gap: 1.75rem; }
+	.uygulama__giris { font-size: 1.125rem; max-width: 52ch; }
+	.ozellikler { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+	.ozellikler thead th {
+		text-align: left; font: 600 0.7rem var(--f-baslik); letter-spacing: 0.14em; text-transform: uppercase;
+		color: var(--murekkep-2); padding: 0 0.75rem 0.4rem 0; border-bottom: 2px solid var(--murekkep);
+	}
+	.ozellikler tbody th {
+		text-align: left; vertical-align: top; white-space: nowrap;
+		font: 700 0.95rem/1.35 var(--f-baslik); letter-spacing: 0.06em; text-transform: uppercase;
+		padding: 0.7rem 1rem 0.7rem 0; border-bottom: 1px solid var(--cizgi);
+	}
+	.ozellikler td { padding: 0.7rem 0; border-bottom: 1px solid var(--cizgi); line-height: 1.45; }
+
+	.ekranlar {
+		list-style: none; padding: 0 0 0.75rem; margin-inline: calc(var(--ic) * -1); padding-inline: var(--ic);
+		display: grid; grid-auto-flow: column; grid-auto-columns: min(60vw, 15rem); gap: 1rem;
+		overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+		scrollbar-color: var(--murekkep-2) transparent;
+	}
+	.ekranlar li { scroll-snap-align: start; }
+	.ekranlar img { width: 100%; border: 1px solid var(--murekkep); aspect-ratio: 1179 / 2556; object-fit: cover; }
+	.ekranlar figcaption { margin-top: 0.5rem; font-size: 0.85rem; display: flex; gap: 0.5rem; }
+	.ekranlar figcaption .veri { color: var(--murekkep-2); }
+
+	/* Kapanış */
+	.kapanis { background: var(--murekkep); color: var(--kagit); padding: clamp(2rem, 6vw, 3.5rem) var(--ic); }
+	.kapanis h2 { font: 700 clamp(2rem, 6vw, 3.25rem)/1 var(--f-baslik); text-transform: uppercase; text-wrap: balance; }
+	.kapanis p { margin-top: 0.75rem; max-width: 52ch; color: var(--gri-mavi); }
+	.kapanis__eylem { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.5rem; }
+	.kapanis__eylem :global(.dugme) { background: var(--kagit); color: var(--murekkep); border-color: var(--kagit); }
+	.kapanis__eylem :global(.dugme:hover) { background: var(--kagit-koyu); }
+	.kapanis__eylem span { font-size: 0.9rem; color: var(--gri-mavi); }
+
+	@media (min-width: 56rem) {
+		.giris { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+		.giris { align-items: start; }
+		.giris__metin { position: sticky; top: 0; padding-bottom: 2.5rem; }
+		.moduller { border-left: 2px solid var(--murekkep); }
+		.moduller { border-top: 0; }
+		.modul a { grid-template-columns: 4.25rem minmax(0, 1fr) 3rem; }
+		.uygulama__ic { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: start; }
+		/* Masaüstünde kaydırma yok: beş ekran tek satırda, hepsi görünür */
+		.ekranlar {
+			grid-column: 1 / -1; margin: 0; padding: 0;
+			grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 1fr)); overflow: visible;
+		}
+	}
+	@media (max-width: 55.99rem) {
+		.moduller { border-top: 2px solid var(--murekkep); }
+	}
+</style>

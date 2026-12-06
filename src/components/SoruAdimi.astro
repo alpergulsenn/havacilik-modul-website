@@ -1,0 +1,169 @@
+---
+// İş kartında bir adım: numara, soru ve şıklar, imza hücresi.
+// Cevap seçilince şıklar kilitlenir; doğruysa imza hücresine TAMAM damgası basılır,
+// yanlışsa doğru şık gösterilir. Açıklama her iki durumda da açılır.
+import Ikon from './Ikon.astro';
+
+interface Props {
+	no: number;
+	soru: { id: string; soru: string; siklar: string[]; dogru: number; aciklama: string; konu: string };
+	baslikSeviyesi?: 'h2' | 'h3';
+}
+const { no, soru, baslikSeviyesi = 'h3' } = Astro.props;
+const Baslik = baslikSeviyesi;
+const harfler = ['A', 'B', 'C', 'D', 'E'];
+const ad = `soru-${soru.id}`;
+const noMetni = String(no).padStart(2, '0');
+---
+
+<article class="adim" data-soru data-dogru={soru.dogru} aria-labelledby={`${ad}-baslik`}>
+	<div class="adim__no veri" aria-hidden="true">{noMetni}</div>
+	<div class="adim__govde">
+		<Baslik class="adim__soru" id={`${ad}-baslik`}><span class="sr-only">Soru {no}: </span>{soru.soru}</Baslik>
+		<fieldset class="siklar">
+			<legend class="sr-only">Şıklar</legend>
+			{
+				soru.siklar.map((sik, i) => (
+					<label class="sik" data-sik={i}>
+						<input type="radio" name={ad} value={i} />
+						<span class="sik__harf veri" aria-hidden="true">{harfler[i]}</span>
+						<span class="sik__metin">{sik}</span>
+						<span class="sik__isaret" aria-hidden="true">
+							<Ikon ad="dogru" class="isaret-dogru" />
+							<Ikon ad="yanlis" class="isaret-yanlis" />
+						</span>
+					</label>
+				))
+			}
+		</fieldset>
+		<div class="aciklama" role="status" aria-live="polite">
+			<div class="aciklama__ic" hidden>
+				<p class="aciklama__sonuc"></p>
+				{soru.aciklama && <p>{soru.aciklama}</p>}
+			</div>
+		</div>
+		<p class="adim__konu"><span class="etiket">Konu</span> {soru.konu}</p>
+		<noscript>
+			<details class="aciklama-yedek">
+				<summary>Cevabı göster</summary>
+				<p><strong>Doğru cevap: {harfler[soru.dogru]}) {soru.siklar[soru.dogru]}</strong></p>
+				{soru.aciklama && <p>{soru.aciklama}</p>}
+			</details>
+		</noscript>
+	</div>
+	<div class="adim__imza" aria-hidden="true">
+		<span class="etiket">İmza</span>
+		<span class="damga">TAMAM</span>
+		<Ikon ad="yanlis" class="imza-yanlis" />
+	</div>
+</article>
+
+<script>
+	const HARFLER = ['A', 'B', 'C', 'D', 'E'];
+	for (const adim of document.querySelectorAll<HTMLElement>('[data-soru]')) {
+		const dogru = Number(adim.dataset.dogru);
+		adim.addEventListener('change', (e) => {
+			const secim = e.target as HTMLInputElement;
+			if (adim.dataset.durum) return;
+			const secilen = Number(secim.value);
+			const sonuc = secilen === dogru ? 'dogru' : 'yanlis';
+			adim.dataset.durum = sonuc;
+			adim.querySelector(`[data-sik="${secilen}"]`)?.classList.add('sik--secilen');
+			adim.querySelector(`[data-sik="${dogru}"]`)?.classList.add('sik--dogru');
+			for (const r of adim.querySelectorAll<HTMLInputElement>('input[type=radio]')) {
+				if (r !== secim) r.disabled = true;
+			}
+			const ic = adim.querySelector<HTMLElement>('.aciklama__ic');
+			const metin = adim.querySelector<HTMLElement>('.aciklama__sonuc');
+			if (ic && metin) {
+				const dogruSik = adim.querySelector(`[data-sik="${dogru}"] .sik__metin`)?.textContent ?? '';
+				metin.textContent =
+					sonuc === 'dogru' ? 'Doğru. Adım imzalandı.' : `Yanlış. Doğru cevap ${HARFLER[dogru]}) ${dogruSik}`;
+				ic.hidden = false;
+			}
+			adim.dispatchEvent(new CustomEvent('adim-cevaplandi', { bubbles: true, detail: { sonuc } }));
+		});
+	}
+</script>
+
+<style>
+	.adim {
+		display: grid;
+		grid-template-columns: 2.75rem minmax(0, 1fr) 4.5rem;
+		border-bottom: 1px solid var(--cizgi);
+		background: var(--kagit);
+	}
+	.adim__no {
+		display: grid; place-items: start center; padding-top: 1.05rem;
+		font-weight: 700; font-size: 1rem; border-right: 1px solid var(--cizgi);
+	}
+	.adim__govde { padding: 0.9rem 1rem 1.1rem; min-width: 0; }
+	.adim__soru {
+		font: 600 1.1rem/1.35 var(--f-govde); margin: 0.1rem 0 0.9rem; text-wrap: pretty;
+	}
+	.siklar { border: 0; padding: 0; display: grid; gap: 0.5rem; }
+	.sik {
+		position: relative;
+		display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) 1.5rem; align-items: center;
+		min-height: 3rem; border: 1px solid var(--cizgi); background: var(--kagit);
+		cursor: pointer; font-size: 1rem; line-height: 1.35;
+		transition: background-color 120ms var(--ease-out), border-color 120ms var(--ease-out), opacity 160ms var(--ease-out);
+	}
+	.sik input { position: absolute; opacity: 0; pointer-events: none; }
+	.sik__harf {
+		align-self: stretch; display: grid; place-items: center;
+		border-right: 1px solid var(--cizgi); font-weight: 700;
+	}
+	.sik__metin { padding: 0.6rem 0.75rem; overflow-wrap: anywhere; }
+	.sik__isaret :global(svg) { width: 1.2rem; height: 1.2rem; display: none; }
+	.sik:hover { background: var(--kagit-koyu); border-color: var(--murekkep-2); }
+	.sik:has(input:focus-visible) { outline: 2px solid var(--damga); outline-offset: 2px; }
+
+	/* Cevap sonrası: seçilmeyenler soluk ama yerinde, seçilen ve doğru olan öne çıkar */
+	[data-durum] .sik { cursor: default; opacity: 0.72; }
+	[data-durum] .sik:hover { background: var(--kagit); border-color: var(--cizgi); }
+	[data-durum] .sik--dogru, [data-durum] .sik--secilen { opacity: 1; }
+	.sik--dogru { border: 2px solid var(--damga); background: var(--damga-zemin) !important; }
+	.sik--dogru .sik__harf { background: var(--damga); color: var(--kagit); border-color: var(--damga); }
+	.sik--dogru :global(.isaret-dogru) { display: block; color: var(--damga); }
+	.sik--secilen:not(.sik--dogru) { border: 2px solid var(--murekkep); }
+	.sik--secilen:not(.sik--dogru) .sik__metin { text-decoration: line-through; text-decoration-thickness: 1.5px; }
+	.sik--secilen:not(.sik--dogru) :global(.isaret-yanlis) { display: block; }
+
+	.aciklama__ic {
+		margin-top: 0.9rem; padding: 0.75rem 0.9rem;
+		border: 1px solid var(--murekkep-2); background: var(--kagit-koyu);
+		display: grid; gap: 0.35rem; font-size: 0.95rem; max-width: 68ch;
+	}
+	.aciklama__ic[hidden] { display: none; }
+	.aciklama__sonuc { font-weight: 700; }
+	.aciklama-yedek { margin-top: 0.75rem; }
+	.adim__konu { margin-top: 0.9rem; font-size: 0.85rem; color: var(--murekkep-2); display: flex; gap: 0.5rem; align-items: baseline; }
+
+	.adim__imza {
+		position: relative; display: grid; align-content: start; justify-items: center; gap: 0.6rem;
+		border-left: 1px solid var(--cizgi); padding-top: 0.6rem; overflow: hidden;
+	}
+	.adim__imza .etiket { font-size: 0.6rem; }
+	.damga {
+		display: none;
+		margin-top: 0.4rem; padding: 0.2rem 0.3rem;
+		border: 2.5px solid var(--damga); color: var(--damga);
+		font: 700 0.85rem/1 var(--f-veri); letter-spacing: 0.06em;
+		transform: rotate(-12deg);
+	}
+	.adim__imza :global(.imza-yanlis) { display: none; width: 1.75rem; height: 1.75rem; margin-top: 0.4rem; color: var(--murekkep); }
+	[data-durum='dogru'] .damga { display: block; animation: damga-bas 220ms var(--ease-out) both; }
+	[data-durum='yanlis'] .adim__imza :global(.imza-yanlis) { display: block; }
+
+	@keyframes damga-bas {
+		from { opacity: 0; transform: rotate(-12deg) scale(1.5); }
+		to { opacity: 1; transform: rotate(-12deg) scale(1); }
+	}
+
+	@media (min-width: 40rem) {
+		.adim { grid-template-columns: 3.5rem minmax(0, 1fr) 6rem; }
+		.adim__govde { padding: 1rem 1.25rem 1.25rem; }
+		.damga { font-size: 1rem; }
+	}
+</style>

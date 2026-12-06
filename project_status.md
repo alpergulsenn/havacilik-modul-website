@@ -82,20 +82,20 @@
 - [ ] 2.7 Gizlilik ve destek metinleri
 
 ### Faz 3: Test motoru (yalnızca istemci tarafında, veri saklamaz)
-- [ ] 3.1 Soru gösterimi, cevap seçimi, doğru/yanlış ve açıklama
+- [~] 3.1 Soru gösterimi, cevap seçimi, doğru/yanlış ve açıklama. İlk hâli `src/components/SoruAdimi.astro` (ana sayfadaki örnek adım); test sayfasında emilkowalski ile cilalanacak.
 - [ ] 3.2 Sonuç ekranı: puan, %75 eşiği, "yanlışlarını uygulamada çalış" çağrısı
 - [ ] 3.3 Sonucu paylaş (Web Share API, desteklenmiyorsa panoya kopyala)
 - [ ] 3.4 "Bu soruda hata var": soru kimliği dolu bir `mailto:` bağlantısı
 - [ ] 3.5 Erişilebilirlik: klavyeyle kullanım, ekran okuyucu etiketleri
 
 ### Faz 4: Ön yüz (skiller yüklendikten ve 0.9 kararlaştırıldıktan sonra)
-- [ ] 4.1 Tasarım sistemi: renk, font, bileşenler
-- [ ] 4.2 Ortak düzen: üst menü, alt bilgi, SHGM notu, mobil sabit indirme butonu
-- [ ] 4.3 Ana sayfa
+- [~] 4.1 Tasarım sistemi: `src/styles/global.css` (renkler, kendi sunucumuzdan fontlar `public/fonts/`, düğmeler, bant, etiket). DESIGN.md site bitince yazılacak.
+- [x] 4.2 Ortak düzen (`BaseLayout.astro`): üst menü, alt bilgi ve SHGM notu, mobilde sabit indirme çubuğu, Open Graph etiketleri, canonical, App ID gelince akıllı banner. Sabitler `src/site.ts`.
+- [~] 4.3 Ana sayfa yapıldı (`src/pages/index.astro`): kart başlığı, başlık, B1/B2 filtreli modül listesi, örnek soru adımı, uygulama özellikleri ve ekranlar, kapanış. impeccable gözden geçirmesindeki düzeltmeler yapıldı (mobil sabit çubuk iki eylem, DİKKAT kutusu, şık okunurluğu, ekranlar masaüstünde ızgara). Uygulama özellik rakamları Alper onayıyla eklendi (300+ konu, konu başına 20+ soru, 8000+ soru, birebir konu dağılımı).
 - [ ] 4.4 Modül test sayfası şablonu
 - [ ] 4.5 Rehber yazısı şablonu
 - [ ] 4.6 SSS, gizlilik ve destek sayfaları
-- [ ] 4.7 Open Graph görselleri (genel ve modül başına)
+- [~] 4.7 Open Graph görselleri. Genel görsel `public/og.png` (1200×630) hazır; modül başına görseller sonra.
 
 ### Faz 5: Teknik SEO
 - [ ] 5.1 Sayfa başına başlık, açıklama ve canonical
@@ -152,8 +152,7 @@
 - Sınav kuralları (soru sayısı, süre) değişebilir. Rehberlerde tarih ve kaynak zorunlu.
 
 ## 7. Sıradaki adım
-- **Durum (5 Aralık 2026):** Faz 0'ın çoğu ve Faz 1 bitti; 2.1-2.2 bitti. Site https://havacilikmodul.com adresinde yayında ama boş iskelet ve `noindex`.
-- **Şu an: Adım 3, inşa (Faz 4).** Tasarım yönü seçildi (0.9). Sıradaki iş: ana sayfa (impeccable), sonra modül test bileşeni (impeccable + emilkowalski). Modül listesi gelene kadar örnek veri kullanılır.
-- Alper: Logo (SVG/PNG), uygulama ekran görüntüleri ve Instagram görsellerini proje klasörüne eklemeli (`public/` veya ayrı bir klasör). Ardından Faz 4 (ön yüz) ve 3 (test motoru) başlar.
-- Alper: Uygulamadan modül listesi ve sorular (0.8, 2.3), hangi formatta olursa.
+- **Durum (6 Aralık 2026):** Faz 0'ın çoğu ve Faz 1 bitti; 2.1-2.2 bitti. Site https://havacilikmodul.com adresinde yayında ama boş iskelet ve `noindex`.
+- **Şu an: Adım 3, inşa (Faz 4).** Ana sayfa yapıldı ve gözden geçirme düzeltmeleri uygulandı. Sıradaki: modül ve parça test sayfaları (`/modul-N/`, `/modul-N/parca-K/`), test bileşeni emilkowalski ile. App Store düğmesi şimdilik `/#uygulama`'ya gidiyor (App ID yok); yayından önce Apple'ın resmi rozeti konacak.
+- Alper: Gerçek sorular geldikçe `_ham/sorular/` altına JSON olarak konur, `npm run sorular` çalıştırılır (2.3).
 - Claude: İstenirse rehber yazısı taslakları (2.5). Bilgiler SHGM kaynağından doğrulanır.

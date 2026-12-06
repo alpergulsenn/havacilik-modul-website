@@ -1,11 +1,19 @@
 ---
-// Tüm sayfaların ortak iskeleti. Tasarım Faz 4'te eklenecek.
+// Tüm sayfaların ortak iskeleti: lacivert çerçeve, üst bilgi, alt bilgi, mobilde sabit indirme çubuğu.
+import '../styles/global.css';
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import IndirDugmesi from '../components/IndirDugmesi.astro';
+import { APP_ID, DESTEK_EPOSTA, INSTAGRAM_URL, SITE_ADI } from '../site';
+
 interface Props {
 	title: string;
-	description?: string;
+	description: string;
 }
 
 const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogGorsel = new URL('/og.png', Astro.site);
 
 // Uygulama yayına girene kadar arama motorlarına kapalı. Yayın günü false yapılacak (görev 6.4).
 const NOINDEX = true;
@@ -15,18 +23,135 @@ const NOINDEX = true;
 <html lang="tr">
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
+		{NOINDEX && <meta name="robots" content="noindex, nofollow" />}
+		<meta name="theme-color" content="#081a2e" />
+		{APP_ID && <meta name="apple-itunes-app" content={`app-id=${APP_ID}`} />}
+
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
+		<link rel="preload" href="/fonts/archivo-narrow-latin.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="tr_TR" />
+		<meta property="og:site_name" content={SITE_ADI} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={ogGorsel} />
+		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="generator" content={Astro.generator} />
-		<title>{title}</title>
-		{description && <meta name="description" content={description} />}
-		{NOINDEX && <meta name="robots" content="noindex, nofollow" />}
 	</head>
 	<body>
-		<slot />
-		<footer>
-			<p>Havacılık Modül, SHGM ile bağlantılı değildir.</p>
+		<a class="atla" href="#icerik">İçeriğe geç</a>
+
+		<header class="ust">
+			<a class="ust__marka" href="/">
+				<Image src={logo} alt="" width={36} height={36} loading="eager" />
+				<span>Havacılık Modül</span>
+			</a>
+			<nav aria-label="Ana menü">
+				<ul>
+					<li><a href="/#moduller">Modüller</a></li>
+					<li><a href="/#uygulama">Uygulama</a></li>
+				</ul>
+			</nav>
+		</header>
+
+		<main id="icerik">
+			<slot />
+		</main>
+
+		<footer class="alt">
+			<p class="alt__not">
+				Havacılık Modül bağımsız bir sınav hazırlık uygulamasıdır. Sivil Havacılık Genel Müdürlüğü (SHGM) ile bağlantısı yoktur.
+				Sitedeki sorular deneme sorularıdır.
+			</p>
+			<ul class="alt__linkler">
+				<li><a href={`mailto:${DESTEK_EPOSTA}`}>{DESTEK_EPOSTA}</a></li>
+				<li><a href={INSTAGRAM_URL} rel="noopener">Instagram</a></li>
+			</ul>
 		</footer>
+
+		<div class="sabit-indir">
+			<a class="dugme dugme--acik" href="/#moduller">Modülünü seç</a>
+			<IndirDugmesi tur="cizgi" class="sabit-indir__ikincil" kisa />
+		</div>
 	</body>
 </html>
+
+<script>
+	// Sayfadaki asıl eylem düğmeleri ekrandayken sabit çubuk gizlenir; aynı iki eylem iki kez görünmesin.
+	const cubuk = document.querySelector<HTMLElement>('.sabit-indir');
+	const eylemler = document.querySelectorAll('[data-ana-eylem]');
+	if (cubuk && eylemler.length && 'IntersectionObserver' in window) {
+		const gorunen = new Set<Element>();
+		const io = new IntersectionObserver((kayitlar) => {
+			for (const k of kayitlar) k.isIntersecting ? gorunen.add(k.target) : gorunen.delete(k.target);
+			cubuk.classList.toggle('sabit-indir--gizli', gorunen.size > 0);
+		});
+		eylemler.forEach((e) => io.observe(e));
+	}
+</script>
+
+<style>
+	.ust {
+		display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+		max-width: var(--kart-genislik); margin-inline: auto;
+		padding: 0.9rem var(--ic);
+		padding-top: max(0.9rem, env(safe-area-inset-top));
+	}
+	.ust__marka {
+		display: inline-flex; align-items: center; gap: 0.65rem; text-decoration: none;
+		font: 700 1.05rem/1 var(--f-baslik); letter-spacing: 0.08em; text-transform: uppercase; color: var(--acik);
+	}
+	.ust__marka img { width: 36px; height: 36px; border-radius: 8px; }
+	.ust ul { display: flex; gap: 1.25rem; list-style: none; padding: 0; }
+	.ust nav a {
+		font: 600 0.95rem/1 var(--f-baslik); letter-spacing: 0.1em; text-transform: uppercase;
+		color: var(--gri-mavi); text-decoration: none; padding-block: 0.5rem; display: inline-block;
+	}
+	.ust nav a:hover { color: var(--acik); text-decoration: underline; }
+	@media (max-width: 30rem) {
+		.ust li + li { display: none; }
+		.ust__marka span { font-size: 0.95rem; }
+	}
+
+	main { padding: 0 clamp(0.5rem, 2vw, 1.5rem); }
+
+	.alt {
+		max-width: var(--kart-genislik); margin-inline: auto;
+		padding: 2rem var(--ic) 2.5rem;
+		color: var(--gri-mavi); font-size: 0.875rem;
+		display: grid; gap: 1rem;
+	}
+	.alt__not { max-width: 62ch; }
+	.alt__linkler { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; list-style: none; padding: 0; }
+	.alt__linkler a { color: var(--acik); }
+
+	/* Mobilde sabit indirme çubuğu */
+	.sabit-indir {
+		position: fixed; inset: auto 0 0 0; z-index: 5;
+		display: flex; align-items: center; gap: 0.6rem;
+		padding: 0.6rem 0.75rem;
+		padding-bottom: max(0.6rem, env(safe-area-inset-bottom));
+		background: var(--lacivert); border-top: 1px solid var(--murekkep-2);
+		font: 400 0.8rem/1.2 var(--f-govde); color: var(--gri-mavi);
+	}
+	.sabit-indir :global(.dugme) { flex: 1 1 0; min-height: 2.9rem; padding-inline: 0.5rem; white-space: nowrap; }
+	.sabit-indir :global(.sabit-indir__ikincil) { background: transparent; color: var(--acik); border-color: var(--gri-mavi); }
+	.sabit-indir :global(.sabit-indir__ikincil:hover) { background: var(--lacivert-2); }
+	.sabit-indir { transition: transform 220ms var(--ease-out), visibility 0s linear 0s; }
+	.sabit-indir.sabit-indir--gizli { transform: translateY(100%); visibility: hidden; transition: transform 180ms var(--ease-out), visibility 0s linear 180ms; }
+	@media (prefers-reduced-motion: reduce) { .sabit-indir, .sabit-indir.sabit-indir--gizli { transition: none; } }
+	body:has(.sabit-indir) .alt { padding-bottom: 6.5rem; }
+
+	@media (min-width: 56rem) {
+		.sabit-indir { display: none; }
+		body:has(.sabit-indir) .alt { padding-bottom: 2.5rem; }
+	}
+</style>
