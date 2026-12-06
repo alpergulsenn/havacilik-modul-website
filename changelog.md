@@ -3,6 +3,7 @@
 Her iş bittiğinde en üste bir satır eklenir. Biçim: `- [görev no] Ne yapıldı (kim)`. Kararlar da buraya yazılır.
 
 ## 6 Aralık 2026
+- [4.2] Alt bilgi, iletişim ve destek sayfalarındaki sosyal medya bağlantıları yeni sekmede açılıyor (Alper, Claude).
 - [4.1] Büyük harfte "i" → "I" hatası (Alper'in Edge'inde): sayfa Türkçe sayılmayınca oluşuyor; `<html lang>` değiştirilerek birebir üretildi. Düzeltme: `<body lang="tr">` ve `-webkit-locale: 'tr'`; aynı senaryoda İ doğru çıkıyor. Önceki "yazı tipinin noktası küçük" tahmini yanlıştı (Claude).
 - [4.1] Ana sayfa (Alper'in isteğiyle): çevirmeli levhalar kaldırıldı, modül numarası ve eki mavi yazıyla kayarak, 1,5 sn'de bir karışık sırayla değişiyor; ekran görüntüleri fareyle büyüyor (mavi çerçeve parlaması yok); alt bilgi ayrı tonda bant; sosyal ikonlar Bootstrap Icons (MIT); örnek sorudaki SHGM notu kaldırıldı (alt bilgide duruyor); lisans filtresinde yana kayma geçişi, sekmelerden sayılar kalktı, bant başlığındaki sayı filtreye göre değişiyor. Bulgu: Alper'in bilgisayarında Windows animasyon efektleri kapalı, bu yüzden masaüstünde hareketler azaltılmış görünüyor. Açık: masaüstünde ü/i noktalarının görünmemesi yeniden üretilemedi, ekran görüntüsü bekleniyor (Claude).
 - [4.1, 4.6] "Ücretsiz deneme" damgası kaldırıldı, düğmelerin altına küçük "Uygulama tamamen ücretsiz." notu; örnek sorunun düğmesi "Daha fazla soru" (modül listesine gider); uygulama bölümü başlığı değişti. İletişim sayfası formsuz: e-posta, yazarken ipuçları ve sosyal hesaplar. Karar: form servisi sonraya (Alper, Claude).

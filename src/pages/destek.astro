@@ -53,7 +53,7 @@ const sosyal = [
 			<h2 class="bant" id="iletisim-baslik">İletişim</h2>
 			<dl class="iletisim">
 				<div><dt class="etiket">E-posta</dt><dd><a href={`mailto:${DESTEK_EPOSTA}`}>{DESTEK_EPOSTA}</a></dd></div>
-				{sosyal.map((s) => <div><dt class="etiket">{s.ad}</dt><dd><a href={s.url} rel="noopener">{s.metin}</a></dd></div>)}
+				{sosyal.map((s) => <div><dt class="etiket">{s.ad}</dt><dd><a href={s.url} target="_blank" rel="noopener" aria-label={`${s.ad}: ${s.metin} (yeni sekmede açılır)`}>{s.metin}</a></dd></div>)}
 			</dl>
 			<p class="iletisim__not">
 				<a href="/sss/">Sık sorulan sorular <Ikon ad="ok" /></a>

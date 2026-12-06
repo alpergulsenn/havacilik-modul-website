@@ -93,7 +93,7 @@ const NOINDEX = true;
 				{
 					sosyal.filter((s) => s.url).map((s) => (
 						<li>
-							<a href={s.url} rel="noopener" aria-label={s.ad}><SosyalIkon ad={s.ikon} /></a>
+							<a href={s.url} target="_blank" rel="noopener" aria-label={`${s.ad} (yeni sekmede açılır)`}><SosyalIkon ad={s.ikon} /></a>
 						</li>
 					))
 				}
