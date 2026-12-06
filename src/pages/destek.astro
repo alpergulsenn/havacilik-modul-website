@@ -1,0 +1,78 @@
+---
+// Destek: /destek/ (App Store'daki "Destek bağlantısı" da bu sayfa olacak)
+import BaseLayout from '../layouts/BaseLayout.astro';
+import KartBasi from '../components/KartBasi.astro';
+import Ikon from '../components/Ikon.astro';
+import { DESTEK_EPOSTA, INSTAGRAM_URL, LINKEDIN_URL, YOUTUBE_URL } from '../site';
+
+const uygulamaKonu = encodeURIComponent('Uygulama desteği');
+const uygulamaGovde = encodeURIComponent('Sorun:\n\niPhone modeli:\niOS sürümü:\nUygulama sürümü:\n');
+const soruKonu = encodeURIComponent('Soru hatası');
+const soruGovde = encodeURIComponent('Modül ve parça:\nSoru metni:\n\nHata nedir?\n');
+
+const sosyal = [
+	{ ad: 'Instagram', url: INSTAGRAM_URL, metin: '@havacilikmodul' },
+	{ ad: 'YouTube', url: YOUTUBE_URL, metin: '@havacilikmodul' },
+	{ ad: 'LinkedIn', url: LINKEDIN_URL, metin: 'Havacılık Modül' },
+].filter((s): s is { ad: string; url: string; metin: string } => Boolean(s.url));
+---
+
+<BaseLayout
+	title="Destek | Havacılık Modül"
+	description="Havacılık Modül uygulaması ve deneme testleri için destek: sorun bildirimi, soru hatası bildirimi ve iletişim adresi."
+>
+	<div class="kart">
+		<KartBasi
+			hucreler={[{ etiket: 'Bölüm', deger: 'Destek' }, { etiket: 'Kanal', deger: 'E-posta' }]}
+			yol={[{ ad: 'Ana sayfa', href: '/' }, { ad: 'Destek' }]}
+			baslik="Destek"
+		>
+			<p>Uygulamada bir sorun, bir soruda hata ya da bir önerin varsa bize e-postayla yaz.</p>
+		</KartBasi>
+
+		<section class="kanal" aria-labelledby="uygulama-baslik">
+			<h2 class="bant" id="uygulama-baslik">Uygulamada sorun varsa</h2>
+			<div class="kanal__ic">
+				<p>Ne olduğunu, hangi ekranda olduğunu ve mümkünse bir ekran görüntüsünü gönder. iPhone modelini ve iOS sürümünü yazarsan sorunu daha hızlı buluruz.</p>
+				<a class="dugme dugme--dolu" href={`mailto:${DESTEK_EPOSTA}?subject=${uygulamaKonu}&body=${uygulamaGovde}`}>E-posta yaz</a>
+			</div>
+		</section>
+
+		<section class="kanal" aria-labelledby="soru-baslik">
+			<h2 class="bant" id="soru-baslik">Soruda hata varsa</h2>
+			<div class="kanal__ic">
+				<p>
+					Sitedeki testlerde, soruyu cevapladıktan sonra açıklamanın altındaki <strong>Bu soruda hata var</strong> bağlantısını kullan:
+					soru kimliği e-postaya kendiliğinden eklenir. Uygulamadaki bir soru içinse modülü, parçayı ve soru metnini yaz.
+				</p>
+				<a class="dugme dugme--cizgi" href={`mailto:${DESTEK_EPOSTA}?subject=${soruKonu}&body=${soruGovde}`}>Soru hatası bildir</a>
+			</div>
+		</section>
+
+		<section class="kanal" aria-labelledby="iletisim-baslik">
+			<h2 class="bant" id="iletisim-baslik">İletişim</h2>
+			<dl class="iletisim">
+				<div><dt class="etiket">E-posta</dt><dd><a href={`mailto:${DESTEK_EPOSTA}`}>{DESTEK_EPOSTA}</a></dd></div>
+				{sosyal.map((s) => <div><dt class="etiket">{s.ad}</dt><dd><a href={s.url} rel="noopener">{s.metin}</a></dd></div>)}
+			</dl>
+			<p class="iletisim__not">
+				<a href="/sss/">Sık sorulan sorular <Ikon ad="ok" /></a>
+			</p>
+		</section>
+	</div>
+</BaseLayout>
+
+<style>
+	.kanal { border-top: 2px solid var(--murekkep); }
+	.kanal__ic { padding: 1.1rem var(--ic) 1.5rem; display: grid; gap: 1rem; justify-items: start; max-width: 48rem; }
+	.kanal__ic p { line-height: 1.6; max-width: 62ch; }
+	.iletisim { padding: 0.25rem var(--ic) 0.5rem; max-width: 48rem; }
+	.iletisim > div {
+		display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; align-items: baseline;
+		padding: 0.75rem 0; border-bottom: 1px solid var(--cizgi);
+	}
+	.iletisim a { color: var(--damga); overflow-wrap: anywhere; }
+	.iletisim__not { padding: 1rem var(--ic) 1.75rem; }
+	.iletisim__not a { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; color: var(--murekkep); }
+	.iletisim__not :global(svg) { width: 1.1rem; height: 1.1rem; }
+</style>

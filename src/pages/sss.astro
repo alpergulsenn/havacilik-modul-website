@@ -1,0 +1,54 @@
+---
+// Sık sorulan sorular: /sss/
+import BaseLayout from '../layouts/BaseLayout.astro';
+import KartBasi from '../components/KartBasi.astro';
+import UygulamaKapanis from '../components/UygulamaKapanis.astro';
+import { sss } from '../data/sss';
+import { DESTEK_EPOSTA } from '../site';
+---
+
+<BaseLayout
+	title="Sık sorulan sorular | Havacılık Modül"
+	description="Havacılık Modül deneme testleri ve uygulaması hakkında sık sorulan sorular: ücret, soruların kaynağı, geçme notu, B1 ve B2 modülleri."
+>
+	<div class="kart">
+		<KartBasi
+			hucreler={[{ etiket: 'Bölüm', deger: 'SSS' }, { etiket: 'Soru', deger: String(sss.length) }]}
+			yol={[{ ad: 'Ana sayfa', href: '/' }, { ad: 'Sık sorulanlar' }]}
+			baslik="Sık sorulan sorular"
+		>
+			<p>Cevabını bulamadığın bir şey olursa <a href={`mailto:${DESTEK_EPOSTA}`}>{DESTEK_EPOSTA}</a> adresine yaz.</p>
+		</KartBasi>
+
+		<section class="sss" aria-labelledby="sss-baslik">
+			<h2 class="bant" id="sss-baslik">Sorular <span class="veri">{sss.length}</span></h2>
+			<div class="sss__liste">
+				{
+					sss.map((s, i) => (
+						<details open={i === 0}>
+							<summary>{s.soru}</summary>
+							<p>{s.cevap}</p>
+						</details>
+					))
+				}
+			</div>
+		</section>
+
+		<UygulamaKapanis />
+	</div>
+</BaseLayout>
+
+<style>
+	.kart :global(.kart-basi__lede a) { color: var(--damga); }
+	.sss__liste { padding: 0.25rem var(--ic) 1.75rem; max-width: 48rem; }
+	.sss details { border-bottom: 1px solid var(--cizgi); }
+	.sss summary {
+		cursor: pointer; padding: 1rem 0; font-weight: 600; font-size: 1.05rem; line-height: 1.35; list-style: none;
+		display: flex; justify-content: space-between; gap: 1rem;
+	}
+	.sss summary::-webkit-details-marker { display: none; }
+	.sss summary::after { content: '+'; font: 700 1.15rem/1.2 var(--f-veri); color: var(--murekkep-2); flex: none; }
+	.sss details[open] summary::after { content: '−'; }
+	.sss summary:focus-visible { outline: 2px solid var(--damga); outline-offset: 2px; }
+	.sss details p { padding-bottom: 1.1rem; max-width: 62ch; line-height: 1.6; color: var(--murekkep-2); }
+</style>

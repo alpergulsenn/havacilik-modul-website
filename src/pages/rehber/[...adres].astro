@@ -1,0 +1,202 @@
+---
+// Rehber yazısı: /rehber/<adres>/
+// Okuma sayfası: dar metin sütunu, içindekiler, kaynaklar ve son güncelleme zorunlu, SSS ve ilgili modüller isteğe bağlı.
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import KartBasi from '../../components/KartBasi.astro';
+import UygulamaKapanis from '../../components/UygulamaKapanis.astro';
+import Ikon from '../../components/Ikon.astro';
+import { rehberleriAl, tarihYaz, tarihMakine, okumaSuresi, type Rehber } from '../../lib/rehber';
+import { modulleriAl, modulKodu } from '../../lib/moduller';
+
+export async function getStaticPaths() {
+	const rehberler = await rehberleriAl();
+	return rehberler.map((yazi) => ({ params: { adres: yazi.id }, props: { yazi } }));
+}
+
+const { yazi } = Astro.props as { yazi: Rehber };
+const { Content, headings } = await render(yazi);
+const d = yazi.data;
+const icindekiler = headings.filter((h) => h.depth === 2);
+const moduller = await modulleriAl();
+const ilgili = d.ilgiliModuller
+	.map((id) => moduller.find((m) => m.id === id))
+	.filter((m) => m !== undefined);
+const dakika = okumaSuresi(yazi.body);
+---
+
+<BaseLayout title={`${d.baslik} | Havacılık Modül`} description={d.aciklama}>
+	<div class="kart">
+		<KartBasi
+			hucreler={[
+				{ etiket: 'Rehber', deger: d.taslak ? 'Taslak' : 'Yazı' },
+				{ etiket: 'Güncelleme', deger: tarihMakine(d.guncelleme).split('-').reverse().join('.') },
+				{ etiket: 'Okuma', deger: `${dakika} dk` },
+			]}
+			yol={[{ ad: 'Rehber', href: '/rehber/' }, { ad: d.baslik }]}
+			baslik={d.baslik}
+		>
+			<p>{d.aciklama}</p>
+		</KartBasi>
+
+		{
+			d.taslak && (
+				<p class="dikkat taslak-notu">
+					<Ikon ad="dikkat" />
+					<span><strong>Taslak.</strong> Bu yazı yalnızca bilgisayardaki geliştirme sunucusunda görünür, sitede yayınlanmaz.</span>
+				</p>
+			)
+		}
+
+		<div class="yazi-duzen">
+			{
+				icindekiler.length > 2 && (
+					<nav class="icindekiler" aria-labelledby="icindekiler-baslik">
+						<h2 class="etiket" id="icindekiler-baslik">İçindekiler</h2>
+						<ol>
+							{icindekiler.map((h) => (
+								<li><a href={`#${h.slug}`}>{h.text}</a></li>
+							))}
+						</ol>
+					</nav>
+				)
+			}
+
+			<article class="yazi">
+				<Content />
+
+				<footer class="yazi__son">
+					<p>
+						Son güncelleme: <time datetime={tarihMakine(d.guncelleme)}>{tarihYaz(d.guncelleme)}</time>
+						{tarihMakine(d.yayin) !== tarihMakine(d.guncelleme) && (
+							<> · İlk yayın: <time datetime={tarihMakine(d.yayin)}>{tarihYaz(d.yayin)}</time></>
+						)}
+					</p>
+					<h2 class="etiket">Kaynaklar</h2>
+					<ul>
+						{d.kaynaklar.map((k) => (
+							<li>{k.url ? <a href={k.url} rel="noopener">{k.ad}</a> : k.ad}</li>
+						))}
+					</ul>
+					<p class="yazi__hata">
+						Bir bilgi eskidiyse ya da yanlışsa <a href={`mailto:destek@havacilikmodul.com?subject=${encodeURIComponent(`Rehber düzeltme: ${d.baslik}`)}`}>bize yaz</a>.
+					</p>
+				</footer>
+			</article>
+		</div>
+
+		{
+			d.sss.length > 0 && (
+				<section class="sss" aria-labelledby="sss-baslik">
+					<h2 class="bant" id="sss-baslik">Sık sorulanlar</h2>
+					<div class="sss__liste">
+						{d.sss.map((s) => (
+							<details>
+								<summary>{s.soru}</summary>
+								<p>{s.cevap}</p>
+							</details>
+						))}
+					</div>
+				</section>
+			)
+		}
+
+		{
+			ilgili.length > 0 && (
+				<section class="ilgili" aria-labelledby="ilgili-baslik">
+					<h2 class="bant" id="ilgili-baslik">İlgili modüller</h2>
+					<ul role="list">
+						{ilgili.map((m) => (
+							<li>
+								<a href={`/${m.id}/`}>
+									<span class="veri">{modulKodu(m.numara)}</span>
+									<span>{m.ad}</span>
+									<Ikon ad="ok" />
+								</a>
+							</li>
+						))}
+					</ul>
+				</section>
+			)
+		}
+
+		<UygulamaKapanis baslik="Bilgiyi soruyla pekiştir." />
+	</div>
+</BaseLayout>
+
+<style>
+	.taslak-notu { margin: 0 var(--ic) 1.25rem; }
+
+	.yazi-duzen { border-top: 2px solid var(--murekkep); padding: 1.5rem var(--ic) 2.5rem; display: grid; gap: 1.5rem; }
+	@media (min-width: 60rem) {
+		.yazi-duzen { grid-template-columns: 14rem minmax(0, 42rem); gap: 3rem; }
+		.icindekiler { position: sticky; top: 1.5rem; align-self: start; }
+	}
+
+	.icindekiler { border-left: 2px solid var(--murekkep); padding-left: 1rem; }
+	.icindekiler ol { list-style: none; padding: 0; margin-top: 0.5rem; display: grid; gap: 0.1rem; counter-reset: b; }
+	.icindekiler li { counter-increment: b; display: flex; gap: 0.5rem; font-size: 0.9rem; line-height: 1.35; }
+	.icindekiler li::before { content: counter(b, decimal-leading-zero); font: 700 0.8rem/1.5 var(--f-veri); color: var(--murekkep-2); }
+	.icindekiler a { color: var(--murekkep); text-decoration: none; padding-block: 0.3rem; }
+	.icindekiler a:hover { text-decoration: underline; }
+
+	/* Metin: tek sütun, 68 karakter civarı satır, başlıklar sitenin dar büyük harf yazısıyla */
+	.yazi { max-width: 42rem; font-size: 1.0625rem; line-height: 1.65; }
+	.yazi :global(> * + *) { margin-top: 1rem; }
+	.yazi :global(h2) {
+		margin-top: 2.25rem; scroll-margin-top: 1rem;
+		font: 700 clamp(1.4rem, 3.5vw, 1.75rem)/1.1 var(--f-baslik); text-transform: uppercase; letter-spacing: 0.01em;
+	}
+	.yazi :global(h3) { margin-top: 1.75rem; font: 700 1.15rem/1.3 var(--f-govde); }
+	.yazi :global(h2 + *), .yazi :global(h3 + *) { margin-top: 0.6rem; }
+	.yazi :global(ul), .yazi :global(ol) { padding-left: 1.25rem; }
+	.yazi :global(li + li) { margin-top: 0.35rem; }
+	.yazi :global(a) { color: var(--damga); }
+	.yazi :global(strong) { font-weight: 700; }
+	.yazi :global(blockquote) {
+		border-left: 3px solid var(--murekkep-2); background: var(--kagit-koyu);
+		padding: 0.75rem 1rem; font-size: 0.975rem;
+	}
+	.yazi :global(table) { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.4; }
+	.yazi :global(th) {
+		text-align: left; font: 600 0.72rem var(--f-baslik); letter-spacing: 0.12em; text-transform: uppercase;
+		color: var(--murekkep-2); padding: 0 0.75rem 0.4rem 0; border-bottom: 2px solid var(--murekkep); vertical-align: bottom;
+	}
+	.yazi :global(td) { padding: 0.5rem 0.75rem 0.5rem 0; border-bottom: 1px solid var(--cizgi); vertical-align: top; }
+	/* Sayı ve kod sütunları bölünmez; tablo dar ekranda kendi içinde kayar */
+	.yazi :global(td:not(:nth-child(2))), .yazi :global(th) { white-space: nowrap; }
+	.yazi :global(table) { display: block; overflow-x: auto; }
+	@media (min-width: 40rem) { .yazi :global(table) { display: table; } }
+	@media (max-width: 30rem) { .yazi :global(table) { font-size: 0.875rem; } }
+	.yazi :global(code) { font-family: var(--f-veri); font-size: 0.95em; }
+
+	.yazi__son { margin-top: 2.5rem !important; padding-top: 1rem; border-top: 1px solid var(--cizgi); font-size: 0.9rem; color: var(--murekkep-2); }
+	.yazi__son ul { padding-left: 1.1rem; margin-top: 0.4rem; }
+	.yazi .yazi__son h2 { margin-top: 1rem; font: 600 0.7rem/1.2 var(--f-baslik); letter-spacing: 0.14em; color: var(--murekkep-2); }
+	.yazi__son a { color: var(--murekkep-2); }
+	.yazi__hata { margin-top: 1rem; }
+
+	.sss { border-top: 2px solid var(--murekkep); }
+	.sss__liste { padding: 0.5rem var(--ic) 1.5rem; max-width: 48rem; }
+	.sss details { border-bottom: 1px solid var(--cizgi); }
+	.sss summary {
+		cursor: pointer; padding: 0.9rem 0; font-weight: 600; list-style: none;
+		display: flex; justify-content: space-between; gap: 1rem;
+	}
+	.sss summary::-webkit-details-marker { display: none; }
+	.sss summary::after { content: '+'; font: 700 1.1rem/1 var(--f-veri); color: var(--murekkep-2); }
+	.sss details[open] summary::after { content: '−'; }
+	.sss details p { padding-bottom: 1rem; max-width: 62ch; }
+
+	.ilgili { border-top: 2px solid var(--murekkep); }
+	.ilgili ul { list-style: none; padding: 0; }
+	.ilgili a {
+		display: grid; grid-template-columns: 3.75rem minmax(0, 1fr) 1.25rem; align-items: center; gap: 0.75rem;
+		padding: 0.85rem var(--ic); border-bottom: 1px solid var(--cizgi); text-decoration: none; font-weight: 600;
+	}
+	.ilgili a :global(svg) { width: 1.2rem; height: 1.2rem; }
+	.ilgili .veri { color: var(--murekkep-2); }
+	@media (hover: hover) and (pointer: fine) {
+		.ilgili a:hover { background: var(--kagit-koyu); }
+	}
+</style>

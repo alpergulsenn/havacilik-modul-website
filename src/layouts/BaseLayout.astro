@@ -72,7 +72,12 @@ const NOINDEX = true;
 				Havacılık Modül bağımsız bir sınav hazırlık uygulamasıdır. Sivil Havacılık Genel Müdürlüğü (SHGM) ile bağlantısı yoktur.
 				Sitedeki sorular deneme sorularıdır.
 			</p>
-			<ul class="alt__linkler">
+			<ul class="alt__linkler" aria-label="Sayfalar">
+				<li><a href="/#moduller">Modüller</a></li>
+				<li><a href="/sss/">Sık sorulanlar</a></li>
+				<li><a href="/destek/">Destek</a></li>
+			</ul>
+			<ul class="alt__linkler" aria-label="İletişim">
 				<li><a href={`mailto:${DESTEK_EPOSTA}`}>{DESTEK_EPOSTA}</a></li>
 				<li><a href={INSTAGRAM_URL} rel="noopener">Instagram</a></li>
 				{YOUTUBE_URL && <li><a href={YOUTUBE_URL} rel="noopener">YouTube</a></li>}
