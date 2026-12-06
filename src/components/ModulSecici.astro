@@ -1,0 +1,163 @@
+---
+// Tam ekran modül seçici. data-modul-sec taşıyan her bağlantı bunu açar; sayfa yerinde kalır.
+// JavaScript yoksa bağlantılar #moduller çapasına gider.
+import Ikon from './Ikon.astro';
+
+interface Props {
+	satirlar: {
+		numara: string;
+		kod: string;
+		ad: string;
+		lisanslar: string[];
+		lisansMetni: string;
+		ortak: boolean;
+		parcalar: unknown[];
+	}[];
+}
+const { satirlar } = Astro.props;
+---
+
+<dialog class="secici" aria-labelledby="secici-baslik" data-secici>
+	<div class="secici__kart">
+		<div class="secici__bas">
+			<h2 id="secici-baslik">Modülünü seç</h2>
+			<span class="veri secici__sayi" data-secici-sayi aria-live="polite">{satirlar.length} modül</span>
+			<button type="button" class="secici__kapat" data-secici-kapat>Kapat <span aria-hidden="true">✕</span></button>
+		</div>
+		<fieldset class="secici__filtre">
+			<legend class="sr-only">Lisansa göre göster</legend>
+			<label><input type="radio" name="secici-lisans" value="hepsi" checked /> <span>Tümü</span></label>
+			<label><input type="radio" name="secici-lisans" value="B1" /> <span>B1 Mekanik</span></label>
+			<label><input type="radio" name="secici-lisans" value="B2" /> <span>B2 Aviyonik</span></label>
+		</fieldset>
+		<div class="secici__kaydir">
+			<ol class="secici__liste" role="list">
+				{
+					satirlar.map((m) => (
+						<li data-b1={m.lisanslar.includes('B1') || undefined} data-b2={m.lisanslar.includes('B2') || undefined}>
+							<a href={`/modul-${m.numara}/`}>
+								<span class="secici__kod veri">{m.kod}</span>
+								<span class="secici__ad">
+									<span class="secici__isim">{m.ad}</span>
+									<span class="secici__bilgi">
+										<span class:list={['secici__lisans', { 'secici__lisans--ozel': !m.ortak }]}>{m.lisansMetni}</span>
+										<span class="veri">{m.parcalar.length} parça</span>
+									</span>
+								</span>
+								<Ikon ad="ok" class="secici__ok" />
+							</a>
+						</li>
+					))
+				}
+			</ol>
+		</div>
+	</div>
+</dialog>
+
+<style>
+	:global(html:has(.secici[open])) { overflow: hidden; }
+
+	.secici {
+		width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+		background: var(--kagit); color: var(--murekkep); overscroll-behavior: contain;
+		opacity: 0;
+		transition: opacity 160ms var(--ease-out), transform 220ms var(--ease-out), overlay 220ms allow-discrete, display 220ms allow-discrete;
+	}
+	.secici[open] { opacity: 1; transform: none; }
+	@starting-style { .secici[open] { opacity: 0; } }
+	@media (prefers-reduced-motion: no-preference) {
+		.secici { transform: scale(0.96); }
+		@starting-style { .secici[open] { transform: scale(0.96); } }
+	}
+	.secici::backdrop { background: rgba(8, 26, 46, 0.8); }
+
+	.secici__kart { height: 100%; display: flex; flex-direction: column; }
+	.secici__bas {
+		display: flex; align-items: center; gap: 1rem; padding-left: var(--ic);
+		background: var(--murekkep); color: var(--kagit);
+	}
+	.secici__bas h2 { font: 700 1.1rem/1.2 var(--f-baslik); letter-spacing: 0.12em; text-transform: uppercase; }
+	.secici__sayi { font-size: 0.85rem; color: var(--gri-mavi); }
+	.secici__kapat {
+		margin-left: auto; min-height: 3.25rem; padding: 0 var(--ic); cursor: pointer;
+		display: inline-flex; align-items: center; gap: 0.5rem;
+		background: none; color: inherit; border: 0; border-left: 1px solid var(--murekkep-2);
+		font: 600 0.9rem/1 var(--f-baslik); letter-spacing: 0.1em; text-transform: uppercase;
+	}
+	.secici__kapat:hover { background: var(--murekkep-2); }
+	.secici__kapat:focus-visible { outline: 2px solid var(--damga-parlak); outline-offset: -4px; }
+
+	.secici__filtre { display: flex; flex-wrap: wrap; border: 0; padding: 0; border-bottom: 2px solid var(--murekkep); }
+	.secici__filtre label { flex: 1 1 auto; position: relative; cursor: pointer; border-right: 1px solid var(--cizgi); }
+	.secici__filtre label:last-child { border-right: 0; }
+	.secici__filtre input { position: absolute; opacity: 0; }
+	.secici__filtre label > span {
+		display: flex; justify-content: center; align-items: center; min-height: 2.9rem; padding: 0 0.75rem;
+		font: 600 0.9rem/1 var(--f-baslik); letter-spacing: 0.08em; text-transform: uppercase;
+	}
+	.secici__filtre label:hover > span { background: var(--kagit-koyu); }
+	.secici__filtre input:checked + span { background: var(--murekkep-2); color: var(--kagit); }
+	.secici__filtre input:focus-visible + span { outline: 2px solid var(--damga); outline-offset: -4px; }
+
+	.secici__kaydir { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+	.secici__liste { list-style: none; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+	.secici:has(input[value='B1']:checked) li:not([data-b1]),
+	.secici:has(input[value='B2']:checked) li:not([data-b2]) { display: none; }
+	.secici__liste li { display: grid; border-bottom: 1px solid var(--cizgi); border-right: 1px solid var(--cizgi); }
+	.secici__liste a {
+		display: grid; grid-template-columns: 3.75rem minmax(0, 1fr) 3rem; align-items: stretch;
+		min-height: 4.25rem; text-decoration: none; transition: background-color 120ms var(--ease-out);
+	}
+	.secici__liste a:hover { background: var(--kagit-koyu); }
+	.secici__liste a:focus-visible { outline: 2px solid var(--damga); outline-offset: -4px; }
+	.secici__kod { display: grid; place-items: center; font-weight: 700; font-size: 0.95rem; border-right: 1px solid var(--cizgi); }
+	.secici__ad { display: grid; align-content: center; gap: 0.25rem; padding: 0.6rem 0.9rem; min-width: 0; }
+	.secici__isim { font: 600 1.05rem/1.2 var(--f-govde); }
+	.secici__bilgi { display: flex; flex-wrap: wrap; gap: 0.2rem 0.85rem; font-size: 0.8rem; color: var(--murekkep-2); }
+	.secici__lisans { font: 700 0.75rem/1.25 var(--f-baslik); letter-spacing: 0.1em; text-transform: uppercase; }
+	.secici__lisans--ozel { color: var(--damga); }
+	.secici__liste :global(.secici__ok) { width: 1.25rem; height: 1.25rem; align-self: center; justify-self: center; }
+
+	@media (min-width: 40rem) {
+		.secici__liste { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	}
+	@media (min-width: 56rem) {
+		/* Masaüstünde etrafında lacivert çerçeve kalır; dışına tıklayınca kapanır */
+		.secici { width: min(76rem, calc(100% - 3rem)); height: fit-content; margin: auto; }
+		.secici__kart { height: auto; max-height: calc(100dvh - 3rem); }
+	}
+	@media (min-width: 70rem) {
+		.secici__liste { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	}
+</style>
+
+<script>
+	const secici = document.querySelector<HTMLDialogElement>('[data-secici]');
+	if (secici && typeof secici.showModal === 'function') {
+		const sayi = secici.querySelector<HTMLElement>('[data-secici-sayi]');
+		const say = () => {
+			const gorunen = [...secici.querySelectorAll('li')].filter((li) => getComputedStyle(li).display !== 'none');
+			if (sayi) sayi.textContent = `${gorunen.length} modül`;
+		};
+
+		document.addEventListener('click', (olay) => {
+			const tetik = (olay.target as Element).closest('[data-modul-sec]');
+			// Yeni sekmede açma tuşlarına karışma
+			if (!tetik || olay.ctrlKey || olay.metaKey || olay.shiftKey) return;
+			olay.preventDefault();
+			// Ana sayfadaki listede seçili lisans buraya da taşınır
+			const secili = document.querySelector<HTMLInputElement>('input[name="lisans"]:checked')?.value ?? 'hepsi';
+			const karsilik = secici.querySelector<HTMLInputElement>(`input[value="${secili}"]`);
+			if (karsilik) karsilik.checked = true;
+			secici.showModal();
+			secici.querySelector('.secici__kaydir')?.scrollTo(0, 0);
+			say();
+		});
+
+		secici.addEventListener('change', say);
+		secici.addEventListener('click', (olay) => {
+			// Kapat düğmesi ya da pencerenin dışı (arka plan)
+			if (olay.target === secici || (olay.target as Element).closest('[data-secici-kapat]')) secici.close();
+		});
+	}
+</script>

@@ -2,6 +2,9 @@
 
 Her iş bittiğinde en üste bir satır eklenir. Biçim: `- [görev no] Ne yapıldı (kim)`. Kararlar da buraya yazılır.
 
+## 7 Aralık 2026
+- [4.3] Ana sayfa: "Modülünü seç" ve "Daha fazla soru" artık tam ekran modül seçiciyi açıyor (`ModulSecici.astro`, lisans filtreli; masaüstünde 3 sütun). Sayfa yerinde kalıyor; Kapat, Esc ve dışına tıklama kapatıyor (Alper, Claude).
+
 ## 6 Aralık 2026
 - [4.2] Alt bilgi, iletişim ve destek sayfalarındaki sosyal medya bağlantıları yeni sekmede açılıyor (Alper, Claude).
 - [4.1] Büyük harfte "i" → "I" hatası (Alper'in Edge'inde): sayfa Türkçe sayılmayınca oluşuyor; `<html lang>` değiştirilerek birebir üretildi. Düzeltme: `<body lang="tr">` ve `-webkit-locale: 'tr'`; aynı senaryoda İ doğru çıkıyor. Önceki "yazı tipinin noktası küçük" tahmini yanlıştı (Claude).

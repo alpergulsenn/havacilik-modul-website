@@ -6,6 +6,7 @@ import SoruAdimi from '../components/SoruAdimi.astro';
 import IndirDugmesi from '../components/IndirDugmesi.astro';
 import Ikon from '../components/Ikon.astro';
 import UygulamaKapanis from '../components/UygulamaKapanis.astro';
+import ModulSecici from '../components/ModulSecici.astro';
 
 import ekranModuller from '../assets/uygulama/moduller.png';
 import ekranModulDetay from '../assets/uygulama/modul-detay.png';
@@ -88,7 +89,7 @@ const ozellikler = [
 					Burada birkaç test var, çok daha fazlası uygulamada: 300+ konu, 8000+ soru, gerçek sınav formatında denemeler.
 				</p>
 				<div class="giris__eylem" data-ana-eylem>
-					<a class="dugme dugme--dolu" href="#moduller">Modülünü seç <Ikon ad="ok" /></a>
+					<a class="dugme dugme--dolu" href="#moduller" data-modul-sec aria-haspopup="dialog">Modülünü seç <Ikon ad="ok" /></a>
 					<IndirDugmesi tur="cizgi" />
 				</div>
 				<p class="giris__ucretsiz">Uygulama tamamen ücretsiz.</p>
@@ -140,7 +141,7 @@ const ozellikler = [
 					</div>
 					<SoruAdimi no={1} soru={ornekSoru} kaynak={`Modül ${ornekModul.numara} Parça ${ornekTest.data.parca}`} />
 					<div class="ornek__devam">
-						<a class="dugme dugme--dolu" href="#moduller">
+						<a class="dugme dugme--dolu" href="#moduller" data-modul-sec aria-haspopup="dialog">
 							Daha fazla soru <Ikon ad="ok" />
 						</a>
 					</div>
@@ -191,6 +192,8 @@ const ozellikler = [
 
 		<UygulamaKapanis />
 	</div>
+
+	<ModulSecici satirlar={satirlar} />
 </BaseLayout>
 
 <style>
