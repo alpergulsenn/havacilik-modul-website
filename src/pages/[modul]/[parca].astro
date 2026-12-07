@@ -6,6 +6,7 @@ import KartBasi from '../../components/KartBasi.astro';
 import TestKarti from '../../components/TestKarti.astro';
 import KonuDagilimi from '../../components/KonuDagilimi.astro';
 import UygulamaKapanis from '../../components/UygulamaKapanis.astro';
+import RehberBaglantilari from '../../components/RehberBaglantilari.astro';
 import {
 	modulleriAl, testleriAl, testAnahtari, modulKodu, lisansMetni, parcaAdresi, type Modul, type Parca, type Test,
 } from '../../lib/moduller';
@@ -92,6 +93,8 @@ const description = `SHGM ${modul.lisanslar.join(' ve ')} ${ad} (${parca.ad}) i√
 				}
 			</ul>
 		</section>
+
+		<RehberBaglantilari />
 
 		<UygulamaKapanis />
 	</div>

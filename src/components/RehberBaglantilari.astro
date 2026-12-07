@@ -1,0 +1,40 @@
+---
+// Modül ve parça sayfalarından rehbere iç bağlantılar. Gösterilecek yazılar ve sırası aşağıdaki listede.
+import Ikon from './Ikon.astro';
+import { rehberleriAl } from '../lib/rehber';
+
+const SIRA = ['modul-sinavi-nasil-yapilir', 'modul-sinavi-90-gun-bekleme', 'b1-b2-farki', 'bakim-lisansi-nasil-alinir'];
+const hepsi = await rehberleriAl();
+const yazilar = SIRA.map((id) => hepsi.find((y) => y.id === id)).filter((y) => y !== undefined);
+---
+
+{
+	yazilar.length > 0 && (
+		<section class="rehber-bag" aria-labelledby="rehber-bag-baslik">
+			<h2 class="bant" id="rehber-bag-baslik">Sınavdan önce oku</h2>
+			<ul role="list">
+				{yazilar.map((y) => (
+					<li>
+						<a href={`/rehber/${y.id}/`}>
+							<span>{y.data.baslik}</span>
+							<Ikon ad="ok" />
+						</a>
+					</li>
+				))}
+			</ul>
+		</section>
+	)
+}
+
+<style>
+	.rehber-bag { border-top: 2px solid var(--murekkep); }
+	ul { list-style: none; padding: 0; }
+	a {
+		display: grid; grid-template-columns: minmax(0, 1fr) 1.25rem; align-items: center; gap: 0.75rem;
+		min-height: 3.25rem; padding: 0.75rem var(--ic); border-bottom: 1px solid var(--cizgi);
+		text-decoration: none; font-weight: 600; transition: background-color 120ms var(--ease-out);
+	}
+	a :global(svg) { width: 1.2rem; height: 1.2rem; }
+	li:last-child a { border-bottom: 0; }
+	@media (hover: hover) and (pointer: fine) { a:hover { background: var(--kagit-koyu); } }
+</style>

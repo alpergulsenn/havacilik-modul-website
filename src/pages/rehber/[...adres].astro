@@ -144,7 +144,7 @@ const makaleVerisi = {
 <style>
 	.taslak-notu { margin: 0 var(--ic) 1.25rem; }
 
-	.yazi-duzen { border-top: 2px solid var(--murekkep); padding: 1.5rem var(--ic) 2.5rem; display: grid; gap: 1.5rem; }
+	.yazi-duzen { border-top: 2px solid var(--murekkep); padding: 1.5rem var(--ic) 2.5rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
 	@media (min-width: 60rem) {
 		.yazi-duzen { grid-template-columns: 14rem minmax(0, 42rem); gap: 3rem; }
 		.icindekiler { position: sticky; top: 1.5rem; align-self: start; }
@@ -182,6 +182,8 @@ const makaleVerisi = {
 	.yazi :global(td) { padding: 0.5rem 0.75rem 0.5rem 0; border-bottom: 1px solid var(--cizgi); vertical-align: top; }
 	/* Sayı ve kod sütunları bölünmez; tablo dar ekranda kendi içinde kayar */
 	.yazi :global(td:not(:nth-child(2))), .yazi :global(th) { white-space: nowrap; }
+	/* İki sütunlu tablolarda metin satıra bölünür */
+	.yazi :global(tr > :first-child:nth-last-child(2)) { white-space: normal; }
 	.yazi :global(table) { display: block; overflow-x: auto; }
 	@media (min-width: 40rem) { .yazi :global(table) { display: table; } }
 	@media (max-width: 30rem) { .yazi :global(table) { font-size: 0.875rem; } }

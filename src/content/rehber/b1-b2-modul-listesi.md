@@ -4,8 +4,8 @@ aciklama: B1 ve B2 lisansı için girilmesi gereken modüller, her modülün par
 yayin: 2026-12-06
 guncelleme: 2026-12-07
 kaynaklar:
-  - ad: SHT-66 Hava Aracı Bakım Personeli Lisans Talimatı (SHGM)
-    url: https://web.shgm.gov.tr/documents/sivilhavacilik/files/mevzuat/sektorel/talimatlar/SHT-66.pdf
+  - ad: "SHT-66 Hava Aracı Bakım Personeli Lisansı Talimatı, 25.08.2026 değişikliğiyle (SHGM)"
+    url: https://web.shgm.gov.tr/documents/sivilhavacilik/files/mevzuat/SHT-66T2026.pdf
   - ad: SHGM KDM-ORG
     url: https://kdmorg.shgm.gov.tr/
 ilgiliModuller: [modul-1, modul-2, modul-3]

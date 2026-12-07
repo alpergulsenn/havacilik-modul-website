@@ -3,6 +3,10 @@
 Her iş bittiğinde en üste bir satır eklenir. Biçim: `- [görev no] Ne yapıldı (kim)`. Kararlar da buraya yazılır.
 
 ## 7 Aralık 2026
+- [2.5] **Düzeltme:** Yayındaki 90 gün yazısı SHT-66'nın eski metnine dayanıyordu. 25.08.2026 değişikliği (SHGM mevzuat portalı) 30 günlük istisnayı kaldırmış; yazı güncellendi (Claude).
+- [2.5, 5.4] Kalan 3 rehber yazısı: sınav nasıl yapılır, B1 ile B2 farkı, bakım lisansı nasıl alınır (hepsi güncel SHT-66). Modül ve parça sayfalarına "Sınavdan önce oku" bağlantıları. Modül listesinin kaynağı güncel metne çevrildi (Claude).
+- Açık: `yapi.json` soru/süre sayıları güncel SHT-66 Ek-3 ile 5 yerde farklı: M6 parça 1 (68/69), M8 (20/24), M9 (35/28), M11 parça 3 (27/31), M13 parça 2 süresi (140/130). Alper'in onayı bekleniyor.
+- [6.1, 6.2] Yayın kontrolü: 24 sayfa dört genişlikte taşma ve hata yok; SHGM notu her sayfada, yasak ifade yok; canlıda robots.txt, site haritası ve 404 çalışıyor. Durum dosyasının işaretleri güncellendi (Claude).
 - [5] SEO düzeltmeleri: `robots.txt`, `/sitemap.xml` (derlemede koleksiyonlardan, ek paket yok), 404 sayfası, yapılandırılmış veri (kuruluş ve site, sayfa yolu, rehber makalesi), uzun modül başlıklarında sıra değişti. `noindex` duruyor; bütün testler hazır olmadan kaldırılmayacak (Alper onayı, Claude).
 - [5] `seo-audit` ve `schema` taraması (23 sayfa): robots.txt, site haritası, 404 sayfası ve yapılandırılmış veri yok; Modül 5, 11, 13 başlıkları uzun; testi olmayan modüllerin başlığı "deneme testi" diyor. Başlık tekrarı, kırık ya da sahipsiz sayfa, alt metni eksik görsel yok. Düzeltmeler Alper'in onayını bekliyor (Claude).
 - [4.2] Bağlantı önizleme görseli (`public/og.png`) yenilendi: üç seçenekten A, "Modüle hazır mısın?" iş kartı. Eski başlık ve "Ücretsiz deneme" damgası gitti (Alper, Claude).

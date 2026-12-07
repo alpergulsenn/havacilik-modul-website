@@ -6,6 +6,7 @@ import KartBasi from '../../components/KartBasi.astro';
 import TestKarti from '../../components/TestKarti.astro';
 import KonuDagilimi from '../../components/KonuDagilimi.astro';
 import UygulamaKapanis from '../../components/UygulamaKapanis.astro';
+import RehberBaglantilari from '../../components/RehberBaglantilari.astro';
 import Ikon from '../../components/Ikon.astro';
 import {
 	modulleriAl, testleriAl, testAnahtari, modulKodu, lisansMetni, parcaAdresi, toplamSoru, toplamSure, type Modul,
@@ -115,6 +116,8 @@ const description = tekParca
 					);
 				})
 		}
+
+		<RehberBaglantilari />
 
 		<UygulamaKapanis baslik={hazirTestVar ? undefined : 'Bu modülün tamamı uygulamada.'} />
 	</div>
