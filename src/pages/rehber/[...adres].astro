@@ -6,6 +6,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import KartBasi from '../../components/KartBasi.astro';
 import UygulamaKapanis from '../../components/UygulamaKapanis.astro';
 import Ikon from '../../components/Ikon.astro';
+import YapiVerisi from '../../components/YapiVerisi.astro';
+import { SITE_ADI } from '../../site';
 import { rehberleriAl, tarihYaz, tarihKisa, tarihMakine, okumaSuresi, type Rehber } from '../../lib/rehber';
 import { modulleriAl, modulKodu } from '../../lib/moduller';
 
@@ -23,9 +25,24 @@ const ilgili = d.ilgiliModuller
 	.map((id) => moduller.find((m) => m.id === id))
 	.filter((m) => m !== undefined);
 const dakika = okumaSuresi(yazi.body);
+const kurulus = { '@type': 'Organization', name: SITE_ADI, url: new URL('/', Astro.site).href };
+const makaleVerisi = {
+	'@type': 'Article',
+	headline: d.baslik,
+	description: d.aciklama,
+	image: new URL('/og.png', Astro.site).href,
+	datePublished: tarihMakine(d.yayin),
+	dateModified: tarihMakine(d.guncelleme),
+	inLanguage: 'tr',
+	mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+	author: kurulus,
+	publisher: kurulus,
+};
 ---
 
 <BaseLayout title={`${d.baslik} | Havacılık Modül`} description={d.aciklama}>
+	<YapiVerisi slot="head" veri={makaleVerisi} />
+
 	<div class="kart">
 		<KartBasi
 			hucreler={[

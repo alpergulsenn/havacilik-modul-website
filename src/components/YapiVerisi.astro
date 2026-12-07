@@ -1,0 +1,9 @@
+---
+// Arama motorları için yapılandırılmış veri (JSON-LD). "<" kaçırılır ki metin etiketi kapatamasın.
+interface Props {
+	veri: Record<string, unknown>;
+}
+const json = JSON.stringify({ '@context': 'https://schema.org', ...Astro.props.veri }).replace(/</g, '\\u003c');
+---
+
+<script is:inline type="application/ld+json" set:html={json} />

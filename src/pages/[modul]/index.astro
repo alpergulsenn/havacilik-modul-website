@@ -27,7 +27,9 @@ const tekTest = tekParca ? testler.get(testAnahtari(modul.numara, 1)) : undefine
 const hazirTestVar = modul.parcalar.some((p) => testler.has(testAnahtari(modul.numara, p.no)));
 
 const baslik = `Modül ${modul.numara}: ${modul.ad}`;
-const title = `Modül ${modul.numara} ${modul.ad} deneme testi (${modul.lisanslar.join(', ')}) | Havacılık Modül`;
+// Uzun modül adlarında aranan kısım öne alınır; Google keserse yalnızca adın sonu gider.
+const kisaTitle = `Modül ${modul.numara} ${modul.ad} deneme testi (${modul.lisanslar.join(', ')}) | Havacılık Modül`;
+const title = kisaTitle.length <= 70 ? kisaTitle : `Modül ${modul.numara} deneme testi (${modul.lisanslar.join(', ')}): ${modul.ad}`;
 const description = tekParca
 	? `SHGM ${modul.lisanslar.join(' ve ')} Modül ${modul.numara} ${modul.ad} için 10 soruluk ücretsiz deneme testi ve sınavın konu dağılımı: ${soru} soru, ${sure} dakika.`
 	: `SHGM ${modul.lisanslar.join(' ve ')} Modül ${modul.numara} ${modul.ad}: ${modul.parcalar.length} parça sınavı, her parça için 10 soruluk ücretsiz deneme testi ve konu dağılımı.`;

@@ -30,7 +30,8 @@ const testler = await testleriAl();
 const ad = `Modül ${modul.numara} Parça ${parca.no}`;
 const digerleri = modul.parcalar.filter((p) => p.no !== parca.no);
 
-const title = `${ad}: ${parca.ad} deneme testi (${modul.lisanslar.join(', ')}) | Havacılık Modül`;
+const kisaTitle = `${ad}: ${parca.ad} deneme testi (${modul.lisanslar.join(', ')}) | Havacılık Modül`;
+const title = kisaTitle.length <= 70 ? kisaTitle : `${ad} deneme testi (${modul.lisanslar.join(', ')}): ${parca.ad}`;
 const description = `SHGM ${modul.lisanslar.join(' ve ')} ${ad} (${parca.ad}) için 10 soruluk ücretsiz deneme testi ve konu dağılımı: sınavda ${parca.soruSayisi} soru${parca.sure ? `, ${parca.sure} dakika` : ''}.`;
 ---
 

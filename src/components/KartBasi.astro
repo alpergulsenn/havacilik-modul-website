@@ -1,12 +1,27 @@
 ---
 // İç sayfaların kart başı: etiketli bilgi hücreleri, konum yolu, başlık ve kısa açıklama (slot).
+import YapiVerisi from './YapiVerisi.astro';
+
 interface Props {
 	hucreler: { etiket: string; deger: string }[];
 	yol: { ad: string; href?: string }[];
 	baslik: string;
 }
 const { hucreler, yol, baslik } = Astro.props;
+
+// Konum yolu arama motorlarına da bildirilir; son öğe bulunulan sayfadır.
+const yolVerisi = {
+	'@type': 'BreadcrumbList',
+	itemListElement: yol.map((y, i) => ({
+		'@type': 'ListItem',
+		position: i + 1,
+		name: y.ad,
+		item: new URL(y.href ?? Astro.url.pathname, Astro.site).href,
+	})),
+};
 ---
+
+<YapiVerisi veri={yolVerisi} />
 
 <dl class="kart-basi__hucreler" style={`--sutun: ${hucreler.length}`}>
 	{hucreler.map((h) => <div><dt class="etiket">{h.etiket}</dt><dd class="veri">{h.deger}</dd></div>)}

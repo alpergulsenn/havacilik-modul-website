@@ -3,6 +3,8 @@
 Her iş bittiğinde en üste bir satır eklenir. Biçim: `- [görev no] Ne yapıldı (kim)`. Kararlar da buraya yazılır.
 
 ## 7 Aralık 2026
+- [5] SEO düzeltmeleri: `robots.txt`, `/sitemap.xml` (derlemede koleksiyonlardan, ek paket yok), 404 sayfası, yapılandırılmış veri (kuruluş ve site, sayfa yolu, rehber makalesi), uzun modül başlıklarında sıra değişti. `noindex` duruyor; bütün testler hazır olmadan kaldırılmayacak (Alper onayı, Claude).
+- [5] `seo-audit` ve `schema` taraması (23 sayfa): robots.txt, site haritası, 404 sayfası ve yapılandırılmış veri yok; Modül 5, 11, 13 başlıkları uzun; testi olmayan modüllerin başlığı "deneme testi" diyor. Başlık tekrarı, kırık ya da sahipsiz sayfa, alt metni eksik görsel yok. Düzeltmeler Alper'in onayını bekliyor (Claude).
 - [4.2] Bağlantı önizleme görseli (`public/og.png`) yenilendi: üç seçenekten A, "Modüle hazır mısın?" iş kartı. Eski başlık ve "Ücretsiz deneme" damgası gitti (Alper, Claude).
 - [2.5] Rehber: modül listesinden "Ortak ve lisansa özel modüller" paragrafı kaldırıldı, kaynaklara KDM-ORG eklendi. Yeni yazı "Modül sınavında 90 gün bekleme kuralı" (kaynak: SHT-66, 22.09.2025, Ek-3 ve 66.A.25; PDF metninden doğrulandı) (Alper, Claude).
 - Karar: sitedeki sorular olduğu gibi (dört şıklı) kalıyor; şık sayısından sitede bahsedilmeyecek (Alper).

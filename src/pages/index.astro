@@ -7,6 +7,8 @@ import IndirDugmesi from '../components/IndirDugmesi.astro';
 import Ikon from '../components/Ikon.astro';
 import UygulamaKapanis from '../components/UygulamaKapanis.astro';
 import ModulSecici from '../components/ModulSecici.astro';
+import YapiVerisi from '../components/YapiVerisi.astro';
+import { INSTAGRAM_URL, LINKEDIN_URL, SITE_ADI, YOUTUBE_URL } from '../site';
 
 import ekranModuller from '../assets/uygulama/moduller.png';
 import ekranModulDetay from '../assets/uygulama/modul-detay.png';
@@ -50,6 +52,18 @@ const ekranlar = [
 const EK: Record<string, string> = { '0': 'a', '1': 'e', '2': 'ye', '3': 'e', '4': 'e', '5': 'e', '6': 'ya', '7': 'ye', '8': 'e', '9': 'a' };
 const adimlar = moduller.map((m) => ({ n: m.numara, ek: `’${EK[m.numara.slice(-1)]}` }));
 
+const kok = new URL('/', Astro.site).href;
+const siteVerisi = {
+	'@graph': [
+		{
+			'@type': 'Organization', '@id': `${kok}#kurulus`, name: SITE_ADI, url: kok,
+			logo: new URL('/apple-touch-icon.png', Astro.site).href,
+			sameAs: [INSTAGRAM_URL, YOUTUBE_URL, LINKEDIN_URL].filter(Boolean),
+		},
+		{ '@type': 'WebSite', name: SITE_ADI, url: kok, inLanguage: 'tr', publisher: { '@id': `${kok}#kurulus` } },
+	],
+};
+
 const rakamlar = [
 	{ deger: '300+', etiket: 'konu anlatımı' },
 	{ deger: '8000+', etiket: 'sınav tarzı soru' },
@@ -70,6 +84,8 @@ const ozellikler = [
 	title="Havacılık Modül: B1 ve B2 modül sınavı deneme testleri"
 	description="SHGM B1 ve B2 modül sınavlarına hazırlık: parça parça 10 soruluk ücretsiz deneme testleri, her cevapta açıklama. Tam hazırlık Havacılık Modül uygulamasında."
 >
+	<YapiVerisi slot="head" veri={siteVerisi} />
+
 	<div class="kart">
 		<dl class="kart__bas">
 			<div><dt class="etiket">Lisans</dt><dd class="veri">B1 · B2</dd></div>
