@@ -3,6 +3,8 @@
 Her iş bittiğinde en üste bir satır eklenir. Biçim: `- [görev no] Ne yapıldı (kim)`. Kararlar da buraya yazılır.
 
 ## 7 Aralık 2026
+- [2.5] Rehber: modül listesinden "Ortak ve lisansa özel modüller" paragrafı kaldırıldı, kaynaklara KDM-ORG eklendi. Yeni yazı "Modül sınavında 90 gün bekleme kuralı" (kaynak: SHT-66, 22.09.2025, Ek-3 ve 66.A.25; PDF metninden doğrulandı) (Alper, Claude).
+- Karar: sitedeki sorular olduğu gibi (dört şıklı) kalıyor; şık sayısından sitede bahsedilmeyecek (Alper).
 - [4.3] Ana sayfa: "Modülünü seç" ve "Daha fazla soru" artık tam ekran modül seçiciyi açıyor (`ModulSecici.astro`, lisans filtreli; masaüstünde 3 sütun). Sayfa yerinde kalıyor; Kapat, Esc ve dışına tıklama kapatıyor (Alper, Claude).
 
 ## 6 Aralık 2026

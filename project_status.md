@@ -77,7 +77,7 @@
 - [x] 2.2 Rehber şeması (`rehber` koleksiyonu): başlık, açıklama, yayın/güncelleme tarihi, en az 1 kaynak (zorunlu), ilgili modüller, SSS, taslak. Format: `src/content/rehber/README.md`.
 - [~] 2.3 Soruları aktar. **Ham veri depoya girmez** (depo herkese açık): Excel ve uygulama JSON'ları `_ham/` (gitignore). Alper JSON'ları olduğu gibi `_ham/sorular/`'a atar, `npm run sorular` parça başına 10 soru seçer (konu ağırlığına göre, kör çözümde tutmayanlar atlanır, iç alanlar yazılmaz). Şu an yalnızca örnek: Modül 14 Parça 1 (120 sorudan 10). Gerçek sorular bekleniyor.
 - [ ] 2.4 Soruların teknik kontrolü (Alper ve teknik destek)
-- [~] 2.5 Rehber yazıları. İlk yazı yayında: `b1-b2-modul-listesi.md` (Alper onayladı; %75 doğrulandı; kaynak SHGM SHT-66 talimatı, çünkü SHY-66 yerini SHY-CA ve SHT-66'ya bırakmış görünüyor). Kalan 4 yazı bekliyor.
+- [~] 2.5 Rehber yazıları. İlk yazı yayında: `b1-b2-modul-listesi.md` (Alper onayladı; %75 doğrulandı; kaynak SHGM SHT-66 talimatı, çünkü SHY-66 yerini SHY-CA ve SHT-66'ya bırakmış görünüyor). İkinci yazı da yayında: `modul-sinavi-90-gun-bekleme.md` (SHT-66 22.09.2025, Ek-3; 90 gün kuralı yalnızca başarısızlıkta). Kalan 3 yazı bekliyor. Karar: sorular dört şıklı kalıyor, şık sayısından bahsedilmeyecek.
 - [~] 2.6 SSS metinleri: ilk 9 soru, yalnızca doğrulanmış bilgiler (`src/data/sss.ts`).
 - [ ] 2.7 Gizlilik ve destek metinleri
 

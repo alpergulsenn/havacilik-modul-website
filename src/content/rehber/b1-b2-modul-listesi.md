@@ -2,10 +2,12 @@
 baslik: B1 ve B2 modül listesi
 aciklama: B1 ve B2 lisansı için girilmesi gereken modüller, her modülün parça sayısı, soru sayısı ve sınav süresi tek tabloda.
 yayin: 2026-12-06
-guncelleme: 2026-12-06
+guncelleme: 2026-12-07
 kaynaklar:
   - ad: SHT-66 Hava Aracı Bakım Personeli Lisans Talimatı (SHGM)
     url: https://web.shgm.gov.tr/documents/sivilhavacilik/files/mevzuat/sektorel/talimatlar/SHT-66.pdf
+  - ad: SHGM KDM-ORG
+    url: https://kdmorg.shgm.gov.tr/
 ilgiliModuller: [modul-1, modul-2, modul-3]
 sss:
   - soru: B1 ve B2'de kaç modül var?
@@ -14,10 +16,6 @@ taslak: false
 ---
 
 Bir modül sınavı tek seferde değil, parça parça yapılır. Aşağıdaki tablolarda her modülün kaç parçadan oluştuğu, sınavda toplam kaç soru geldiği ve toplam süre var. Soru ve süreler, modülün parça sınavlarının toplamıdır.
-
-## Ortak ve lisansa özel modüller
-
-10 modül B1 ve B2'de ortaktır: Modül 1, Modül 2, Modül 3, Modül 4, Modül 5, Modül 6, Modül 7, Modül 8, Modül 9, Modül 10. Bunların dışında B1'e özel 3 modül (Modül 11, Modül 15, Modül 17), B2'ye özel 2 modül (Modül 13, Modül 14) vardır.
 
 ## B1 modülleri
 
