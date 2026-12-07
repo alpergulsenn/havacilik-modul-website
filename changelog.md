@@ -3,6 +3,7 @@
 Her iş bittiğinde en üste bir satır eklenir. Biçim: `- [görev no] Ne yapıldı (kim)`. Kararlar da buraya yazılır.
 
 ## 7 Aralık 2026
+- [4.1] Üst menü yeniden (Alper): kutulu sekmeler kalktı, açık renk düz yazı; bulunulan bölümün altı mavi çizgili. Mobilde logoyla aynı satırda, "Uygulama" gizli (Claude).
 - [4.1] Üst menü: düz yazı bağlantılar çerçeveli sekmelere döndü; üzerine gelince dolu, bulunulan bölüm (Modüller, Rehber) dolu görünüyor. Dar ekranda ikinci satırda üç sekme birden (artık "Uygulama" mobilde de var) (Alper, Claude).
 - [2.3] Karar: talimat geçerli (Alper). Site verisi SHT-66 AMC1 Ek-3'e göre düzeltildi: soru sayısı M6 parça 1 (69), M8 (24), M9 (28), M11 parça 3 (31); süre M13 parça 2 (130 dk). Konu dağılımı M1, M5 parça 1, M6 parça 1, M8, M9, M10, M11 parça 3. Düzeltmeler `scripts/sorular.py` içinde, Excel'e dokunulmadı. Modül listesi yazısındaki tablolar güncellendi (Claude).
 - [2.5] **Düzeltme:** Yayındaki 90 gün yazısı SHT-66'nın eski metnine dayanıyordu. 25.08.2026 değişikliği (SHGM mevzuat portalı) 30 günlük istisnayı kaldırmış; yazı güncellendi (Claude).

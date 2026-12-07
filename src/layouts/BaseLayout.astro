@@ -147,26 +147,25 @@ const NOINDEX = true;
 		font: 700 1.05rem/1 var(--f-baslik); letter-spacing: 0.08em; text-transform: uppercase; color: var(--acik);
 	}
 	.ust__marka img { width: 36px; height: 36px; border-radius: 8px; }
-	/* Menü: filtre düğmeleriyle aynı dil. Çerçeveli sekmeler, tıklanabildiği ilk bakışta belli */
-	.ust ul { display: flex; list-style: none; padding: 0; border: 1px solid rgba(159, 184, 201, 0.55); }
-	.ust li + li { border-left: 1px solid rgba(159, 184, 201, 0.55); }
+	/* Menü: kutusuz, açık renk yazı. Bulunulan bölümün altı mavi çizgili */
+	.ust ul { display: flex; gap: 1.5rem; list-style: none; padding: 0; }
 	.ust nav a {
-		display: flex; align-items: center; justify-content: center; min-height: 2.75rem; padding-inline: 1.1rem;
-		background: var(--lacivert-2); color: var(--acik); text-decoration: none;
+		display: flex; align-items: center; min-height: 2.75rem;
+		color: var(--acik); text-decoration: none; text-underline-offset: 0.45em; text-decoration-thickness: 2px;
 		font: 600 0.95rem/1 var(--f-baslik); letter-spacing: 0.1em; text-transform: uppercase;
-		transition: background-color 120ms var(--ease-out), color 120ms var(--ease-out);
 	}
-	.ust nav a:focus-visible { outline: 2px solid var(--damga-parlak); outline-offset: -4px; }
-	.ust nav a:active, .ust nav a[aria-current] { background: var(--kagit); color: var(--murekkep); }
+	.ust nav a[aria-current] { text-decoration-line: underline; text-decoration-color: var(--damga-parlak); }
 	@media (hover: hover) and (pointer: fine) {
-		.ust nav a:hover { background: var(--kagit); color: var(--murekkep); }
+		.ust nav a:hover { text-decoration-line: underline; text-decoration-color: var(--damga-parlak); }
 	}
 	@media (max-width: 40rem) {
-		/* Dar ekranda menü ikinci satıra iner, üç sekme eşit genişlikte */
-		.ust { flex-direction: column; align-items: stretch; gap: 0.75rem; }
-		.ust__marka { align-self: flex-start; }
-		.ust li { flex: 1 1 0; }
-		.ust nav a { padding-inline: 0.25rem; }
+		/* Dar ekranda logoyla aynı satır; "Uygulama" gizli */
+		.ust li:nth-child(n + 3) { display: none; }
+		.ust { gap: 0.75rem; }
+		.ust ul { gap: 0.9rem; }
+		.ust nav a { font-size: 0.85rem; letter-spacing: 0.06em; }
+		.ust__marka { gap: 0.5rem; font-size: 0.9rem; letter-spacing: 0.05em; line-height: 1.15; }
+		.ust__marka img { width: 30px; height: 30px; flex: none; }
 	}
 
 	main { padding: 0 clamp(0.5rem, 2vw, 1.5rem); }
