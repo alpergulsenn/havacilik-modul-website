@@ -152,10 +152,11 @@
 - Sınav kuralları (soru sayısı, süre) değişebilir. Rehberlerde tarih ve kaynak zorunlu.
 
 ## 7. Sıradaki adım
-- **Durum (7 Aralık 2026):** Site https://havacilikmodul.com adresinde yayında, `noindex`. Ana sayfa (tam ekran modül seçiciyle), modül sayfaları, test, 2 rehber yazısı, SSS, destek, gizlilik, iletişim ve 404 hazır. Arama motoru hazırlığı (robots.txt, site haritası, yapılandırılmış veri) yayında. Alper sayfalarda başka değişiklik istemiyor.
+- **Durum (7 Aralık 2026):** Site https://havacilikmodul.com adresinde yayında, `noindex`. Ana sayfa (tam ekran modül seçiciyle), modül sayfaları, test, 5 rehber yazısı, SSS, destek, gizlilik, iletişim ve 404 hazır. Arama motoru hazırlığı (robots.txt, site haritası, yapılandırılmış veri) yayında. Alper sayfalarda başka değişiklik istemiyor.
 - **Kontrol edildi (7 Aralık):** 24 sayfa 320, 390, 768 ve 1440 px'te yatay taşma, JS hatası ve kırık görsel yok; iç bağlantılar sağlam; her sayfada SHGM notu var, "çıkmış soru" ve garanti vaadi yok.
 - **Alper'den beklenen:** (1) Diğer modüllerin soruları: `_ham/sorular/` altına JSON, sonra `npm run sorular` (2.3, 2.4). (2) Uygulama App Store'a girince uygulama kimliği (5.5, 6.3; Apple'ın resmi rozeti de o zaman). (3) Telefonda gözle son kontrol (6.1). (4) 6.5: Instagram ve LinkedIn'e site linki.
 - **Yayın günü:** `NOINDEX=false` (bütün testler hazır olunca), Search Console'a ekle, site haritasını gönder (6.4), hız ölçümü (5.6).
-- **Açık:** `yapi.json` ile güncel SHT-66 Ek-3 arasında 5 fark (M6, M8, M9, M11, M13); Alper onaylarsa düzeltilecek.
+- **Veri:** Soru sayıları, süreler ve konu dağılımları güncel SHT-66 Ek-3 ile aynı. Excel'den ayrışan yerler `scripts/sorular.py` içindeki `TALIMAT_*` tablolarında.
+- **Açık:** M9 ve M10 konu listeleri talimattaki başlıklara göre; uygulamanın konu kodlarıyla eşleşmiyor. Uygulama da güncellenecekse Excel güncellenip tablolar silinir. Talimatın Modül 2 tablosunda 2.4 Optik satırı yok (toplam 52 için 5 soru); sitede duruyor.
 - **Claude, istenirse:** modül başına önizleme görseli (4.7), DESIGN.md.
 - App Store düğmesi şimdilik `/#uygulama`'ya gidiyor (App ID yok). Karar: seçicide "Test hazır" etiketi yok; sorular dört şıklı, şık sayısından bahsedilmiyor; form servisi sonraya.

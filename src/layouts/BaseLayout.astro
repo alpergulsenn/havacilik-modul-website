@@ -24,6 +24,14 @@ const { title, description, bulunamadi = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogGorsel = new URL('/og.png?v=2', Astro.site) // görsel değişince v artırılır (WhatsApp vb. eskisini saklar);
 
+// Üst menü; bulunulan bölümün sekmesi dolu görünür
+const yol = Astro.url.pathname;
+const menu = [
+	{ ad: 'Modüller', href: '/#moduller', burada: yol.startsWith('/modul-') },
+	{ ad: 'Rehber', href: '/rehber/', burada: yol.startsWith('/rehber/') },
+	{ ad: 'Uygulama', href: '/#uygulama', burada: false },
+];
+
 // Uygulama yayına girene kadar arama motorlarına kapalı. Yayın günü false yapılacak (görev 6.4).
 const NOINDEX = true;
 ---
@@ -71,9 +79,9 @@ const NOINDEX = true;
 			</a>
 			<nav aria-label="Ana menü">
 				<ul>
-					<li><a href="/#moduller">Modüller</a></li>
-					<li><a href="/rehber/">Rehber</a></li>
-					<li><a href="/#uygulama">Uygulama</a></li>
+					{menu.map((m) => (
+						<li><a href={m.href} aria-current={m.burada ? 'true' : undefined}>{m.ad}</a></li>
+					))}
 				</ul>
 			</nav>
 		</header>
@@ -139,15 +147,26 @@ const NOINDEX = true;
 		font: 700 1.05rem/1 var(--f-baslik); letter-spacing: 0.08em; text-transform: uppercase; color: var(--acik);
 	}
 	.ust__marka img { width: 36px; height: 36px; border-radius: 8px; }
-	.ust ul { display: flex; gap: 1.25rem; list-style: none; padding: 0; }
+	/* Menü: filtre düğmeleriyle aynı dil. Çerçeveli sekmeler, tıklanabildiği ilk bakışta belli */
+	.ust ul { display: flex; list-style: none; padding: 0; border: 1px solid rgba(159, 184, 201, 0.55); }
+	.ust li + li { border-left: 1px solid rgba(159, 184, 201, 0.55); }
 	.ust nav a {
+		display: flex; align-items: center; justify-content: center; min-height: 2.75rem; padding-inline: 1.1rem;
+		background: var(--lacivert-2); color: var(--acik); text-decoration: none;
 		font: 600 0.95rem/1 var(--f-baslik); letter-spacing: 0.1em; text-transform: uppercase;
-		color: var(--gri-mavi); text-decoration: none; padding-block: 0.5rem; display: inline-block;
+		transition: background-color 120ms var(--ease-out), color 120ms var(--ease-out);
 	}
-	.ust nav a:hover { color: var(--acik); text-decoration: underline; }
-	@media (max-width: 30rem) {
-		.ust li:nth-child(n + 3) { display: none; }
-		.ust__marka span { font-size: 0.95rem; }
+	.ust nav a:focus-visible { outline: 2px solid var(--damga-parlak); outline-offset: -4px; }
+	.ust nav a:active, .ust nav a[aria-current] { background: var(--kagit); color: var(--murekkep); }
+	@media (hover: hover) and (pointer: fine) {
+		.ust nav a:hover { background: var(--kagit); color: var(--murekkep); }
+	}
+	@media (max-width: 40rem) {
+		/* Dar ekranda menü ikinci satıra iner, üç sekme eşit genişlikte */
+		.ust { flex-direction: column; align-items: stretch; gap: 0.75rem; }
+		.ust__marka { align-self: flex-start; }
+		.ust li { flex: 1 1 0; }
+		.ust nav a { padding-inline: 0.25rem; }
 	}
 
 	main { padding: 0 clamp(0.5rem, 2vw, 1.5rem); }

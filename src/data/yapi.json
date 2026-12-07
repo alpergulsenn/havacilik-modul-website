@@ -18,19 +18,19 @@
       "kod": "B1.1",
       "bolum": "Aritmetik",
       "ad": "Aritmetik",
-      "soru": 8
+      "soru": 6
      },
      {
       "kod": "B2.1",
       "bolum": "Cebir",
       "ad": "Basit Cebirsel İfadeler",
-      "soru": 4
+      "soru": 5
      },
      {
       "kod": "B3.1",
       "bolum": "Geometri",
       "ad": "Grafiksel Gösterim",
-      "soru": 4
+      "soru": 5
      }
     ]
    },
@@ -44,13 +44,13 @@
       "kod": "B1.1",
       "bolum": "Denklemler",
       "ad": "Denklemler",
-      "soru": 11
+      "soru": 12
      },
      {
       "kod": "B2.1",
       "bolum": "Geometri",
       "ad": "Basit geometrik yapılar",
-      "soru": 4
+      "soru": 3
      },
      {
       "kod": "B2.2",
@@ -394,43 +394,43 @@
       "kod": "B1.1",
       "bolum": "Elektronik Alet Sistemleri",
       "ad": "Elektronik Alet Sistemleri",
-      "soru": 5
+      "soru": 4
      },
      {
       "kod": "B2.1",
       "bolum": "Temel Bilgisayar Yapısı",
       "ad": "(a) Bilgisayar Terminolojisi ve Teknolojisi",
-      "soru": 2
+      "soru": 6
      },
      {
       "kod": "B3.1",
       "bolum": "Elektronik Ekranlar",
       "ad": "Elektronik Ekranlar",
-      "soru": 3
+      "soru": 4
      },
      {
       "kod": "B4.1",
       "bolum": "Elektrostatik Hassas Cihazlar",
       "ad": "Elektrostatik Hassas Cihazlar",
-      "soru": 2
+      "soru": 6
      },
      {
       "kod": "B5.1",
       "bolum": "Yazılım Yönetim Kontrolü",
       "ad": "Yazılım Yönetim Kontrolü",
-      "soru": 5
+      "soru": 3
      },
      {
       "kod": "B6.1",
       "bolum": "Elektromanyetik Çevre",
       "ad": "Elektromanyetik Çevre",
-      "soru": 3
+      "soru": 4
      },
      {
       "kod": "B7.1",
       "bolum": "Tipik Elektronik/Dijital Hava Aracı Sistemleri",
       "ad": "Tipik Elektronik/Dijital Hava Aracı Sistemleri",
-      "soru": 13
+      "soru": 6
      }
     ]
    },
@@ -525,7 +525,7 @@
     "no": 1,
     "ad": "Malzeme ve Donanım - 1",
     "sure": 90,
-    "soruSayisi": 68,
+    "soruSayisi": 69,
     "konular": [
      {
       "kod": "B1.1",
@@ -567,7 +567,7 @@
       "kod": "B4.2",
       "bolum": "Korozyon",
       "ad": "(b) Korozyon türleri",
-      "soru": 4
+      "soru": 5
      },
      {
       "kod": "B5.1",
@@ -885,7 +885,7 @@
     "no": 1,
     "ad": "Temel Aerodinamik",
     "sure": 30,
-    "soruSayisi": 20,
+    "soruSayisi": 24,
     "konular": [
      {
       "kod": "B1.1",
@@ -967,15 +967,15 @@
      },
      {
       "kod": "B4.1",
-      "bolum": "Uçuş Kararlılığı ve Dinamiği",
+      "bolum": "Yüksek Hızlı Hava Akışı",
       "ad": "Yüksek Hızlı Uçuş",
-      "soru": 2
+      "soru": 4
      },
      {
       "kod": "B5.1",
       "bolum": "Uçuş Kararlılığı ve Dinamiği",
       "ad": "Uçuş Kararlılığı ve Dinamiği",
-      "soru": 0
+      "soru": 2
      },
      {
       "kod": "B5.2",
@@ -1000,181 +1000,67 @@
     "no": 1,
     "ad": "İnsan Faktörleri",
     "sure": 35,
-    "soruSayisi": 35,
+    "soruSayisi": 28,
     "konular": [
      {
-      "kod": "B1.1",
-      "bolum": "İnsan Faktörlerini Dikkate Alma Gereği",
-      "ad": "İnsan Faktörlerini Dikkate Alma Gereği",
-      "soru": 1
-     },
-     {
-      "kod": "B1.2",
+      "kod": "9.1",
       "bolum": "Genel",
-      "ad": "İnsan Faktörüne / İnsan Hatasına Bağlı Olay ve Kazalar",
+      "ad": "Genel",
       "soru": 3
      },
      {
-      "kod": "B2.1",
-      "bolum": "İnsan Performansı ve Sınırlılıkları",
-      "ad": "Görme",
-      "soru": 2
-     },
-     {
-      "kod": "B2.2",
-      "bolum": "İnsan Performansı ve Sınırlılıkları",
-      "ad": "İşitme ve Bilgi İşleme",
-      "soru": 1
-     },
-     {
-      "kod": "B2.3",
-      "bolum": "İnsan Performansı ve Sınırlılıkları",
-      "ad": "Dikkat ve Algı, Hafıza ve Klostrofobi, Fiziksel Erişim ve Yükseklik Korkusu",
-      "soru": 2
-     },
-     {
-      "kod": "B3.1",
-      "bolum": "Sosyal Psikoloji",
-      "ad": "Sorumluluk: Bireysel ve Grup",
-      "soru": 1
-     },
-     {
-      "kod": "B3.2",
-      "bolum": "Sosyal Psikoloji",
-      "ad": "Motivasyon, Motivasyon Kaybı ve Akran Baskısı",
-      "soru": 2
-     },
-     {
-      "kod": "B3.3",
-      "bolum": "Sosyal Psikoloji",
-      "ad": "Kültür Sorunları",
-      "soru": 1
-     },
-     {
-      "kod": "B3.4",
-      "bolum": "Sosyal Psikoloji",
-      "ad": "Ekip Çalışması",
-      "soru": 1
-     },
-     {
-      "kod": "B3.5",
-      "bolum": "Sosyal Psikoloji",
-      "ad": "Yönetim, Gözetim ve Liderlik",
-      "soru": 1
-     },
-     {
-      "kod": "B4.1",
-      "bolum": "İnsan Performansını Etkileyen Faktörler",
-      "ad": "Zindelik ve Sağlık",
-      "soru": 1
-     },
-     {
-      "kod": "B4.2",
-      "bolum": "İnsan Performansını Etkileyen Faktörler",
-      "ad": "Evsel ve İşle İlgili Stres",
-      "soru": 1
-     },
-     {
-      "kod": "B4.3",
-      "bolum": "İnsan Performansını Etkileyen Faktörler",
-      "ad": "Zaman Baskısı ve Son Teslim Tarihleri",
-      "soru": 0
-     },
-     {
-      "kod": "B4.4",
-      "bolum": "İnsan Performansını Etkileyen Faktörler",
-      "ad": "İş Yükü - Aşırı Yük ve Düşük Yük",
-      "soru": 1
-     },
-     {
-      "kod": "B4.5",
-      "bolum": "İnsan Performansını Etkileyen Faktörler",
-      "ad": "Uyku, Yorgunluk ve Vardiyalı Çalışma",
-      "soru": 2
-     },
-     {
-      "kod": "B4.6",
-      "bolum": "İnsan Performansını Etkileyen Faktörler",
-      "ad": "Alkol, İlaç ve Uyuşturucu Kötüye Kullanımı",
-      "soru": 1
-     },
-     {
-      "kod": "B5.1",
-      "bolum": "Fiziksel Ortam",
-      "ad": "Gürültü ve Dumanlar",
-      "soru": 0
-     },
-     {
-      "kod": "B5.2",
-      "bolum": "Fiziksel Ortam",
-      "ad": "Aydınlatma",
-      "soru": 0
-     },
-     {
-      "kod": "B5.3",
-      "bolum": "Fiziksel Ortam",
-      "ad": "İklim, Sıcaklık, Hareket, Titreşim ve Çalışma Ortamı",
-      "soru": 1
-     },
-     {
-      "kod": "B6.1",
-      "bolum": "Görevler",
-      "ad": "Fiziksel İş",
-      "soru": 1
-     },
-     {
-      "kod": "B6.2",
-      "bolum": "Görevler",
-      "ad": "Tekrarlayan Görevler, Görsel Muayene ve Karmaşık Sistemler",
-      "soru": 1
-     },
-     {
-      "kod": "B7.1",
-      "bolum": "İletişim",
-      "ad": "Ekipler İçinde ve Ekipler Arasında",
-      "soru": 1
-     },
-     {
-      "kod": "B7.2",
-      "bolum": "İletişim",
-      "ad": "İş Kaydı Tutma, Kayıt, Güncel Kalma, Yeterliliğin Sürdürülmesi ve Bilginin Yayılması",
-      "soru": 1
-     },
-     {
-      "kod": "B8.1",
-      "bolum": "İnsan Hatası",
-      "ad": "Hata Modelleri ve Teorileri",
+      "kod": "9.2",
+      "bolum": "İnsan Performansı ve Sınırlamalar",
+      "ad": "İnsan Performansı ve Sınırlamalar",
       "soru": 3
      },
      {
-      "kod": "B8.2",
-      "bolum": "İnsan Hatası",
-      "ad": "Bakım Görevlerinde Hata Türleri",
-      "soru": 1
-     },
-     {
-      "kod": "B8.3",
-      "bolum": "İnsan Hatası",
-      "ad": "Hataların Sonuçları (Kazalar)",
-      "soru": 0
-     },
-     {
-      "kod": "B8.4",
-      "bolum": "İnsan Hatası",
-      "ad": "Hataları Önleme ve Yönetme",
+      "kod": "9.3",
+      "bolum": "Sosyal Psikoloji",
+      "ad": "Sosyal Psikoloji",
       "soru": 2
      },
      {
-      "kod": "B9.1",
-      "bolum": "İşyeri Tehlikeleri",
-      "ad": "İşyeri Tehlikeleri, Tehlikeleri Tanıma ve Önleme",
-      "soru": 1
+      "kod": "9.4",
+      "bolum": "Performansı Etkileyen Faktörler",
+      "ad": "Performansı Etkileyen Faktörler",
+      "soru": 3
      },
      {
-      "kod": "B9.2",
-      "bolum": "İşyeri Tehlikeleri",
-      "ad": "Acil Durumlarla Başa Çıkma",
+      "kod": "9.5",
+      "bolum": "Fiziksel Çevre",
+      "ad": "Fiziksel Çevre",
       "soru": 2
+     },
+     {
+      "kod": "9.6",
+      "bolum": "Görevler",
+      "ad": "Görevler",
+      "soru": 2
+     },
+     {
+      "kod": "9.7",
+      "bolum": "İletişim",
+      "ad": "İletişim",
+      "soru": 3
+     },
+     {
+      "kod": "9.8",
+      "bolum": "İnsan Hatası",
+      "ad": "İnsan Hatası",
+      "soru": 4
+     },
+     {
+      "kod": "9.9",
+      "bolum": "Güvenlik Yönetimi",
+      "ad": "Güvenlik Yönetimi",
+      "soru": 2
+     },
+     {
+      "kod": "9.10",
+      "bolum": "\"Dirty Dozen\" ve Risk Azaltma",
+      "ad": "\"Dirty Dozen\" ve Risk Azaltma",
+      "soru": 4
      }
     ]
    }
@@ -1196,75 +1082,63 @@
     "soruSayisi": 44,
     "konular": [
      {
-      "kod": "B1.1",
+      "kod": "10.1",
       "bolum": "Düzenleyici Çerçeve",
-      "ad": "Düzenleyici çerçeve",
+      "ad": "Düzenleyici Çerçeve",
       "soru": 5
      },
      {
-      "kod": "B2.1",
+      "kod": "10.2",
       "bolum": "Onaylayıcı Personel - Bakım",
-      "ad": "SHT-66 Onaylayıcı Personel",
-      "soru": 4
-     },
-     {
-      "kod": "B2.2",
-      "bolum": "Onaylayıcı Personel - Bakım",
-      "ad": "Bağımsız Onaylayıcı Personel",
-      "soru": 1
-     },
-     {
-      "kod": "B3.1",
-      "bolum": "Onaylanmış Bakım Kuruluşları",
-      "ad": "SHT-145 Onaylı Bakım Kuruluşları",
-      "soru": 4
-     },
-     {
-      "kod": "B3.2",
-      "bolum": "Onaylanmış Bakım Kuruluşları",
-      "ad": "PART-ML",
-      "soru": 1
-     },
-     {
-      "kod": "B4.1",
-      "bolum": "Hava Operasyonları",
-      "ad": "Hava Operasyonları",
-      "soru": 6
-     },
-     {
-      "kod": "B5.1",
-      "bolum": "Hava Aracı, Parça ve Cihaz Sertifikasyonu",
-      "ad": "Hava Aracı, Parça ve Cihaz Sertifikasyonu",
+      "ad": "Onaylayıcı Personel - Bakım",
       "soru": 7
      },
      {
-      "kod": "B6.1",
+      "kod": "10.3",
+      "bolum": "Onaylı Bakım Kuruluşları",
+      "ad": "Onaylı Bakım Kuruluşları",
+      "soru": 6
+     },
+     {
+      "kod": "10.4",
+      "bolum": "Bağımsız Onaylayıcı Personel",
+      "ad": "Bağımsız Onaylayıcı Personel",
+      "soru": 4
+     },
+     {
+      "kod": "10.5",
+      "bolum": "Hava Operasyonları",
+      "ad": "Hava Operasyonları",
+      "soru": 4
+     },
+     {
+      "kod": "10.6",
+      "bolum": "Hava Aracı, Parça ve Cihazların Sertifikasyonu",
+      "ad": "Hava Aracı, Parça ve Cihazların Sertifikasyonu",
+      "soru": 4
+     },
+     {
+      "kod": "10.7",
       "bolum": "Sürekli Uçuşa Elverişlilik",
       "ad": "Sürekli Uçuşa Elverişlilik",
-      "soru": 4
+      "soru": 7
      },
      {
-      "kod": "B7.1",
-      "bolum": "Geçerli Ulusal ve Uluslararası Gereklilikler",
-      "ad": "Sürekli Uçuşa Elverişlilik Bakım Programları ve Dokümanları",
-      "soru": 4
-     },
-     {
-      "kod": "B8.1",
+      "kod": "10.8",
       "bolum": "Sürekli Uçuşa Elverişlilikte Denetim İlkeleri",
       "ad": "Sürekli Uçuşa Elverişlilikte Denetim İlkeleri",
       "soru": 3
      },
      {
-      "kod": "B9.1",
-      "bolum": "Hava Aracı Bakımında Siber Güvenlik İlkeleri",
-      "ad": "Havacılık Bakımında Siber Güvenlik",
-      "soru": 4
+      "kod": "10.9",
+      "bolum": "Geçerli Ulusal ve Uluslararası Gereklilikler",
+      "ad": "Geçerli Ulusal ve Uluslararası Gereklilikler",
+      "soru": 3
      },
      {
-      "kod": "B9.2",
-      "bolum": "Hava Aracı Bakımında Siber Güvenlik İlkeleri",
-      "ad": "SHT-SİBER Talimatı",
+      "kod": "10.10",
+      "bolum": "Havacılık Bakımında Siber Güvenlik",
+      "ad": "Havacılık Bakımında Siber Güvenlik",
       "soru": 1
      }
     ]
@@ -1545,7 +1419,7 @@
     "no": 3,
     "ad": "Türbin Motorlu Uçaklar Aerodinamiği, Yapı ve Sistemleri - 3",
     "sure": 40,
-    "soruSayisi": 27,
+    "soruSayisi": 31,
     "konular": [
      {
       "kod": "B1.1",
@@ -1624,6 +1498,18 @@
       "bolum": "Entegre Modüler Aviyonikler (ATA 42)",
       "ad": "(b) Tipik sistem düzeni",
       "soru": 1
+     },
+     {
+      "kod": "B9.1",
+      "bolum": "Kabin Sistemleri (ATA 44)",
+      "ad": "Kabin Sistemleri (ATA 44)",
+      "soru": 2
+     },
+     {
+      "kod": "B10.1",
+      "bolum": "Bilgilendirme Sistemleri (ATA 46)",
+      "ad": "Bilgilendirme Sistemleri (ATA 46)",
+      "soru": 2
      }
     ]
    }
@@ -1828,7 +1714,7 @@
    {
     "no": 2,
     "ad": "Hava Aracı Aerodinamiği, Yapıları ve Sistemleri - 2",
-    "sure": 140,
+    "sure": 130,
     "soruSayisi": 102,
     "konular": [
      {

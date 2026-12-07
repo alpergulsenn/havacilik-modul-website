@@ -5,12 +5,18 @@ Okur (depoya girmez, _ham/ gitignore'da):
   _ham/soru-sablonu.xlsx   Modüller, Denemeler (parça süreleri), Konular (sınavdaki soru sayıları)
   _ham/sorular/**/*.json   Uygulamanın konu başına soru dosyaları (olduğu gibi atılır)
 
+Excel ile SHT-66 (25.08.2026 değişikliği) AMC1 Ek-3 ayrışan yerlerde talimat geçerlidir
+(Alper onayı, 7 Aralık 2026). Düzeltmeler TALIMAT_* tablolarındadır; Excel dosyasına dokunulmaz.
+TALIMAT_LISTE'deki parçalarda (M9, M10) talimatın konu kodları uygulamanınkiyle eşleşmediği için
+test sorusu seçimi Excel listesiyle yapılır.
+
 Yazar (depoya girer, sitede herkese açıktır):
   src/data/yapi.json                    Modüller, lisanslar, parçalar, süreler, konular
   src/data/testler/modul-N-parca-K.json Parça başına 10 deneme sorusu, yalnızca gerekli alanlar
 
 Uygulama JSON'larındaki iç alanlar (model, kaynak, kor_cevap, zorluk vb.) siteye yazılmaz.
 """
+import copy
 import hashlib
 import json
 import sys
@@ -31,6 +37,58 @@ TEST_SORU_SAYISI = 10
 # B1 mekanik 13 modül, B2 aviyonik 12 modül; 1-10 ortak.
 B1 = {"1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "15", "17"}
 B2 = {"1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "13", "14"}
+
+
+# (modül, parça): {konu kodu: sınavdaki soru sayısı}
+TALIMAT_SORU = {
+    ("1", 1): {"B1.1": 6, "B2.1": 5, "B3.1": 5},
+    ("1", 2): {"B1.1": 12, "B2.1": 3},
+    ("5", 1): {"B1.1": 4, "B2.1": 6, "B3.1": 4, "B4.1": 6, "B5.1": 3, "B6.1": 4, "B7.1": 6},
+    ("6", 1): {"B4.2": 5},
+    ("8", 1): {"B4.1": 4, "B5.1": 2},
+}
+# (modül, parça, konu kodu): bölüm adı
+TALIMAT_BOLUM = {("8", 1, "B4.1"): "Yüksek Hızlı Hava Akışı"}
+# (modül, parça): Excel'de hiç olmayan konular (kod, ad, soru)
+TALIMAT_EK = {
+    ("11", 3): [("B9.1", "Kabin Sistemleri (ATA 44)", 2), ("B10.1", "Bilgilendirme Sistemleri (ATA 46)", 2)],
+}
+# (modül, parça): konu listesi talimattakinden farklı kurulmuş; tablo olduğu gibi talimattan (ad, soru)
+TALIMAT_LISTE = {
+    ("9", 1): [("Genel", 3), ("İnsan Performansı ve Sınırlamalar", 3), ("Sosyal Psikoloji", 2),
+               ("Performansı Etkileyen Faktörler", 3), ("Fiziksel Çevre", 2), ("Görevler", 2), ("İletişim", 3),
+               ("İnsan Hatası", 4), ("Güvenlik Yönetimi", 2), ("\"Dirty Dozen\" ve Risk Azaltma", 4)],
+    ("10", 1): [("Düzenleyici Çerçeve", 5), ("Onaylayıcı Personel - Bakım", 7), ("Onaylı Bakım Kuruluşları", 6),
+                ("Bağımsız Onaylayıcı Personel", 4), ("Hava Operasyonları", 4),
+                ("Hava Aracı, Parça ve Cihazların Sertifikasyonu", 4), ("Sürekli Uçuşa Elverişlilik", 7),
+                ("Sürekli Uçuşa Elverişlilikte Denetim İlkeleri", 3),
+                ("Geçerli Ulusal ve Uluslararası Gereklilikler", 3), ("Havacılık Bakımında Siber Güvenlik", 1)],
+}
+TALIMAT_SURE = {("13", 2): 130}
+# Sonuç bu toplamları tutmazsa script durur (SHT-66 Ek-3, 2. Modül soru sayıları)
+TALIMAT_TOPLAM = {("1", 1): 16, ("1", 2): 18, ("5", 1): 33, ("6", 1): 69, ("8", 1): 24,
+                  ("9", 1): 28, ("10", 1): 44, ("11", 3): 31}
+
+
+def talimata_gore(moduller):
+    """Excel verisinin talimata göre düzeltilmiş kopyası."""
+    sonuc = copy.deepcopy(moduller)
+    for m in sonuc:
+        for p in m["parcalar"]:
+            a = (m["numara"], p["no"])
+            for k in p["konular"]:
+                k["soru"] = TALIMAT_SORU.get(a, {}).get(k["kod"], k["soru"])
+                k["bolum"] = TALIMAT_BOLUM.get((*a, k["kod"]), k["bolum"])
+            p["konular"] += [{"kod": kod, "bolum": ad, "ad": ad, "soru": soru}
+                             for kod, ad, soru in TALIMAT_EK.get(a, [])]
+            if a in TALIMAT_LISTE:
+                p["konular"] = [{"kod": f"{a[0]}.{i}", "bolum": ad, "ad": ad, "soru": soru}
+                                for i, (ad, soru) in enumerate(TALIMAT_LISTE[a], 1)]
+            p["sure"] = TALIMAT_SURE.get(a, p["sure"])
+            p["soruSayisi"] = sum(k["soru"] for k in p["konular"])
+            if a in TALIMAT_TOPLAM and p["soruSayisi"] != TALIMAT_TOPLAM[a]:
+                sys.exit(f"HATA: Modül {a[0]} Parça {a[1]} toplamı {p['soruSayisi']}, talimatta {TALIMAT_TOPLAM[a]}.")
+    return sonuc
 
 
 def satirlar(wb, sayfa):
@@ -136,7 +194,8 @@ def main():
     moduller = yapi_oku()
     havuz, atlanan = sorulari_oku()
 
-    YAPI.write_text(json.dumps(moduller, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    duzeltilmis = talimata_gore(moduller)
+    YAPI.write_text(json.dumps(duzeltilmis, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     TESTLER.mkdir(parents=True, exist_ok=True)
     for eski in TESTLER.glob("*.json"):
         eski.unlink()
@@ -144,8 +203,10 @@ def main():
     print(f"yapi.json: {len(moduller)} modül, {sum(len(m['parcalar']) for m in moduller)} parça")
     if atlanan:
         print(f"Şüpheli ya da hatalı olduğu için atlanan soru: {atlanan}")
-    for m in moduller:
-        for p in m["parcalar"]:
+    for m, md in zip(moduller, duzeltilmis):
+        for p, pd in zip(m["parcalar"], md["parcalar"]):
+            if (m["numara"], p["no"]) not in TALIMAT_LISTE:
+                p = pd
             mevcut = havuz.get((m["numara"], p["no"]), {})
             adet = sum(len(v) for v in mevcut.values())
             ad = f'Modül {m["numara"]} Parça {p["no"]}'

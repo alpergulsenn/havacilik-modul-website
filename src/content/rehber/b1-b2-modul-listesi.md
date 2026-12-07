@@ -26,12 +26,12 @@ Bir modül sınavı tek seferde değil, parça parça yapılır. Aşağıdaki ta
 | [M03](/modul-3/) | Elektriksel Esaslar | 2 | 56 | 75 |
 | [M04](/modul-4/) | Elektronik Esaslar | 2 | 42 | 60 |
 | [M05](/modul-5/) | Dijital Teknikler/Elektronik Alet Sistemleri | 3 | 77 | 105 |
-| [M06](/modul-6/) | Malzeme ve Donanım | 2 | 84 | 110 |
+| [M06](/modul-6/) | Malzeme ve Donanım | 2 | 85 | 110 |
 | [M07](/modul-7/) | Bakım Uygulamaları | 2 | 93 | 120 |
-| [M08](/modul-8/) | Temel Aerodinamik | 1 | 20 | 30 |
-| [M09](/modul-9/) | İnsan Faktörleri | 1 | 35 | 35 |
+| [M08](/modul-8/) | Temel Aerodinamik | 1 | 24 | 30 |
+| [M09](/modul-9/) | İnsan Faktörleri | 1 | 28 | 35 |
 | [M10](/modul-10/) | Havacılık Mevzuatı | 1 | 44 | 55 |
-| [M11](/modul-11/) | Türbin Motorlu Uçaklar Aerodinamiği, Yapı ve Sistemleri | 3 | 138 | 185 |
+| [M11](/modul-11/) | Türbin Motorlu Uçaklar Aerodinamiği, Yapı ve Sistemleri | 3 | 142 | 185 |
 | [M15](/modul-15/) | Gaz Türbinli Motorlar | 2 | 92 | 120 |
 | [M17](/modul-17/) | Pervaneler | 1 | 32 | 40 |
 
@@ -44,12 +44,12 @@ Bir modül sınavı tek seferde değil, parça parça yapılır. Aşağıdaki ta
 | [M03](/modul-3/) | Elektriksel Esaslar | 2 | 56 | 75 |
 | [M04](/modul-4/) | Elektronik Esaslar | 2 | 42 | 60 |
 | [M05](/modul-5/) | Dijital Teknikler/Elektronik Alet Sistemleri | 3 | 77 | 105 |
-| [M06](/modul-6/) | Malzeme ve Donanım | 2 | 84 | 110 |
+| [M06](/modul-6/) | Malzeme ve Donanım | 2 | 85 | 110 |
 | [M07](/modul-7/) | Bakım Uygulamaları | 2 | 93 | 120 |
-| [M08](/modul-8/) | Temel Aerodinamik | 1 | 20 | 30 |
-| [M09](/modul-9/) | İnsan Faktörleri | 1 | 35 | 35 |
+| [M08](/modul-8/) | Temel Aerodinamik | 1 | 24 | 30 |
+| [M09](/modul-9/) | İnsan Faktörleri | 1 | 28 | 35 |
 | [M10](/modul-10/) | Havacılık Mevzuatı | 1 | 44 | 55 |
-| [M13](/modul-13/) | Hava Aracı Aerodinamiği, Yapıları ve Sistemleri | 3 | 207 | 275 |
+| [M13](/modul-13/) | Hava Aracı Aerodinamiği, Yapıları ve Sistemleri | 3 | 207 | 265 |
 | [M14](/modul-14/) | Tahrik (İtme Gücü) | 1 | 32 | 40 |
 
 ## Parça sınavları
