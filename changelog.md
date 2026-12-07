@@ -2,6 +2,9 @@
 
 Her iş bittiğinde en üste bir satır eklenir. Biçim: `- [görev no] Ne yapıldı (kim)`. Kararlar da buraya yazılır.
 
+## 8 Aralık 2026
+- [4.1] Üst menü bağlantılarının arasına ince dikey ayraç çizgisi (Alper, Claude).
+
 ## 7 Aralık 2026
 - [4.1] Üst menü yeniden (Alper): kutulu sekmeler kalktı, açık renk düz yazı; bulunulan bölümün altı mavi çizgili. Mobilde logoyla aynı satırda, "Uygulama" gizli (Claude).
 - [4.1] Üst menü: düz yazı bağlantılar çerçeveli sekmelere döndü; üzerine gelince dolu, bulunulan bölüm (Modüller, Rehber) dolu görünüyor. Dar ekranda ikinci satırda üç sekme birden (artık "Uygulama" mobilde de var) (Alper, Claude).

@@ -148,7 +148,13 @@ const NOINDEX = true;
 	}
 	.ust__marka img { width: 36px; height: 36px; border-radius: 8px; }
 	/* Menü: kutusuz, açık renk yazı. Bulunulan bölümün altı mavi çizgili */
-	.ust ul { display: flex; gap: 1.5rem; list-style: none; padding: 0; }
+	.ust ul { display: flex; align-items: center; list-style: none; padding: 0; }
+	/* Aralarda ince ayraç çizgisi */
+	.ust li + li { margin-left: 1rem; padding-left: 1rem; position: relative; }
+	.ust li + li::before {
+		content: ""; position: absolute; left: 0; top: 50%; height: 1.1rem; translate: 0 -50%;
+		border-left: 1px solid rgba(159, 184, 201, 0.55);
+	}
 	.ust nav a {
 		display: flex; align-items: center; min-height: 2.75rem;
 		color: var(--acik); text-decoration: none; text-underline-offset: 0.45em; text-decoration-thickness: 2px;
@@ -162,7 +168,7 @@ const NOINDEX = true;
 		/* Dar ekranda logoyla aynı satır; "Uygulama" gizli */
 		.ust li:nth-child(n + 3) { display: none; }
 		.ust { gap: 0.75rem; }
-		.ust ul { gap: 0.9rem; }
+		.ust li + li { margin-left: 0.65rem; padding-left: 0.65rem; }
 		.ust nav a { font-size: 0.85rem; letter-spacing: 0.06em; }
 		.ust__marka { gap: 0.5rem; font-size: 0.9rem; letter-spacing: 0.05em; line-height: 1.15; }
 		.ust__marka img { width: 30px; height: 30px; flex: none; }
