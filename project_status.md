@@ -2,7 +2,7 @@
 
 > **Bu dosya projenin tek kaynağıdır.** Her oturumda önce bu dosya ve `changelog.md` okunur, bütün proje okunmaz.
 > Görev bitince: durum işareti güncellenir, `changelog.md`'ye bir satır eklenir. Alper de düzenleyebilir.
-> Son güncelleme: 4 Aralık 2026
+> Son güncelleme: 8 Aralık 2026
 
 **Durum işaretleri:** `[ ]` yapılmadı · `[~]` devam ediyor · `[x]` bitti · `[?]` karar/onay bekliyor · `[-]` iptal/ertelendi
 
@@ -92,7 +92,7 @@
 - [~] 4.1 Tasarım sistemi: `src/styles/global.css` (renkler, kendi sunucumuzdan fontlar `public/fonts/`, düğmeler, bant, etiket). DESIGN.md site bitince yazılacak.
 - [x] 4.2 Ortak düzen (`BaseLayout.astro`): üst menü, alt bilgi ve SHGM notu, mobilde sabit indirme çubuğu, Open Graph etiketleri, canonical, App ID gelince akıllı banner. Sabitler `src/site.ts`.
 - [~] 4.3 Ana sayfa yapıldı (`src/pages/index.astro`): kart başlığı, başlık, B1/B2 filtreli modül listesi, örnek soru adımı, uygulama özellikleri ve ekranlar, kapanış. impeccable gözden geçirmesindeki düzeltmeler yapıldı (mobil sabit çubuk iki eylem, DİKKAT kutusu, şık okunurluğu, ekranlar masaüstünde ızgara). Uygulama özellik rakamları Alper onayıyla eklendi (300+ konu, konu başına 20+ soru, 8000+ soru, birebir konu dağılımı).
-- [x] 4.4 Modül sayfası `/modul-N/` (kart başı, test ya da parça listesi, konu dağılımı tablosu) ve parça test sayfası `/modul-N/parca-K/` (yalnızca testi hazır parçalar). Testi olmayan parçada "hazırlanıyor".
+- [x] 4.4 Modül sayfası `/modul-N/` (kart başı, test ya da parça listesi, konu dağılımı tablosu) ve parça test sayfası `/modul-N/parca-K/` (yalnızca testi hazır parçalar). Testi olmayan parçada "hazırlanıyor". Sorular "Denemeyi başlat"a basılınca açılır; `#test` ile gelinirse doğrudan başlar (8 Aralık).
 - [x] 4.5 Rehber şablonu: `/rehber/` listesi ve `/rehber/<adres>/` yazı sayfası (içindekiler, kaynaklar, son güncelleme, SSS, ilgili modüller). Taslaklar (`taslak: true`) yalnızca geliştirme sunucusunda görünür.
 - [x] 4.6 SSS (`/sss/`), destek (`/destek/`) ve gizlilik (`/gizlilik/`, App Store gizlilik bağlantısı) sayfaları. Gizlilik: giriş Apple/Google/e-posta; ad, e-posta, ilerleme; Supabase. Site istatistiği yok; eklenirse gizlilik sayfası güncellenir. Üst menüye ve alt bilgiye Rehber, alt bilgiye Gizlilik eklendi.
 - [~] 4.7 Open Graph görselleri. Genel görsel `public/og.png` (1200×630) hazır; modül başına görseller sonra.

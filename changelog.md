@@ -3,6 +3,7 @@
 Her iş bittiğinde en üste bir satır eklenir. Biçim: `- [görev no] Ne yapıldı (kim)`. Kararlar da buraya yazılır.
 
 ## 8 Aralık 2026
+- [3.1, 4.4] Modül ve parça sayfalarında sorular artık "Denemeyi başlat"a basılana kadar gizli; konu dağılımı hemen altta görünüyor. "Parça testini çöz" ve "Testi tekrar çöz" (`#test`) doğrudan soruyla açılır. Ana sayfadaki örnek soru değişmedi. Edge ile 390 ve 1440 px'te denendi (Alper, Claude).
 - [4.1] Üst menü bağlantılarının arasına ince dikey ayraç çizgisi (Alper, Claude).
 
 ## 7 Aralık 2026

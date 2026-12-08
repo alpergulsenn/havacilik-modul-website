@@ -1,5 +1,6 @@
 ---
-// 10 soruluk deneme testi: iş kartı. JavaScript varsa sorular tek tek gelir,
+// 10 soruluk deneme testi: iş kartı. JavaScript varsa sorular "Denemeyi başlat"a basılana kadar gizlidir
+// (adres #test ile açıldıysa doğrudan başlar), sonra tek tek gelir,
 // üstteki şerit hangi adımın imzalandığını gösterir, son adımdan sonra sonuç açılır.
 // JavaScript yoksa bütün adımlar alt alta görünür, her adımda "Cevabı göster" vardır.
 import SoruAdimi from './SoruAdimi.astro';
@@ -19,6 +20,10 @@ const GECME_YUZDESI = 75;
 
 <section class="test" data-test data-ana-eylem data-ad={ad} data-gecme={GECME_YUZDESI} aria-labelledby="test-baslik">
 	<h2 class="bant" id="test-baslik">Deneme testi <span class="veri">{toplam} soru</span></h2>
+
+	<div class="test__basla" data-basla-kutu hidden>
+		<button type="button" class="dugme dugme--dolu" data-basla>Denemeyi başlat <Ikon ad="ok" /></button>
+	</div>
 
 	<div class="test__durum" id="test" aria-hidden="true">
 		<p class="durum">
@@ -96,14 +101,12 @@ const GECME_YUZDESI = 75;
 
 		// Bir seferde tek soru: geri kalanlar gizlenir. "Sıradaki soru" hep altta, cevaplanana kadar pasif.
 		test.classList.add('test--tek');
-		gezinti.hidden = false;
 
 		// Soru alanı ekran yüksekliğini doldurur: sayaç ile düğme arası. Ölçüler CSS'e değişken olarak gider.
 		const olc = () => {
 			test.style.setProperty('--durum-y', `${durumKutu.offsetHeight}px`);
 			test.style.setProperty('--gezinti-y', `${gezinti.offsetHeight}px`);
 		};
-		olc();
 		window.addEventListener('resize', olc);
 		const azHareket = window.matchMedia('(prefers-reduced-motion: reduce)');
 		const goster = (i: number, gecis: boolean) => {
@@ -161,6 +164,28 @@ const GECME_YUZDESI = 75;
 			hizala();
 			el.focus({ preventScroll: true });
 		};
+
+		// Sorular başlatılana kadar gizli: sayfa kısa kalır, konu dağılımı hemen altta görünür.
+		const baslaKutu = test.querySelector<HTMLElement>('[data-basla-kutu]')!;
+		function baslat() {
+			test.classList.remove('test--bekliyor');
+			baslaKutu.hidden = true;
+			gezinti.hidden = false;
+			olc();
+		}
+		test.querySelector('[data-basla]')!.addEventListener('click', () => {
+			baslat();
+			basaGel(adimlar[0].querySelector<HTMLElement>('.adim__soru')!);
+		});
+		// "Parça testini çöz" ve "Testi tekrar çöz" #test ile gelir: ikinci kez düğmeye bastırılmaz.
+		if (location.hash === '#test') {
+			baslat();
+			if (document.readyState === 'complete') hizala();
+			else window.addEventListener('load', () => hizala(), { once: true });
+		} else {
+			test.classList.add('test--bekliyor');
+			baslaKutu.hidden = false;
+		}
 
 		sonraki.addEventListener('click', () => {
 			if (aktif < adimlar.length - 1) {
@@ -232,6 +257,7 @@ const GECME_YUZDESI = 75;
 		});
 
 		test.querySelector('[data-tekrar]')!.addEventListener('click', () => {
+			history.scrollRestoration = 'manual';
 			location.hash = 'test';
 			location.reload();
 		});
@@ -240,6 +266,17 @@ const GECME_YUZDESI = 75;
 
 <style>
 	.test { border-top: 2px solid var(--murekkep); scroll-margin-top: 0; }
+
+	/* Başlamadan önce yalnızca düğme görünür */
+	.test__basla { display: flex; padding: 1.25rem var(--ic) 1.5rem; }
+	.test__basla[hidden] { display: none; }
+	.test__basla .dugme { width: 100%; max-width: 20rem; min-height: 3rem; }
+	.test--bekliyor :is(.test__durum, .test__adimlar) { display: none; }
+	.test--tek.test--bekliyor:not(.test--bitti) .test__adimlar { display: none; }
+	/* Betik yüklenene kadar sorular bir an görünüp kaybolmasın (JavaScript kapalıysa görünür kalırlar) */
+	@media (scripting: enabled) {
+		.test:not(.test--tek) .test__adimlar { display: none; }
+	}
 
 	/* Durum satırı: soru sayacı, doğru/yanlış ve 10 parçalı ilerleme çubuğu. Test sırasında üstte sabit. */
 	.test__durum { background: var(--kagit); border-bottom: 1px solid var(--cizgi); padding: 0.55rem var(--ic) 0.6rem; }
