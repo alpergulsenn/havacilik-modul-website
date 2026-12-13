@@ -18,9 +18,11 @@ interface Props {
 	description: string;
 	/** 404 sayfası: her zaman aramaya kapalı, kanonik adresi yok. */
 	bulunamadi?: boolean;
+	/** Hesap sayfaları (e-postadan açılır): aramaya kapalı, kanonik adres ve indirme çubuğu yok. */
+	sade?: boolean;
 }
 
-const { title, description, bulunamadi = false } = Astro.props;
+const { title, description, bulunamadi = false, sade = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogGorsel = new URL('/og.png?v=2', Astro.site) // görsel değişince v artırılır (WhatsApp vb. eskisini saklar);
 
@@ -43,8 +45,8 @@ const NOINDEX = true;
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 		<title>{title}</title>
 		<meta name="description" content={description} />
-		{!bulunamadi && <link rel="canonical" href={canonical} />}
-		{(NOINDEX || bulunamadi) && <meta name="robots" content="noindex, nofollow" />}
+		{!bulunamadi && !sade && <link rel="canonical" href={canonical} />}
+		{(NOINDEX || bulunamadi || sade) && <meta name="robots" content="noindex, nofollow" />}
 		<meta name="theme-color" content="#081a2e" />
 		{APP_ID && <meta name="apple-itunes-app" content={`app-id=${APP_ID}`} />}
 
@@ -101,6 +103,7 @@ const NOINDEX = true;
 				<li><a href="/rehber/">Rehber</a></li>
 				<li><a href="/destek/">Destek</a></li>
 				<li><a href="/gizlilik/">Gizlilik</a></li>
+				<li><a href="/kosullar/">Kullanım koşulları</a></li>
 				<li><a href="/iletisim/">İletişim</a></li>
 			</ul>
 			<ul class="alt__sosyal" aria-label="Sosyal medya">
@@ -114,10 +117,12 @@ const NOINDEX = true;
 			</ul>
 		</footer>
 
-		<div class="sabit-indir">
-			<a class="dugme dugme--acik" href="/#moduller">Modülünü seç</a>
-			<IndirDugmesi tur="cizgi" class="sabit-indir__ikincil" kisa />
-		</div>
+		{!sade && (
+			<div class="sabit-indir">
+				<a class="dugme dugme--acik" href="/#moduller">Modülünü seç</a>
+				<IndirDugmesi tur="cizgi" class="sabit-indir__ikincil" kisa />
+			</div>
+		)}
 	</body>
 </html>
 

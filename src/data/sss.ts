@@ -25,7 +25,7 @@ export const sss: { soru: string; cevap: string }[] = [
 	{
 		soru: 'Uygulamada neler var?',
 		cevap:
-			'300+ konu anlatımı, toplamda 8000+ soru (hepsi sınav tarzında), gerçek sınavla birebir deneme sınavları (aynı konu dağılımı, aynı soru sayısı, aynı süre), sınav takvimi ve kalınan modül için tekrar girme takibi.',
+			'300+ konu anlatımı, toplamda 7500+ soru (hepsi sınav tarzında), gerçek sınavla birebir deneme sınavları (aynı konu dağılımı, aynı soru sayısı, aynı süre), sınav takvimi ve kalınan modül için tekrar girme takibi.',
 	},
 	{
 		soru: 'Uygulama ücretli mi?',

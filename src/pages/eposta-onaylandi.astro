@@ -1,0 +1,40 @@
+---
+// Kayıt onayı: /eposta-onaylandi/  (Supabase'in doğrulama e-postasındaki bağlantı buraya gelir)
+import BaseLayout from '../layouts/BaseLayout.astro';
+import KartBasi from '../components/KartBasi.astro';
+import { DESTEK_EPOSTA } from '../site';
+---
+
+<BaseLayout title="E-posta onayı | Havacılık Modül" description="Havacılık Modül hesabının e-posta onayı." sade>
+	<div class="kart">
+		<KartBasi
+			hucreler={[{ etiket: 'Bölüm', deger: 'Hesap' }, { etiket: 'İşlem', deger: 'E-posta onayı' }]}
+			yol={[{ ad: 'Ana sayfa', href: '/' }, { ad: 'E-posta onayı' }]}
+			baslik="E-posta onayı"
+		>
+			<p id="mesaj" role="status">E-posta adresin onaylandıysa uygulamaya dönüp giriş yapabilirsin.</p>
+		</KartBasi>
+
+		<div class="govde">
+			<p>Sorun yaşarsan <a href={`mailto:${DESTEK_EPOSTA}`}>{DESTEK_EPOSTA}</a> adresine yaz.</p>
+		</div>
+	</div>
+</BaseLayout>
+
+<script>
+	const mesaj = document.getElementById('mesaj')!;
+	const p = new URLSearchParams(location.hash.slice(1));
+	if (p.get('error') || p.get('error_code')) {
+		mesaj.textContent =
+			'Bu onay bağlantısının süresi dolmuş ya da daha önce kullanılmış. Uygulamada giriş yapmayı dene; olmazsa yeniden kayıt ol.';
+	} else if (p.get('access_token')) {
+		mesaj.textContent = 'E-posta adresin onaylandı. Uygulamaya dönüp giriş yapabilirsin.';
+	}
+	// Adresteki oturum bilgisi bu sayfada kullanılmaz; adres çubuğundan silinir.
+	if (location.hash) history.replaceState(null, '', location.pathname);
+</script>
+
+<style>
+	.govde { border-top: 2px solid var(--murekkep); padding: 1.25rem var(--ic) 2rem; font-size: 0.9rem; color: var(--murekkep-2); }
+	.govde a { color: var(--damga); overflow-wrap: anywhere; }
+</style>

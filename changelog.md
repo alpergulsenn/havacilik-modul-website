@@ -2,6 +2,9 @@
 
 Her iş bittiğinde en üste bir satır eklenir. Biçim: `- [görev no] Ne yapıldı (kim)`. Kararlar da buraya yazılır.
 
+## 13 Aralık 2026
+- [4.6] Yeni sayfalar: `/kosullar/` (uygulamadaki metinle aynı), `/sifre-sifirla/` ve `/eposta-onaylandi/` (e-postadaki bağlantılar için, aramaya kapalı). Gizlilik sayfasına uygulamanın topladığı diğer bilgiler ve Resend eklendi; "8000+ soru" 7500+ oldu (yayındaki sayı 7557). Şifre sayfasında yalnızca herkese açık Supabase anahtarı var; gizli anahtar depoya girmez. Canlıda uçtan uca test edilmedi (Alper, Claude).
+
 ## 8 Aralık 2026
 - [3.1, 4.4] Modül ve parça sayfalarında sorular artık "Denemeyi başlat"a basılana kadar gizli; konu dağılımı hemen altta görünüyor. "Parça testini çöz" ve "Testi tekrar çöz" (`#test`) doğrudan soruyla açılır. Ana sayfadaki örnek soru değişmedi. Edge ile 390 ve 1440 px'te denendi (Alper, Claude).
 - [4.1] Üst menü bağlantılarının arasına ince dikey ayraç çizgisi (Alper, Claude).

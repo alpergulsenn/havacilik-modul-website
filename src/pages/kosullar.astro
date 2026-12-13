@@ -1,0 +1,91 @@
+---
+// Kullanım koşulları: /kosullar/
+// Metin, uygulamadaki "Kullanım koşulları" ekranıyla aynı içeriktedir; biri değişirse diğeri de güncellenir.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import KartBasi from '../components/KartBasi.astro';
+import { DESTEK_EPOSTA } from '../site';
+import { tarihYaz, tarihKisa } from '../lib/rehber';
+
+const guncelleme = new Date('2026-12-13');
+---
+
+<BaseLayout
+	title="Kullanım koşulları | Havacılık Modül"
+	description="Havacılık Modül uygulaması ve sitesinin kullanım koşulları: amaç, içeriğin niteliği, hesap, kabul edilen kullanım ve sorumluluk."
+>
+	<div class="kart">
+		<KartBasi
+			hucreler={[{ etiket: 'Bölüm', deger: 'Koşullar' }, { etiket: 'Güncelleme', deger: tarihKisa(guncelleme) }]}
+			yol={[{ ad: 'Ana sayfa', href: '/' }, { ad: 'Kullanım koşulları' }]}
+			baslik="Kullanım koşulları"
+		>
+			<p>Uygulamayı ve siteyi kullanarak aşağıdaki koşulları kabul etmiş olursun.</p>
+		</KartBasi>
+
+		<div class="metin">
+			<section aria-labelledby="k-amac">
+				<h2 id="k-amac">Uygulamanın amacı</h2>
+				<p>
+					Havacılık Modül, SHGM modül sınavlarına hazırlanmana yardımcı olan bağımsız bir çalışma aracıdır. Resmi bir SHGM veya
+					EASA uygulaması değildir; bu kurumlarla bağlantısı yoktur.
+				</p>
+			</section>
+
+			<section aria-labelledby="k-icerik">
+				<h2 id="k-icerik">İçeriğin niteliği</h2>
+				<p>
+					Konu anlatımları ve sorular hazırlık amaçlıdır. Gerçek sınavdaki soruların aynısı veya benzeri olacağı, sınavı
+					geçeceğin ya da içeriğin her zaman eksiksiz ve güncel olduğu garanti edilmez. Resmi mevzuat ve kaynaklar her zaman
+					önceliklidir.
+				</p>
+			</section>
+
+			<section aria-labelledby="k-hesap">
+				<h2 id="k-hesap">Hesabın</h2>
+				<p>
+					Hesap bilgilerini doğru girmek ve şifreni korumak senin sorumluluğundadır. Hesabını istediğin zaman uygulamada
+					Profil &gt; Ayarlar &gt; Hesabı sil adımlarıyla silebilirsin.
+				</p>
+			</section>
+
+			<section aria-labelledby="k-kullanim">
+				<h2 id="k-kullanim">Kabul edilen kullanım</h2>
+				<p>
+					Uygulamayı ve siteyi yalnızca kişisel çalışma için kullanabilirsin. İçeriği izinsiz kopyalamak, çoğaltmak, dağıtmak ya
+					da ticari amaçla kullanmak; uygulamanın işleyişini bozmaya veya sınav puanlamasını manipüle etmeye çalışmak yasaktır.
+				</p>
+			</section>
+
+			<section aria-labelledby="k-sorumluluk">
+				<h2 id="k-sorumluluk">Sorumluluğun sınırı</h2>
+				<p>
+					Uygulama "olduğu gibi" sunulur. Kesintisiz veya hatasız çalışacağı garanti edilmez. Uygulamanın kullanımından doğan
+					sonuçlardan, yasaların izin verdiği ölçüde, geliştirici sorumlu tutulamaz.
+				</p>
+			</section>
+
+			<section aria-labelledby="k-degisiklik">
+				<h2 id="k-degisiklik">Değişiklikler ve iletişim</h2>
+				<p>
+					Bu koşullar zaman zaman güncellenebilir; güncel hâli bu sayfada yer alır. Uygulamayı kullanmaya devam etmen güncel
+					koşulları kabul ettiğin anlamına gelir. Sorun için <a href={`mailto:${DESTEK_EPOSTA}`}>{DESTEK_EPOSTA}</a> adresine
+					yazabilirsin.
+				</p>
+				<p class="tarih">Son güncelleme: {tarihYaz(guncelleme)}</p>
+			</section>
+		</div>
+	</div>
+</BaseLayout>
+
+<style>
+	.metin { border-top: 2px solid var(--murekkep); padding: 0.5rem var(--ic) 2.5rem; max-width: 48rem; font-size: 1.0625rem; line-height: 1.65; }
+	.metin h2 {
+		margin-top: 2rem;
+		font: 700 clamp(1.25rem, 3vw, 1.5rem)/1.15 var(--f-baslik); text-transform: uppercase; letter-spacing: 0.01em;
+		text-wrap: balance;
+	}
+	.metin h2 + * { margin-top: 0.6rem; }
+	.metin p { max-width: 64ch; }
+	.metin a { color: var(--damga); overflow-wrap: anywhere; }
+	.tarih { margin-top: 1.5rem; font-size: 0.9rem; color: var(--murekkep-2); }
+</style>

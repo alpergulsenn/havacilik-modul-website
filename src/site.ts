@@ -11,3 +11,8 @@ export const INSTAGRAM_URL = 'https://www.instagram.com/havacilikmodul/';
 export const YOUTUBE_URL: string | null = 'https://www.youtube.com/@havacilikmodul';
 export const LINKEDIN_URL: string | null = 'https://www.linkedin.com/company/havac%C4%B1l%C4%B1k-mod%C3%BCl/';
 export const SITE_ADI = 'Havacılık Modül';
+
+// Şifre sıfırlama sayfası için. Bu anahtar herkese açık (publishable) anahtardır.
+// Gizli anahtar (service_role / sb_secret_) bu depoya asla yazılmaz.
+export const SUPABASE_URL = 'https://alwpgupibmyhrktgwziq.supabase.co';
+export const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_ZhBkw5FU1rEILoDaboIu7A_SRyTDMzT';

@@ -7,7 +7,7 @@ import KartBasi from '../components/KartBasi.astro';
 import { DESTEK_EPOSTA } from '../site';
 import { tarihYaz, tarihKisa } from '../lib/rehber';
 
-const guncelleme = new Date('2026-12-06');
+const guncelleme = new Date('2026-12-13');
 ---
 
 <BaseLayout
@@ -29,7 +29,9 @@ const guncelleme = new Date('2026-12-06');
 				<p>Hesap açtığında ve uygulamayı kullandığında şunlar kaydedilir:</p>
 				<ul>
 					<li><strong>Adın ve e-posta adresin.</strong> Apple ile girişte Apple'ın sana verdiği gizli e-posta adresini seçebilirsin; o zaman gerçek adresini görmeyiz.</li>
-					<li><strong>Çalışma ilerlemen.</strong> Çözdüğün sorular, cevapların ve deneme sonuçların.</li>
+					<li><strong>Hedeflediğin lisans ve istersen profil fotoğrafın.</strong></li>
+					<li><strong>Çalışma ilerlemen.</strong> Çözdüğün sorular, cevapların, deneme sonuçların ve okuduğun konular.</li>
+					<li><strong>Senin girdiğin sınav bilgileri.</strong> Sıradaki sınav tarihin, geçtiğini işaretlediğin modüller ve SHGM sınav sonuçların.</li>
 				</ul>
 			</section>
 
@@ -48,7 +50,7 @@ const guncelleme = new Date('2026-12-06');
 					<li>İlerlemeni kaydetmek; telefon değiştirdiğinde ya da uygulamayı yeniden yüklediğinde kaldığın yerden devam edebilmen için.</li>
 					<li>Destek için bize yazdığında sana cevap vermek.</li>
 				</ul>
-				<p>Bilgilerini satmıyoruz, kiralamıyoruz ve reklam amacıyla kullanmıyoruz.</p>
+				<p>Bilgilerini satmıyoruz, kiralamıyoruz ve reklam amacıyla kullanmıyoruz. Uygulamada reklam ya da takip aracı yoktur.</p>
 			</section>
 
 			<section aria-labelledby="g-saklama">
@@ -56,6 +58,8 @@ const guncelleme = new Date('2026-12-06');
 				<p>
 					Hesap ve ilerleme bilgilerin, uygulamanın altyapı hizmeti olan <strong>Supabase</strong> üzerinde saklanır.
 					Supabase bu bilgileri bizim adımıza tutar, kendi amaçları için kullanmaz. Bilgiler aktarım sırasında şifrelenir.
+					Doğrulama ve şifre sıfırlama e-postaları, e-posta gönderim hizmeti <strong>Resend</strong> üzerinden iletilir.
+					Hatırlatıcı bildirimler yalnızca telefonunda oluşturulur; Ayarlar bölümünden kapatabilirsin.
 				</p>
 			</section>
 

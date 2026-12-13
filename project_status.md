@@ -2,7 +2,7 @@
 
 > **Bu dosya projenin tek kaynağıdır.** Her oturumda önce bu dosya ve `changelog.md` okunur, bütün proje okunmaz.
 > Görev bitince: durum işareti güncellenir, `changelog.md`'ye bir satır eklenir. Alper de düzenleyebilir.
-> Son güncelleme: 8 Aralık 2026
+> Son güncelleme: 13 Aralık 2026 (kullanım koşulları, şifre sıfırlama ve e-posta onayı sayfaları eklendi; e-posta bağlantılarının canlı testi bekliyor)
 
 **Durum işaretleri:** `[ ]` yapılmadı · `[~]` devam ediyor · `[x]` bitti · `[?]` karar/onay bekliyor · `[-]` iptal/ertelendi
 

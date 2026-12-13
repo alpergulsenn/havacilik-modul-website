@@ -4,7 +4,7 @@ import type { APIRoute } from 'astro';
 import { modulleriAl, testleriAl, testAnahtari } from '../lib/moduller';
 import { rehberleriAl, tarihMakine } from '../lib/rehber';
 
-const SABIT = ['/', '/rehber/', '/sss/', '/destek/', '/iletisim/', '/gizlilik/'];
+const SABIT = ['/', '/rehber/', '/sss/', '/destek/', '/iletisim/', '/gizlilik/', '/kosullar/'];
 
 export const GET: APIRoute = async ({ site }) => {
 	const [moduller, testler, rehberler] = await Promise.all([modulleriAl(), testleriAl(), rehberleriAl()]);

@@ -1,0 +1,122 @@
+---
+// Şifre sıfırlama: /sifre-sifirla/  (Supabase'in e-postadaki bağlantısı buraya gelir)
+// Bağlantıdaki geçici oturum adresin # kısmındadır; sunucuya gitmez, sayfa okur okumaz adresten siler.
+// Buradaki anahtar Supabase'in herkese açık (publishable) anahtarıdır; uygulamanın içinde de vardır.
+// Verileri satır güvenliği (RLS) korur. Gizli anahtar (service_role / sb_secret_) bu depoya ASLA yazılmaz.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import KartBasi from '../components/KartBasi.astro';
+import { DESTEK_EPOSTA, SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from '../site';
+---
+
+<BaseLayout title="Yeni şifre belirle | Havacılık Modül" description="Havacılık Modül hesabın için yeni şifre belirle." sade>
+	<div class="kart">
+		<KartBasi
+			hucreler={[{ etiket: 'Bölüm', deger: 'Hesap' }, { etiket: 'İşlem', deger: 'Şifre' }]}
+			yol={[{ ad: 'Ana sayfa', href: '/' }, { ad: 'Yeni şifre' }]}
+			baslik="Yeni şifre"
+		>
+			<p>Hesabın için yeni şifreni yaz, sonra uygulamaya dönüp giriş yap.</p>
+		</KartBasi>
+
+		<div class="govde" id="govde" data-url={SUPABASE_URL} data-anahtar={SUPABASE_PUBLISHABLE_KEY}>
+			<p id="mesaj" class="mesaj" role="status">Bağlantı kontrol ediliyor…</p>
+			<noscript><p class="mesaj">Şifreni değiştirmek için tarayıcında JavaScript açık olmalı.</p></noscript>
+
+			<form id="form" hidden novalidate>
+				<label for="sifre">Yeni şifre</label>
+				<input id="sifre" type="password" autocomplete="new-password" minlength="8" required />
+				<label for="tekrar">Yeni şifre (tekrar)</label>
+				<input id="tekrar" type="password" autocomplete="new-password" minlength="8" required />
+				<button class="dugme dugme--dolu" type="submit">Şifreyi kaydet</button>
+			</form>
+
+			<p class="yardim">Sorun yaşarsan <a href={`mailto:${DESTEK_EPOSTA}`}>{DESTEK_EPOSTA}</a> adresine yaz.</p>
+		</div>
+	</div>
+</BaseLayout>
+
+<script>
+	const govde = document.getElementById('govde')!;
+	const mesaj = document.getElementById('mesaj')!;
+	const form = document.getElementById('form') as HTMLFormElement;
+	const sifre = document.getElementById('sifre') as HTMLInputElement;
+	const tekrar = document.getElementById('tekrar') as HTMLInputElement;
+	const dugme = form.querySelector('button')!;
+	const { url, anahtar } = govde.dataset;
+
+	const p = new URLSearchParams(location.hash.slice(1));
+	const belirtec = p.get('type') === 'recovery' ? p.get('access_token') : null;
+	const hata = p.get('error') || p.get('error_code');
+	// Belirteç adres çubuğunda ve geçmişte kalmasın.
+	if (location.hash) history.replaceState(null, '', location.pathname);
+
+	const yaz = (metin: string, tur?: 'hata' | 'tamam') => {
+		mesaj.textContent = metin;
+		mesaj.dataset.tur = tur ?? '';
+		mesaj.hidden = !metin;
+	};
+	const SURESI_DOLDU = 'Bu bağlantının süresi dolmuş ya da daha önce kullanılmış. Uygulamadaki “Şifremi unuttum” ile yeni bir e-posta iste.';
+
+	if (belirtec) {
+		yaz('');
+		form.hidden = false;
+	} else if (hata) {
+		yaz(SURESI_DOLDU, 'hata');
+	} else {
+		yaz('Bu sayfa e-postadaki şifre sıfırlama bağlantısıyla açılır. Uygulamada “Şifremi unuttum” ile e-posta iste.');
+	}
+
+	const istek = (yol: string, method: string, govdeVerisi?: object) =>
+		fetch(url + yol, {
+			method,
+			headers: { apikey: anahtar!, Authorization: `Bearer ${belirtec}`, 'Content-Type': 'application/json' },
+			body: govdeVerisi && JSON.stringify(govdeVerisi),
+		});
+
+	form.addEventListener('submit', async (e) => {
+		e.preventDefault();
+		if (sifre.value.length < 8) return yaz('Şifre en az 8 karakter olmalı.', 'hata');
+		if (sifre.value !== tekrar.value) return yaz('Şifreler aynı değil.', 'hata');
+
+		dugme.disabled = true;
+		yaz('Kaydediliyor…');
+		try {
+			const yanit = await istek('/auth/v1/user', 'PUT', { password: sifre.value });
+			if (yanit.ok) {
+				// Bu geçici oturumu kapat; kapatılamazsa da şifre değişmiştir.
+				await istek('/auth/v1/logout?scope=local', 'POST').catch(() => {});
+				form.hidden = true;
+				form.reset();
+				return yaz('Şifren değiştirildi. Uygulamaya dönüp yeni şifrenle giriş yapabilirsin.', 'tamam');
+			}
+			const kod = (await yanit.json().catch(() => ({}))).error_code;
+			if (kod === 'same_password') yaz('Yeni şifre eskisinden farklı olmalı.', 'hata');
+			else if (kod === 'weak_password') yaz('Şifre çok zayıf. Daha güçlü bir şifre seç.', 'hata');
+			else if (yanit.status === 401 || yanit.status === 403) {
+				form.hidden = true;
+				yaz(SURESI_DOLDU, 'hata');
+			} else yaz('Şifre kaydedilemedi. Biraz sonra tekrar dene.', 'hata');
+		} catch {
+			yaz('Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.', 'hata');
+		}
+		dugme.disabled = false;
+	});
+</script>
+
+<style>
+	.govde { border-top: 2px solid var(--murekkep); padding: 1.5rem var(--ic) 2.5rem; display: grid; gap: 1rem; max-width: 30rem; }
+	.mesaj { line-height: 1.6; }
+	.mesaj[data-tur='hata'] { color: var(--yanlis); font-weight: 600; }
+	.mesaj[data-tur='tamam'] { color: var(--dogru); font-weight: 600; }
+	form { display: grid; gap: 0.5rem; }
+	form[hidden] { display: none; }
+	label { font: 600 0.8rem/1.2 var(--f-baslik); letter-spacing: 0.1em; text-transform: uppercase; color: var(--murekkep-2); margin-top: 0.5rem; }
+	input {
+		width: 100%; min-height: 3rem; padding: 0 0.75rem;
+		font: 400 1rem var(--f-govde); color: var(--murekkep); background: #fff; border: 2px solid var(--murekkep);
+	}
+	button { margin-top: 1rem; }
+	button:disabled { opacity: 0.6; cursor: default; }
+	.yardim { font-size: 0.9rem; color: var(--murekkep-2); }
+	.yardim a { color: var(--damga); overflow-wrap: anywhere; }
+</style>
