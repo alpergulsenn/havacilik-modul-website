@@ -2,7 +2,7 @@
 
 > **Bu dosya projenin tek kaynağıdır.** Her oturumda önce bu dosya ve `changelog.md` okunur, bütün proje okunmaz.
 > Görev bitince: durum işareti güncellenir, `changelog.md`'ye bir satır eklenir. Alper de düzenleyebilir.
-> Son güncelleme: 13 Aralık 2026 (kullanım koşulları, şifre sıfırlama ve e-posta onayı sayfaları eklendi; e-posta bağlantılarının canlı testi bekliyor)
+> Son güncelleme: 14 Aralık 2026 (e-posta bağlantıları canlıda test edildi; kalan site işleri listelendi: bölüm 8)
 
 **Durum işaretleri:** `[ ]` yapılmadı · `[~]` devam ediyor · `[x]` bitti · `[?]` karar/onay bekliyor · `[-]` iptal/ertelendi
 
@@ -160,3 +160,16 @@
 - **Açık:** M9 ve M10 konu listeleri talimattaki başlıklara göre; uygulamanın konu kodlarıyla eşleşmiyor. Uygulama da güncellenecekse Excel güncellenip tablolar silinir. Talimatın Modül 2 tablosunda 2.4 Optik satırı yok (toplam 52 için 5 soru); sitede duruyor.
 - **Claude, istenirse:** modül başına önizleme görseli (4.7), DESIGN.md.
 - App Store düğmesi şimdilik `/#uygulama`'ya gidiyor (App ID yok). Karar: seçicide "Test hazır" etiketi yok; sorular dört şıklı, şık sayısından bahsedilmiyor; form servisi sonraya.
+
+## 8. Güncel durum ve kalan site işleri (14 Aralık 2026)
+
+**Yapıldı (tekrar açılmaz):**
+- [x] Kullanım koşulları (`/kosullar/`), güncellenmiş gizlilik, şifre sıfırlama (`/sifre-sifirla/`) ve e-posta onayı (`/eposta-onaylandi/`) sayfaları yayında.
+- [x] Uygulamanın kayıt onayı ve şifre sıfırlama e-postaları bu sayfalara geliyor; canlıda test edildi.
+
+**Kalan (yayın günü):**
+- [ ] App Store bağlantısı, uygulama kimliği ve akıllı banner (5.5, 6.3).
+- [ ] `NOINDEX=false`, Search Console, site haritası (6.4).
+- [ ] Telefonda son kontrol (6.1) ve hız ölçümü (5.6).
+- [ ] Instagram ve LinkedIn'e site linki (6.5, Alper).
+- [ ] Deneme sorularının durumu (2.3, 2.4) yayından önce kontrol edilecek.

@@ -2,6 +2,9 @@
 
 Her iş bittiğinde en üste bir satır eklenir. Biçim: `- [görev no] Ne yapıldı (kim)`. Kararlar da buraya yazılır.
 
+## 14 Aralık 2026
+- [6] `project_status.md` güncellendi: e-posta bağlantıları canlıda test edildi, kalan site işleri bölüm 8'de (Alper, Claude).
+
 ## 13 Aralık 2026
 - [4.6] Yeni sayfalar: `/kosullar/` (uygulamadaki metinle aynı), `/sifre-sifirla/` ve `/eposta-onaylandi/` (e-postadaki bağlantılar için, aramaya kapalı). Gizlilik sayfasına uygulamanın topladığı diğer bilgiler ve Resend eklendi; "8000+ soru" 7500+ oldu (yayındaki sayı 7557). Şifre sayfasında yalnızca herkese açık Supabase anahtarı var; gizli anahtar depoya girmez. Canlıda uçtan uca test edilmedi (Alper, Claude).
 
