@@ -2,7 +2,7 @@
 
 > **Bu dosya projenin tek kaynağıdır.** Her oturumda önce bu dosya ve `changelog.md` okunur, bütün proje okunmaz.
 > Görev bitince: durum işareti güncellenir, `changelog.md`'ye bir satır eklenir. Alper de düzenleyebilir.
-> Son güncelleme: 14 Aralık 2026 (e-posta bağlantıları canlıda test edildi; kalan site işleri listelendi: bölüm 8)
+> Son güncelleme: 19 Aralık 2026 (uygulama incelemeye gönderildi; yayın günü değişiklikleri `yayin-gunu-hazirlik` dalında hazır, main'e birleşmedi: bölüm 8)
 
 **Durum işaretleri:** `[ ]` yapılmadı · `[~]` devam ediyor · `[x]` bitti · `[?]` karar/onay bekliyor · `[-]` iptal/ertelendi
 
@@ -173,3 +173,31 @@
 - [ ] Telefonda son kontrol (6.1) ve hız ölçümü (5.6).
 - [ ] Instagram ve LinkedIn'e site linki (6.5, Alper).
 - [ ] Deneme sorularının durumu (2.3, 2.4) yayından önce kontrol edilecek.
+
+## 9. Yayın günü hazırlığı (19 Aralık 2026)
+
+**Durum:** Uygulama 19 Aralık'ta App Store incelemesine gönderildi (onay bekleniyor, yayın elle). Gizlilik (`/gizlilik/`, sınav takvimi cümlesi, 19 Aralık tarihi) ve destek (`/destek/`) sayfaları canlıda, 200 dönüyor. Bunlar App Store Connect'e girilen adresler.
+
+**Hazır, canlıda DEĞİL:** `yayin-gunu-hazirlik` dalı (main'e birleşmedi, push edilmedi). İki dosya, 3 satır:
+- `src/layouts/BaseLayout.astro`: `NOINDEX = false`. `/sifre-sifirla/` ve `/eposta-onaylandi/` (`sade`) ve 404 yine noindex kalır.
+- `src/site.ts`: `APP_ID = '6847236297'`. Bu, tüm "App Store'dan indir" düğmelerini (`IndirDugmesi`, 3 yerde) `https://apps.apple.com/app/id6847236297` adresine çevirir ve `apple-itunes-app` akıllı banner'ını ekler. (Önceki taslakta `/tr/` vardı, istenen adres için kaldırıldı.)
+- Derleme geçti (30 sayfa).
+
+**Yayın günü adımları (sırayla):**
+1. [ ] Onay e-postası gelince ve uygulama App Store'da arama/adresle açılınca Alper söyler.
+2. [ ] Dalı main'e birleştir ve push et (Alper onayıyla). `deploy.yml` otomatik yayınlar.
+3. [ ] Canlıda kontrol: ana sayfada `<meta name="robots">` yok, düğmeler App Store'a gidiyor, akıllı banner, `/sifre-sifirla/` hâlâ noindex.
+
+**Search Console kontrol listesi (yapılacaklar, yalnızca liste):**
+- [ ] search.google.com/search-console'da mülk ekle: "Alan adı" türü (havacilikmodul.com) ya da URL öneki https://havacilikmodul.com/
+- [ ] Sahipliği doğrula (alan adı mülkü: turkticaret.net DNS'ine TXT kaydı; MX ve e-posta kayıtlarına dokunulmaz)
+- [ ] Sitemap gönder: `https://havacilikmodul.com/sitemap.xml` (şu an 27 adres)
+- [ ] Ana sayfa ve `/gizlilik/` için URL Denetimi → "Dizine eklenmesini iste"
+- [ ] Birkaç gün sonra: Sayfalar raporunda "noindex" ya da "Taranamadı" hatası var mı
+- [ ] Core Web Vitals ve Mobil kullanılabilirlik raporlarını kontrol et
+- [ ] Bing Webmaster Tools'a mülkü ekle (isteğe bağlı; Search Console'dan içe aktarılabilir)
+- [ ] Zaten açık olan: robots.txt `Allow: /` ve sitemap bağlantısı doğru
+- [ ] Yayından sonra: Instagram bio ve LinkedIn'e site linki (6.5, Alper), hız ölçümü (5.6)
+
+**Not:** Eski durum notu "bütün testler hazır olunca NOINDEX=false" diyordu (7 Aralık, Alper kararı); soru durumu (2.3, 2.4) yayın öncesi yine kontrol edilmeli. `MobileApplication` yapılandırılmış verisi (5.3) kodda bulunmadı; `downloadUrl` eklenecekse bu da yayın günü işi.
+

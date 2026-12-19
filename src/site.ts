@@ -2,8 +2,8 @@
 
 // App Store bilgileri uygulama yayına girince doldurulur (görev 6.x).
 // APP_ID dolunca akıllı banner (apple-itunes-app) kendiliğinden eklenir.
-export const APP_ID: string | null = null;
-export const APP_STORE_URL: string | null = APP_ID ? `https://apps.apple.com/tr/app/id${APP_ID}` : null;
+export const APP_ID: string | null = '6847236297';
+export const APP_STORE_URL: string | null = APP_ID ? `https://apps.apple.com/app/id${APP_ID}` : null;
 
 export const DESTEK_EPOSTA = 'destek@havacilikmodul.com';
 export const INSTAGRAM_URL = 'https://www.instagram.com/havacilikmodul/';

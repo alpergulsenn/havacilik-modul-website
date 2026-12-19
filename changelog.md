@@ -3,6 +3,7 @@
 Her iş bittiğinde en üste bir satır eklenir. Biçim: `- [görev no] Ne yapıldı (kim)`. Kararlar da buraya yazılır.
 
 ## 19 Aralık 2026
+- [6.3, 6.4] Yayın günü hazırlığı `yayin-gunu-hazirlik` dalında (main'e birleşmedi, canlıda değil): `NOINDEX=false`, `APP_ID=6847236297` (düğmeler https://apps.apple.com/app/id6847236297, akıllı banner). Derleme geçti. Canlıda `/gizlilik/` (yeni cümle ve 19 Aralık tarihi) ve `/destek/` 200 ve güncel; b15e2d5 zaten yayındaydı. Search Console kontrol listesi `project_status.md` bölüm 9'da (Claude).
 - [gizlilik] Gizlilik sayfasına sınav takvimi hatırlatmalarının yerel olduğu cümlesi eklendi, güncelleme tarihi 19 Aralık (Claude).
 
 ## 14 Aralık 2026
