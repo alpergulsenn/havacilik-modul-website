@@ -2,6 +2,9 @@
 
 Her iş bittiğinde en üste bir satır eklenir. Biçim: `- [görev no] Ne yapıldı (kim)`. Kararlar da buraya yazılır.
 
+## 19 Aralık 2026
+- [gizlilik] Gizlilik sayfasına sınav takvimi hatırlatmalarının yerel olduğu cümlesi eklendi, güncelleme tarihi 19 Aralık (Claude).
+
 ## 14 Aralık 2026
 - [6] `project_status.md` güncellendi: e-posta bağlantıları canlıda test edildi, kalan site işleri bölüm 8'de (Alper, Claude).
 
