@@ -1,0 +1,136 @@
+{
+ "modul": "1",
+ "parca": 1,
+ "sorular": [
+  {
+   "id": "m1p1-01",
+   "soru": "0.5 ile 0.03 ondalık sayılarının çarpım sonucu kaçtır?",
+   "siklar": [
+    "0.015",
+    "0.15",
+    "0.0015",
+    "1.5"
+   ],
+   "dogru": 0,
+   "aciklama": "Önce noktalar yok sayılıp 5 x 3 = 15 bulunur. Toplam 3 ondalık basamak olduğu için nokta 3 basamak sola kaydırılarak 0.015 elde edilir.",
+   "konu": "Aritmetik"
+  },
+  {
+   "id": "m1p1-02",
+   "soru": "Bir cebirsel ifadede değişkenle çarpılan sayıya ne ad verilir?",
+   "siklar": [
+    "Sabit",
+    "İşlemci",
+    "Terim",
+    "Katsayı"
+   ],
+   "dogru": 3,
+   "aciklama": "Cebirsel bir ifadede bir değişkenle çarpım halinde olan sayıya katsayı (coefficient) denir.",
+   "konu": "Basit Cebirsel İfadeler"
+  },
+  {
+   "id": "m1p1-03",
+   "soru": "y = axᵇ kuvvet fonksiyonunda a = 5 ve b = 3 olarak belirlenmiştir. x = 2 iken y değeri kaç hesaplanır?",
+   "siklar": [
+    "40",
+    "240",
+    "1000",
+    "30"
+   ],
+   "dogru": 0,
+   "aciklama": "x = 2 iken y = 5 * (2³) = 5 * 8 = 40 bulunur.",
+   "konu": "Grafiksel Gösterim"
+  },
+  {
+   "id": "m1p1-04",
+   "soru": "İki a ve b sayısı için hesaplamalarda doğruluk kontrolü olarak kullanılan a x b çarpımı neye eşittir?",
+   "siklar": [
+    "(EBOB)² x EKOK",
+    "EKOK / EBOB",
+    "EBOB x EKOK",
+    "EBOB + EKOK"
+   ],
+   "dogru": 2,
+   "aciklama": "Her a ve b sayısı için sayıların çarpımı, en büyük ortak bölenleri ile en küçük ortak katlarının çarpımına eşittir (a x b = EBOB x EKOK).",
+   "konu": "Aritmetik"
+  },
+  {
+   "id": "m1p1-05",
+   "soru": "Bir cebirsel ifadeyi en büyük ortak çarpan ve parantez biçiminde yazma işlemine ne ad verilir?",
+   "siklar": [
+    "Çarpanlara ayırma",
+    "Sadeleştirme",
+    "Yerine koyma",
+    "EKOK bulma"
+   ],
+   "dogru": 0,
+   "aciklama": "İfadeyi en büyük ortak çarpanını parantez dışına alarak yazma işlemine çarpanlara ayırma denir.",
+   "konu": "Basit Cebirsel İfadeler"
+  },
+  {
+   "id": "m1p1-06",
+   "soru": "y = mx + c doğrusal denkleminde eğim m = 4 ve y eksenini kestiği nokta c = -5 ise x = 3 için y değeri kaçtır?",
+   "siklar": [
+    "7",
+    "2",
+    "-7",
+    "17"
+   ],
+   "dogru": 0,
+   "aciklama": "Doğrusal denklemde x = 3 yerleştirilirse y = 4*(3) + (-5) = 12 - 5 = 7 bulunur.",
+   "konu": "Grafiksel Gösterim"
+  },
+  {
+   "id": "m1p1-07",
+   "soru": "16, 12 ve 8 paydalarına sahip kesirleri toplayabilmek için kullanılması gereken en küçük ortak kat (EKOK) değeri kaçtır?",
+   "siklar": [
+    "1536",
+    "24",
+    "96",
+    "48"
+   ],
+   "dogru": 3,
+   "aciklama": "16, 12 ve 8 sayılarının en küçük ortak katı 48'dir. Kesirler 48 paydasında genişletilerek toplanır.",
+   "konu": "Aritmetik"
+  },
+  {
+   "id": "m1p1-08",
+   "soru": "Cebirsel ifadelerde değişkenleri ve bu değişkenlerin üsleri aynı olan terimlere ne ad verilir?",
+   "siklar": [
+    "Ortak çarpanlar",
+    "Karmaşık terimler",
+    "Benzer terimler",
+    "Sabit terimler"
+   ],
+   "dogru": 2,
+   "aciklama": "Değişkenleri ve üsleri birebir aynı olan terimler benzer terimlerdir; bu terimlerin yalnızca katsayıları farklı olabilir.",
+   "konu": "Basit Cebirsel İfadeler"
+  },
+  {
+   "id": "m1p1-09",
+   "soru": "Polinom fonksiyonlarda x değişkeninin en yüksek kuvvetine ne ad verilir?",
+   "siklar": [
+    "Asimptot",
+    "Eğim",
+    "Genlik",
+    "Derece"
+   ],
+   "dogru": 3,
+   "aciklama": "Polinom tanımına göre x'in en yüksek kuvveti o polinomun derecesini gösterir.",
+   "konu": "Grafiksel Gösterim"
+  },
+  {
+   "id": "m1p1-10",
+   "soru": "60 sayısının asal çarpanlarının çarpımı biçimindeki ifadesi aşağıdakilerden hangisidir?",
+   "siklar": [
+    "2 x 2 x 3 x 5",
+    "4 x 3 x 5",
+    "2 x 3 x 10",
+    "2 x 5 x 6"
+   ],
+   "dogru": 0,
+   "aciklama": "60 = 4 x 15; 4 = 2 x 2 ve 15 = 3 x 5 olduğundan 60 = 2 x 2 x 3 x 5 şeklinde yalnızca asal çarpanlarla ifade edilir.",
+   "konu": "Aritmetik"
+  }
+ ]
+}

@@ -1,0 +1,136 @@
+{
+ "modul": "7",
+ "parca": 1,
+ "sorular": [
+  {
+   "id": "m7p1-01",
+   "soru": "Class D (sınıf D) yangınlarında kullanılacak en iyi söndürücü türü hangisidir?",
+   "siklar": [
+    "Su",
+    "Carbon dioxide (CO₂) (karbondioksit)",
+    "Halojenli hidrokarbon",
+    "Kuru toz"
+   ],
+   "dogru": 3,
+   "aciklama": "Kuru toz Class D yangınlarında kullanılacak en iyi türdür; su ve CO₂ asla Class D yangınlarında kullanılmaz.",
+   "konu": "Emniyet önlemleri – hava aracı ve atölye"
+  },
+  {
+   "id": "m7p1-02",
+   "soru": "Uçağın service (hizmet) verebilirliğini %100'ün altına düşüren her olay veya duruma ne ad verilir?",
+   "siklar": [
+    "Fault (arıza)",
+    "Error (hata)",
+    "Abnormality (anormallik)",
+    "Defect (kusur)"
+   ],
+   "dogru": 3,
+   "aciklama": "Defect (kusur), uçağın service (hizmet) verebilirliğini %100'ün altına düşüren her olay veya durumdur; fault (arıza) ise bir sistemin beklenen işlevini yapmamasıdır.",
+   "konu": "(a) Kusur türleri ve görsel muayene teknikleri"
+  },
+  {
+   "id": "m7p1-03",
+   "soru": "Magnetic particle flaw detection (manyetik parçacık kusur tespiti) uygulamasında en yaygın kullanılan manyetik parçacık tozu rengi hangisidir?",
+   "siklar": [
+    "Kırmızı",
+    "Gri",
+    "Siyah",
+    "Sarı"
+   ],
+   "dogru": 2,
+   "aciklama": "Siyah toz MPFD'de en yaygın renktir; tozun rengi muayene yüzeyiyle en iyi kontrastı verecek şekilde seçilir ve kırmızı, gri, sarı veya siyah olabilir.",
+   "konu": "(c) Tahribatsız muayene teknikleri"
+  },
+  {
+   "id": "m7p1-04",
+   "soru": "Büyük component'lerin (bileşenlerin) söküm ve yeniden montaj prosedürü hangi el kitabına göre yürütülür?",
+   "siklar": [
+    "SRM (Structural Repair Manual)",
+    "AMM (Aircraft Maintenance Manual)",
+    "IPB (Illustrated Parts Breakdown)",
+    "CMM (Component Maintenance Manual)"
+   ],
+   "dogru": 3,
+   "aciklama": "CMM tüm söküm işlemlerini, bakım sırasında nelere bakılacağını ve yeniden re-assembly (yeniden montaj) yöntemini verir.",
+   "konu": "(d) Sökme ve yeniden montaj teknikleri"
+  },
+  {
+   "id": "m7p1-05",
+   "soru": "EGT (egzoz gazı sıcaklığı) sensörünün elektriksel muayenesinde pin bağlantıları kontrol edilirken hangi araç kullanılır?",
+   "siklar": [
+    "Lazer ölçüm cihazı",
+    "Oscilloscope (osiloskop)",
+    "Multimeter (multimetre)",
+    "Torque wrench (tork anahtarı)"
+   ],
+   "dogru": 2,
+   "aciklama": "Pin bağlantılarının kontrolünde multimeter (multimetre) kullanılır; torque wrench (tork anahtarı) mekanik, oscilloscope (osiloskop) dalga formu ölçümü için kullanılır.",
+   "konu": "(e) Arıza giderme teknikleri"
+  },
+  {
+   "id": "m7p1-06",
+   "soru": "HIRF bakımında ilk ve genellikle en önemli adım nedir?",
+   "siklar": [
+    "Düşük frekanslı loop impedance (döngü empedansı) testi",
+    "Miliohmmetre ölçümü",
+    "NDT (tahribatsız muayene) taraması",
+    "Visual inspection (görsel muayene)"
+   ],
+   "dogru": 3,
+   "aciklama": "Visual inspection HIRF bakımında ilk ve genellikle en önemli adımdır; boyanın üzerine sıçrama veya yanlış connector montajı gibi hatalar bu aşamada bulunur.",
+   "konu": "(a) Yıldırım çarpması ve HIRF maruziyeti sonrası muayeneler"
+  },
+  {
+   "id": "m7p1-07",
+   "soru": "Küçük modifikasyon onaylandıktan sonra CAA'nın kuruluşa gönderdiği uygulama izni formu hangisidir?",
+   "siklar": [
+    "JAA Form 1",
+    "C of A (Uçuşa Elverişlilik Sertifikası)",
+    "AD261",
+    "AD282"
+   ],
+   "dogru": 2,
+   "aciklama": "Küçük modifikasyonda CAA, onay sonrası uygulama izni için AD261 formunu gönderir. AD282 büyük modifikasyon başvuru formudur.",
+   "konu": "Bakım Prosedürleri"
+  },
+  {
+   "id": "m7p1-08",
+   "soru": "Bakım ortamında iletişimin merkezini oluşturan unsurlar hangileridir?",
+   "siklar": [
+    "Sözlü talimatlar ve telefon görüşmeleri",
+    "Güvenlik etiketleri ve fiziksel işaretler",
+    "Logbook (kayıt defteri) ve maintenance manual (bakım el kitabı)",
+    "Beden dili ve jestler"
+   ],
+   "dogru": 2,
+   "aciklama": "Bakım ortamında iletişim yalnızca sözle olmaz; logbook (kayıt defteri) ve maintenance manual (bakım el kitabı) iletişimin merkezini oluşturur.",
+   "konu": "Dokümantasyon ve İletişim"
+  },
+  {
+   "id": "m7p1-09",
+   "soru": "Alet kontrol sistemi kullanımdaki aletlerin yüzde kaç kontrolüne izin vermelidir?",
+   "siklar": [
+    "%100",
+    "%90",
+    "%95",
+    "%99"
+   ],
+   "dogru": 0,
+   "aciklama": "Hangi sistem kullanılırsa kullanılsın, kullanımdaki aletlerin %100 kontrolüne izin vermelidir; bu, uçuş emniyeti (flight safety) için hayati bir gerekliliktir.",
+   "konu": "Atölye Uygulamaları"
+  },
+  {
+   "id": "m7p1-10",
+   "soru": "Allen key (alyan anahtarı) kesit şekli nedir?",
+   "siklar": [
+    "Dörtgen",
+    "Altıgen",
+    "Yuvarlak",
+    "Sekizgen"
+   ],
+   "dogru": 1,
+   "aciklama": "Allen key (alyan anahtarı) altıgen kesitli çelik çubuktan yapılır; kaldıraç sağlamak için 90° bükülür.",
+   "konu": "Aletler / Takımlar"
+  }
+ ]
+}

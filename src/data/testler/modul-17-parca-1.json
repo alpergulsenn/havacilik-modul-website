@@ -1,0 +1,136 @@
+{
+ "modul": "17",
+ "parca": 1,
+ "sorular": [
+  {
+   "id": "m17-01",
+   "soru": "Bir propeller kesitinin bir devirde forward doğru hareket ettiği mesafe hangi terimle ifade edilir?",
+   "siklar": [
+    "Pitch distribution",
+    "Blade station",
+    "Blade angle",
+    "Blade pitch"
+   ],
+   "dogru": 3,
+   "aciklama": "Blade pitch, bir propeller kesitinin bir devirde forward doğru hareket ettiği mesafedir; blade station ise hub merkezinden belirli bir mesafede bulunan referans position'dur.",
+   "konu": "Pervanelerin Temelleri"
+  },
+  {
+   "id": "m17-02",
+   "soru": "Alüminyum alaşım pervanelerde en yaygın yüzey işlemi hangisidir?",
+   "siklar": [
+    "Nikel kaplama",
+    "Galvanizleme",
+    "Kimyasal dağlama",
+    "Anodizing"
+   ],
+   "dogru": 3,
+   "aciklama": "Alüminyum alaşım propeller'larda (pervanelerde) korozyona karşı en yaygın yüzey işlemi anodizing işlemidir.",
+   "konu": "Pervane Yapısı"
+  },
+  {
+   "id": "m17-03",
+   "soru": "Propeller governor motor crankshaft'ına (krank mili) nasıl bağlanmıştır?",
+   "siklar": [
+    "Kayış ile",
+    "Dişli ile",
+    "Hidrolik bağlantı ile",
+    "Mekanik tahrik mili ile"
+   ],
+   "dogru": 1,
+   "aciklama": "Governor, motor crankshaft'ına (krank mili) dişli ile bağlanmıştır ve hidrolik propeller pitch değiştirme mekanizmasını kontrol eder.",
+   "konu": "Pervane Hatve (Pitch) Kontrolü"
+  },
+  {
+   "id": "m17-04",
+   "soru": "Synchrophasing hangi amaçla uygulanır?",
+   "siklar": [
+    "Gürültü seviyelerini düşürmek",
+    "Pervane verimini artırmak",
+    "Titreşimi sıfırlamak",
+    "Yakıt tüketimini azaltmak"
+   ],
+   "dogru": 0,
+   "aciklama": "Gürültü seviyelerini düşürmek için bitişik pervane uçlarının belirli bir açı ile ayrılması sağlanır; bu gelişmiş teknik synchrophasing olarak adlandırılır.",
+   "konu": "Pervane Senkronizasyonu"
+  },
+  {
+   "id": "m17-05",
+   "soru": "Brush (fırça) yuvası temizliğinde kesinlikle kullanılmaması gereken madde hangisidir?",
+   "siklar": [
+    "Su",
+    "Solvent",
+    "Kuru bez",
+    "Küçük kıl fırça"
+   ],
+   "dogru": 1,
+   "aciklama": "Fırça yuvası kuru bezle veya küçük kıl fırçayla temizlenmeli, kesinlikle solvent kullanılmamalıdır.",
+   "konu": "Pervane Buzdan Koruma"
+  },
+  {
+   "id": "m17-06",
+   "soru": "Blade (pala) uçlarında yüzeysel hasar sınırlamalarını aşan durumlarda maksimum cropping (kırpma) miktarı nedir?",
+   "siklar": [
+    "35 mm (1,5\")",
+    "15 mm (0,5\")",
+    "50 mm (2\")",
+    "25 mm (1\")"
+   ],
+   "dogru": 3,
+   "aciklama": "Uç hasarı yüzeysel sınırları aştığında en fazla 25 mm (1\") cropping yapılabilir; kırpılan blade ile birlikte diğer blade'lar da aynı miktarda kırpılmalıdır.",
+   "konu": "Pervane Bakımı"
+  },
+  {
+   "id": "m17-07",
+   "soru": "Propeller takvim limitinin başlangıç noktası hangi tarihtir?",
+   "siklar": [
+    "Motora ilk montaj tarihi",
+    "Depolamaya başlanma tarihi",
+    "İmalat tarihi",
+    "Revizyon tarihi"
+   ],
+   "dogru": 0,
+   "aciklama": "Takvim limiti propeller motora ilk kez monte edildiği tarihten itibaren işlemeye başlar; imalat veya revizyon tarihi bu hesaplamada esas alınmaz.",
+   "konu": "Pervane Depolama ve Koruma"
+  },
+  {
+   "id": "m17-08",
+   "soru": "Uçak hareket halindeyken ve propeller dönerken blade ucunun izlediği yolun biçimi nedir?",
+   "siklar": [
+    "Sikloid",
+    "Helix",
+    "Spiral",
+    "Elips"
+   ],
+   "dogru": 1,
+   "aciklama": "Blade ucu hem dönme hem de öteleme hareketi yaptığından izlediği yol bir helix oluşturur ve tip speed bu iki hızın toplamıdır.",
+   "konu": "Pervanelerin Temelleri"
+  },
+  {
+   "id": "m17-09",
+   "soru": "Orta ve küçük uçaklarda en yaygın kullanılan propeller (pervane) türü hangisidir?",
+   "siklar": [
+    "Composite propeller (kompozit pervane)",
+    "Wood propeller (ahşap pervane)",
+    "Metal propeller (metal pervane)",
+    "Wood core propeller (ahşap çekirdekli pervane)"
+   ],
+   "dogru": 2,
+   "aciklama": "Aluminum alloy veya çelikten imal edilen metal propeller'lar, orta ve küçük uçaklarda en yaygın kullanılan türdür.",
+   "konu": "Pervane Yapısı"
+  },
+  {
+   "id": "m17-10",
+   "soru": "Pilot valf konumu pervanede neyi belirler?",
+   "siklar": [
+    "Yağ akış miktarını",
+    "Yağ basıncı değerini",
+    "Yağ sıcaklığını",
+    "Yağ akış yönünü"
+   ],
+   "dogru": 3,
+   "aciklama": "Pilot valve (pilot valf) konumu, yağ akış yönünü belirler; yağın propeller'dan geri akışına izin verir veya yağ akışı olmayan nötr bir pozisyonda kalır.",
+   "konu": "Pervane Hatve (Pitch) Kontrolü"
+  }
+ ]
+}

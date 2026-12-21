@@ -1,0 +1,136 @@
+{
+ "modul": "13",
+ "parca": 3,
+ "sorular": [
+  {
+   "id": "m13p3-01",
+   "soru": "Kabin yerleşiminde hiçbir çıkış veya acil kaçış yoluna ne yapılamaz?",
+   "siklar": [
+    "Kilitleyemez",
+    "Kapatılamaz",
+    "Engellenemez",
+    "Değiştirilemez"
+   ],
+   "dogru": 2,
+   "aciklama": "Kabin düzeninde hiçbir çıkış veya acil kaçış yolu engellenemez; bu, CS-25'in temel güvenlik şartlarından biridir.",
+   "konu": "Ekipman ve teçhizat (ATA 25)"
+  },
+  {
+   "id": "m13p3-02",
+   "soru": "Navigasyon veritabanı güncellemelerinin standart sıklığı nedir?",
+   "siklar": [
+    "60 günde bir",
+    "7 günde bir",
+    "28 günde bir",
+    "90 günde bir"
+   ],
+   "dogru": 2,
+   "aciklama": "Navigasyon veritabanı güncellemelerinin standart sıklığı 28 günde birdir.",
+   "konu": "Yerleşik Bakım Sistemleri (ATA 45)"
+  },
+  {
+   "id": "m13p3-03",
+   "soru": "Oksijen hatlarının tanımlama bandı üzerinde ne yazar ve bant hangi renktedir?",
+   "siklar": [
+    "OXYGEN, mavi",
+    "HYDRAULIC FLUID, sarı",
+    "FUEL, kırmızı",
+    "BREATHING OXYGEN, yeşil"
+   ],
+   "dogru": 3,
+   "aciklama": "Takılı borlar, uçlarına ve belirli aralıklara uygulanan renk kodlu bantla tanımlanır. Bant, üzerinde \"BREATHING OXYGEN\" yazılı yeşil banttan ve beyaz zemin kenar şeridi üzerine basılı siyah dikdörtgen sembolden oluşur.",
+   "konu": "Oksijen (ATA 35)"
+  },
+  {
+   "id": "m13p3-04",
+   "soru": "Geleneksel 2x5 tuning scheme (ayar şeması) uygulamasında, her bilgi step (basamağı) için kullanılan topraklanmış (grounded) kablo sayısı kaçtır?",
+   "siklar": [
+    "İki",
+    "Üç",
+    "Dört",
+    "Beş"
+   ],
+   "dogru": 0,
+   "aciklama": "2x5 şemasında her bilgi basamağı için 2 topraklanmış ve 3 topraklanmamış olmak üzere toplam 5 kablo kullanılır. Soru yalnızca topraklanmış kablo sayısını sorduğu için cevap ikidir.",
+   "konu": "(a) Genel sistem tanımı ve teorisi"
+  },
+  {
+   "id": "m13p3-05",
+   "soru": "ARINC 629 veri yolunun yönselliği hangisidir?",
+   "siklar": [
+    "Tek yönlü (unidirectional)",
+    "Çift yönlü (bi-directional)",
+    "Yalnızca çekirdek sisteme doğru",
+    "Yarı çift yönlü"
+   ],
+   "dogru": 1,
+   "aciklama": "ARINC 629, aynı veri yolu üzerinden her iki yönde de veri taşıyan çift yönlü bir protokoldür.",
+   "konu": "(b) Tipik sistem yerleşimleri"
+  },
+  {
+   "id": "m13p3-06",
+   "soru": "Yer tabanlı dış iletişim sistemlerinde antenlerin genellikle uçağın hangi bölgesine monte edildiği nedir?",
+   "siklar": [
+    "Gövde üstü (üst yüzey)",
+    "Gövde karnı (alt yüzey)",
+    "Kuyruk bölümü (empennage)",
+    "Kanat kökü (wing root)"
+   ],
+   "dogru": 1,
+   "aciklama": "Yer tabanlı sistemlerde antenler alt yüzeye, genellikle gövde karnına monte edilir. Uydu tabanlı sistemlerde ise gövde üstü veya kuyruk bölümü tercih edilir.",
+   "konu": "Kabin Sistemleri (ATA 44)"
+  },
+  {
+   "id": "m13p3-07",
+   "soru": "Dijital (digital) sistemde bilgi hangi tür belleklerde saklanır?",
+   "siklar": [
+    "CPU ve GPU",
+    "RAM (random access memory) ve Read-only memory (rom)",
+    "Flash ve Optical",
+    "Cache ve Buffer"
+   ],
+   "dogru": 1,
+   "aciklama": "Bilgi, rastgele erişim ve salt okunur bellek türlerinde depolanır. CPU ve GPU işlem birimleridir, bellek değil.",
+   "konu": "Bilgilendirme Sistemleri (ATA 46)"
+  },
+  {
+   "id": "m13p3-08",
+   "soru": "Yolcu koltuklarında genellikle yalnızca hangi tip kemer bulunur?",
+   "siklar": [
+    "Crotch strap'li kemer",
+    "Lap belt",
+    "Beş noktalı harness",
+    "Omuz harness'lı kemer"
+   ],
+   "dogru": 1,
+   "aciklama": "Yolcu koltuklarında genellikle yalnızca lap belt vardır; omuz harness'lı kemerler mürettebat tarafından kullanılır.",
+   "konu": "Ekipman ve teçhizat (ATA 25)"
+  },
+  {
+   "id": "m13p3-09",
+   "soru": "Uçak yazıcılarında kullanılan kağıt, depolama sırasında hangi koşullardan uzak tutulmalıdır?",
+   "siklar": [
+    "Isı kaynakları ve doğrudan güneş ışığı",
+    "Nemli ortamlar ve toz",
+    "Yüksek titreşim ve darbe",
+    "Manyetik alanlar ve statik elektrik"
+   ],
+   "dogru": 0,
+   "aciklama": "Yazıcı kağıdı ısıya duyarlıdır; ısıya maruz kalan kağıt kararır ve yazdırmaya elverişsiz hale gelir, bu nedenle ısı kaynaklarından ve doğrudan güneş ışığından uzak tutulmalıdır.",
+   "konu": "Yerleşik Bakım Sistemleri (ATA 45)"
+  },
+  {
+   "id": "m13p3-10",
+   "soru": "Sıvı oksijenin depolanmasında kullanılan, havası boşaltılmış çift duvarlı yalıtımlı kaba ne ad verilir?",
+   "siklar": [
+    "Pressure vessel",
+    "Thermos cylinder",
+    "Dewar bottle",
+    "Cryostat"
+   ],
+   "dogru": 2,
+   "aciklama": "Dewar bottle, vakumlu çift duvarlı yapısıyla LOX'i çok düşük sıcaklıkta ve basınç altında depolar.",
+   "konu": "Oksijen (ATA 35)"
+  }
+ ]
+}

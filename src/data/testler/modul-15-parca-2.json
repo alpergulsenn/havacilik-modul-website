@@ -1,0 +1,136 @@
+{
+ "modul": "15",
+ "parca": 2,
+ "sorular": [
+  {
+   "id": "m15p2-01",
+   "soru": "Gas turbine engine'de (gaz türbinli motor) momentum thrust'ı (momentum itmesi) veren ifade hangisidir?",
+   "siklar": [
+    "ṁ × (Va − Vj)",
+    "ṁ × Va × Vj",
+    "ṁ × (Vj − Va)",
+    "ṁ × (Vj + Va)"
+   ],
+   "dogru": 2,
+   "aciklama": "Momentum itmesi, havanın giriş hızından (Va) çıkış hızına (Vj) ivmelendirilmesiyle oluşan momentum değişimidir; formül kütle akış hızı (mass flow rate) ile hız farkının çarpımıdır.",
+   "konu": "Motor Performansı"
+  },
+  {
+   "id": "m15p2-02",
+   "soru": "Carbon-ring type (karbon halka tipi) keçede doğrudan şafta bağlı dönen yüzey üzerinde hangi eleman çalışır?",
+   "siklar": [
+    "Karbon halka",
+    "Metalik kıllardan oluşan sabit bölüm",
+    "Parlatılmış sızdırmazlık plakası (seal plate)",
+    "Segmentli halka seti"
+   ],
+   "dogru": 0,
+   "aciklama": "Karbon halkanın doğrudan şafta bağlı dönen yüzey üzerinde çalıştığı carbon-ring type (karbon halka tipi) ve karbon elemanın sabit olduğu, parlatılmış mating yüzeyinin şafta bağlı olduğu carbon-face type (karbon yüz tipi) yaygın konfigürasyonlardır.",
+   "konu": "Yataklar ve Sızdırmazlık Elemanları"
+  },
+  {
+   "id": "m15p2-03",
+   "soru": "Su/metanol injection (su/metanol enjeksiyonu) sisteminde metanolün motora verilmesinin birincil amacı nedir?",
+   "siklar": [
+    "Ana yakıt akış hızını artırmak",
+    "Exhaust (egzoz) gazı sıcaklığını yükseltmek",
+    "Kompresör basınç oranını düşürmek",
+    "Antifreeze (antifriz) görevi görerek suyun donmasını önlemek"
+   ],
+   "dogru": 3,
+   "aciklama": "Metanolün temel amacı yakıt olarak yanmak değil, su tankındaki suyun donmasını önlemektir.",
+   "konu": "Alternatif Türbin Yapıları"
+  },
+  {
+   "id": "m15p2-04",
+   "soru": "Uzun süreli saklama için belirlenen maksimum süre nedir?",
+   "siklar": [
+    "Altı ay",
+    "İki ay",
+    "Bir yıl",
+    "Üç ay"
+   ],
+   "dogru": 0,
+   "aciklama": "Altı aya kadar depolanabilecek türbin motorlarının korunması için uzun süreli saklama prosedürü uygulanır.",
+   "konu": "Motor Depolama ve Koruma"
+  },
+  {
+   "id": "m15p2-05",
+   "soru": "Brake horsepower - BHP (fren beygir gücü) ile shaft horsepower - SHP (şaft beygir gücü) arasındaki sayısal ilişki nedir?",
+   "siklar": [
+    "BHP, SHP'den her zaman büyüktür",
+    "SHP, BHP'nin iki katıdır",
+    "Sayısal olarak eşittir",
+    "BHP, SHP'den %10 küçüktür"
+   ],
+   "dogru": 2,
+   "aciklama": "BHP, şaft beygir gücünü ölçmek için fren dinamometresi kullanılarak elde edilir ve sayısal olarak SHP'ye eşittir.",
+   "konu": "Motor Performansı"
+  },
+  {
+   "id": "m15p2-06",
+   "soru": "Carbon seal'ler hangi malzemelerin kompozit karışımından imal edilir?",
+   "siklar": [
+    "Çelik ve bakır alaşımı",
+    "Seramik ve aluminum oxide (alüminyum oksit)",
+    "Pirinç ve nikel",
+    "Karbon ve grafit"
+   ],
+   "dogru": 3,
+   "aciklama": "Carbon seal (karbon keçe), karbon ve grafit malzemelerin kompozit karışımından imal edilir.",
+   "konu": "Yataklar ve Sızdırmazlık Elemanları"
+  },
+  {
+   "id": "m15p2-07",
+   "soru": "Reheat jet pipe'ta (art yakıcı jet borusu) ani basınç dalgalanmalarının (screech) neden olduğu yıkıcı titreşimleri önlemek için hangi bileşen zorunludur?",
+   "siklar": [
+    "Variable-area final nozzle (değişken alanlı son nozul)",
+    "V şeklinde flame stabilizer (alev dengeleyici)",
+    "Screech liner",
+    "Spray ring (püskürtme halkası)"
+   ],
+   "dogru": 2,
+   "aciklama": "Screech liner, jet borusu içindeki ani basınç dalgalanmalarının yarattığı şiddetli titreşimleri ve termal stresi azaltmak için kullanılır; kullanımı zorunludur.",
+   "konu": "Alternatif Türbin Yapıları"
+  },
+  {
+   "id": "m15p2-08",
+   "soru": "Takılı türbin motorunun yalnızca kapak veya körpe takılmasıyla ek koruma gerektirmemesi için maksimum hizmet dışı süre kaç gündür?",
+   "siklar": [
+    "7 gün",
+    "3 gün",
+    "14 gün",
+    "30 gün"
+   ],
+   "dogru": 0,
+   "aciklama": "7 güne kadar hizmet dışı kalacak installed türbin motorları, kapak veya blank takılması dışında ek protection gerektirmez.",
+   "konu": "Motor Depolama ve Koruma"
+  },
+  {
+   "id": "m15p2-09",
+   "soru": "Total thrust (toplam itme) nasıl tanımlanır?",
+   "siklar": [
+    "Net thrust (net itme) ile statik itmenin çarpımı",
+    "Basınç itmesi ile şaft gücünün farkı",
+    "Momentum itmesi ile basınç itmesinin toplamı",
+    "Momentum itmesi ile şaft gücünün toplamı"
+   ],
+   "dogru": 2,
+   "aciklama": "Toplam itme, momentum itmesi ile basınç itmesinin toplamıdır.",
+   "konu": "Motor Performansı"
+  },
+  {
+   "id": "m15p2-10",
+   "soru": "Ball bearing (bilyalı yatak) ana motor rotorunu desteklerken hangi yükleri aynı anda taşır?",
+   "siklar": [
+    "Yalnızca radial load'lar",
+    "Axial load (eksenel yük) ve radial load (radyal yük)",
+    "Yalnızca thrust load'lar (itme yükü)",
+    "Radial load'lar ve thermal expansion (ısıl genleşme) kuvvetleri"
+   ],
+   "dogru": 1,
+   "aciklama": "Ball bearing'ler, yivli iç ve dış bilezikler içinde çalışarak axial load ve radial load aynı anda taşıyarak ana motor rotorunu desteklemek üzere tasarlanmıştır.",
+   "konu": "Yataklar ve Sızdırmazlık Elemanları"
+  }
+ ]
+}

@@ -1,0 +1,136 @@
+{
+ "modul": "7",
+ "parca": 2,
+ "sorular": [
+  {
+   "id": "m7p2-01",
+   "soru": "Open-ended spanner (açık ağızlı anahtar) veya Allen anahtarı gibi sıradan el aletleriyle takılabilen perçin ailesi hangisidir?",
+   "siklar": [
+    "Cherry Max",
+    "Hi-Lok",
+    "Rivnut",
+    "Avdel"
+   ],
+   "dogru": 1,
+   "aciklama": "Hi-Lok ailesi, özel ve pahalı aletlere ihtiyaç duymadan sıradan el aletleriyle monte edilebilen gelişmiş bir perçin türüdür.",
+   "konu": "Perçinleme"
+  },
+  {
+   "id": "m7p2-02",
+   "soru": "Sert iniş (heavy landing) sonrası muayenede tespit edilen tüm hasarlar nereye kaydedilmelidir?",
+   "siklar": [
+    "Uçuş İşletme Manueli'ne",
+    "Kargo Manifestosu'na",
+    "Technical Log'a (teknik kayıt defteri)",
+    "Bakım Masası Günlüğü'ne"
+   ],
+   "dogru": 2,
+   "aciklama": "Sert iniş sonrası tespit edilen görünür veya gizli tüm hasarların Technical Log'a (teknik kayıt defteri) işlenmesi zorunludur.",
+   "konu": "(b) Sert inişler ve türbülanslı uçuş gibi anormal olaylar sonrası muayeneler"
+  },
+  {
+   "id": "m7p2-03",
+   "soru": "Doğru takılmış bir flexible hose (esnek hortum) üzerindeki witness lines (işaret çizgileri) nasıl durmalıdır?",
+   "siklar": [
+    "Düz",
+    "Helisel sarılmış",
+    "Çapraz",
+    "Zikzaklı"
+   ],
+   "dogru": 0,
+   "aciklama": "Hose'un (hortum) burulmadan doğru monte edildiğini kanıtlayan witness lines (işaret çizgileri), montaj tamamlandığında düz bir hatta bulunmalıdır.",
+   "konu": "Borular ve Hortumlar"
+  },
+  {
+   "id": "m7p2-04",
+   "soru": "Compression spring (baskı yayı) havacılık sistemlerindeki temel görevi nedir?",
+   "siklar": [
+    "Yüzey gerilimini artırmak",
+    "Kablolar arasında gerilim sağlamak",
+    "Darbeyi emmek ve yastıklama sağlamak",
+    "İnişte dönme hareketini engellemek"
+   ],
+   "dogru": 2,
+   "aciklama": "Compression spring (baskı yayı) darbeyi emerek yastıklama sağlar. Kablolar arası gerilim ise extension spring (çekme yayı) ile sağlanır.",
+   "konu": "Yaylar"
+  },
+  {
+   "id": "m7p2-05",
+   "soru": "Motor bearing'lerinde (yatak) AISI 4340 çeliğinden yapılan cage (kafes)ler corrosion (korozyon)u önlemek ve sürtünme katsayısını düşürmek için ne ile kaplanır?",
+   "siklar": [
+    "Gümüş",
+    "Bronz",
+    "Nikel",
+    "Kadmiyum"
+   ],
+   "dogru": 0,
+   "aciklama": "Cage'ler genellikle AISI 4340 çeliğindendir; sürtünme katsayısını düşürmek ve corrosion'ı önlemek için gümüş kaplanır.",
+   "konu": "Yataklar"
+  },
+  {
+   "id": "m7p2-06",
+   "soru": "Temizlenip kurutulmuş ve doğru gerginlikte yüklenmiş bir chain (zincir) için kabul edilebilir tipik uzama sınırı yüzde kaçtır?",
+   "siklar": [
+    "%15",
+    "%2",
+    "%5",
+    "%10"
+   ],
+   "dogru": 1,
+   "aciklama": "Doğru gerginlikte yüklenen temiz ve kuru bir chain (zincir) için standart tipik uzama sınırı %2 olarak verilir.",
+   "konu": "Transmisyonlar / Aktarımlar"
+  },
+  {
+   "id": "m7p2-07",
+   "soru": "pulley (makara) üzerinden dönmek ve uç halkaları oluşturmak için son derece uygun olan esnek kablo tipi hangisidir?",
+   "siklar": [
+    "7x19 kablo",
+    "1x19 kablo",
+    "7x7 kablo",
+    "1x7 kablo"
+   ],
+   "dogru": 0,
+   "aciklama": "7x19 kablo, 7x7 çekirdeğin üzerine ters yönde sarılan 12 telli katman sayesinde çok esnektir; pulley (makara) üzerinden dönmeye ve uç halkaları oluşturmaya elverişlidir.",
+   "konu": "Kontrol Kabloları"
+  },
+  {
+   "id": "m7p2-08",
+   "soru": "Sac metali delme, testereyle kesme veya eğeleme işlemleri sırasında parçanın arkasına veya altına ne yerleştirilir?",
+   "siklar": [
+    "Hurda wood (ahşap)",
+    "Copper (bakır) levha",
+    "Sert steel (çelik) plate (plaka)",
+    "Döküm iron (demir) block (blok)"
+   ],
+   "dogru": 0,
+   "aciklama": "İnce sacın desteksiz bölgelerde deforme olmasını ve zarar görmesini önlemek için arkasına hurda wood (ahşap) konur.",
+   "konu": "Sac/Metal Levha"
+  },
+  {
+   "id": "m7p2-09",
+   "soru": "Kompozit katı laminat yapıda katların (ply) birbirinden ayrılması şeklinde tanımlanan hasar türü hangisidir?",
+   "siklar": [
+    "Matris çatlağı",
+    "Debond (ayrılma)",
+    "Delamination (delaminasyon)",
+    "Lif kopması"
+   ],
+   "dogru": 2,
+   "aciklama": "Laminat katlarının birbirinden debond olması delamination (delaminasyon) olarak adlandırılır; debond ise yapıştırılmış iki farklı parçanın ayrılmasıdır.",
+   "konu": "Kompozit ve Metal Olmayan"
+  },
+  {
+   "id": "m7p2-10",
+   "soru": "Electrical (elektriksel) veya electronic (elektronik) tartma ekipmanı en az kaç weighing cell (tartma hücresi) içerir?",
+   "siklar": [
+    "Üç",
+    "Tek",
+    "Beş",
+    "İki"
+   ],
+   "dogru": 0,
+   "aciklama": "Electrical (elektriksel) veya electronic (elektronik) tartma ekipmanı üç veya daha fazla weighing cell (tartma hücresi) içerir.",
+   "konu": "Hava aracının tartılması"
+  }
+ ]
+}

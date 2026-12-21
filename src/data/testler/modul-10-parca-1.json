@@ -1,0 +1,136 @@
+{
+ "modul": "10",
+ "parca": 1,
+ "sorular": [
+  {
+   "id": "m10-01",
+   "soru": "ICAO havaalanı kodu kaç harften oluşur?",
+   "siklar": [
+    "3",
+    "4",
+    "2",
+    "5"
+   ],
+   "dogru": 1,
+   "aciklama": "ICAO havaalanı kodları 4 harflidir (ör. LTFM); IATA kodları ise 3 harflidir (ör. SAW).",
+   "konu": "Düzenleyici çerçeve"
+  },
+  {
+   "id": "m10-02",
+   "soru": "HBL-66 lisansının geçerlilik süresi kaç yıldır?",
+   "siklar": [
+    "7 yıl",
+    "3 yıl",
+    "5 yıl",
+    "10 yıl"
+   ],
+   "dogru": 2,
+   "aciklama": "Askıya alma, iptal veya cezai sınırlandırma olmadıkça lisans tanzim tarihinden itibaren 5 yıl geçerlidir; uzatma için SHGM'ye başvurulur.",
+   "konu": "SHT-66 Onaylayıcı Personel"
+  },
+  {
+   "id": "m10-03",
+   "soru": "Part-ML kapsamındaki review record'larını (kayıt) kim saklamakla yükümlüdür?",
+   "siklar": [
+    "Sözleşmeli CAMO",
+    "General Directorate (Genel Müdürlük) denetim birimi",
+    "Teknisyen",
+    "Aircraft owner'ı (sahip)"
+   ],
+   "dogru": 2,
+   "aciklama": "Teknisyen tüm review record'larını saklar; talep edilince General Directorate'e ve aircraft'ın owner'ine veya operator'ne (işleticisi) sunar.",
+   "konu": "Bağımsız Onaylayıcı Personel"
+  },
+  {
+   "id": "m10-04",
+   "soru": "Onaylayıcı ve destek personnel'i için asgari age (yaş) kaçtır?",
+   "siklar": [
+    "18",
+    "25",
+    "20",
+    "21"
+   ],
+   "dogru": 3,
+   "aciklama": "Onaylayıcı ve destek personeli için asgari yaş 21'dir.",
+   "konu": "SHT-145 Onaylı Bakım Kuruluşları"
+  },
+  {
+   "id": "m10-05",
+   "soru": "Part-ML kapsamında sürekli uçuşa elverişlilikten sorumlu olan kimdir?",
+   "siklar": [
+    "Hava aracı sahibi",
+    "Kaptan pilot",
+    "CAMO/CAO kuruluşu",
+    "SHGM denetim birimi"
+   ],
+   "dogru": 0,
+   "aciklama": "Part-ML'de sürekli uçuşa elverişlilikten birinci derecede hava aracı sahibi sorumludur; aracı uçuşa elverişli tutmak ve bakımları yaptırmak onun görevidir.",
+   "konu": "PART-ML"
+  },
+  {
+   "id": "m10-06",
+   "soru": "LVO onayında başarılı iniş oranı en az yüzde kaç olmalıdır?",
+   "siklar": [
+    "%95",
+    "%90",
+    "%92",
+    "%98"
+   ],
+   "dogru": 0,
+   "aciklama": "LVO onayı için düzgün hava şartlarında yapılan denemelerde başarılı iniş oranı %95'in altında olmamalıdır.",
+   "konu": "Hava Operasyonları"
+  },
+  {
+   "id": "m10-07",
+   "soru": "Döner kanatlı büyük hava araçları için geçerli olan sertifikasyon şartnamesi hangisidir?",
+   "siklar": [
+    "CS-27",
+    "CS-25",
+    "CS-29",
+    "CS-23"
+   ],
+   "dogru": 2,
+   "aciklama": "CS-29 döner kanatlı büyük hava araçları için, CS-27 ise rotary-wing (döner kanatlı) küçük hava araçları için geçerlidir.",
+   "konu": "Hava Aracı, Parça ve Cihaz Sertifikasyonu"
+  },
+  {
+   "id": "m10-08",
+   "soru": "Sürekli Uçuşa Elverişlilik El Kitabı'nın kısaltması nedir?",
+   "siklar": [
+    "CAE",
+    "CDCCL",
+    "CAME",
+    "CRS"
+   ],
+   "dogru": 2,
+   "aciklama": "CAME (Continuous Airworthiness Maintenance Exposition), CAMO tarafından hazırlanan el kitabıdır; CAE birleşik el kitabı, CRS bakım çıkış sertifikası, CDCCL kritik tasarım konfigürasyon kontrol sınırlamasıdır.",
+   "konu": "Sürekli Uçuşa Elverişlilik"
+  },
+  {
+   "id": "m10-09",
+   "soru": "ATA 100 bölüm gruplarından \"Uçak sistemleri\" hangi aralığı kapsar?",
+   "siklar": [
+    "ATA 00-18",
+    "ATA 50-57",
+    "ATA 70-92",
+    "ATA 20-49"
+   ],
+   "dogru": 3,
+   "aciklama": "Uçak sistemleri ATA 20-49 arasındadır.",
+   "konu": "Sürekli Uçuşa Elverişlilik Bakım Programları ve Dokümanları"
+  },
+  {
+   "id": "m10-10",
+   "soru": "EASA'nın havacılık düzenlemelerindeki temel görevi nedir?",
+   "siklar": [
+    "Pilot lisansı verme",
+    "Bakım programı onaylama",
+    "Hava aracı muayenesi yapma",
+    "Politika belirleme ve kural koyma"
+   ],
+   "dogru": 3,
+   "aciklama": "EASA politika belirler ve kural koyar; uygulamayı denetleme görevi ise ülkelerin sivil havacılık otoritelerine aittir.",
+   "konu": "Sürekli Uçuşa Elverişlilikte Denetim İlkeleri"
+  }
+ ]
+}

@@ -1,0 +1,136 @@
+{
+ "modul": "3",
+ "parca": 1,
+ "sorular": [
+  {
+   "id": "m3p1-01",
+   "soru": "Atomun çekirdeğinde hangi parçacıklar bulunur?",
+   "siklar": [
+    "Elektron ve nötron",
+    "Proton ve elektron",
+    "Proton ve nötron",
+    "Proton, nötron ve elektron"
+   ],
+   "dogru": 2,
+   "aciklama": "Çekirdek yalnızca proton ve nötronlardan oluşur; elektronlar çekirdeğin etrafındaki yörüngelerde bulunur.",
+   "konu": "Elektron Teorisi"
+  },
+  {
+   "id": "m3p1-02",
+   "soru": "Uçuştaki uçağın potansiyeli yerden yaklaşık ne kadar yüksek olabilir?",
+   "siklar": [
+    "Birkaç yüz volt",
+    "Birkaç milyon volt",
+    "Birkaç bin volt",
+    "Birkaç on bin volt"
+   ],
+   "dogru": 2,
+   "aciklama": "Uçuştaki uçağın potansiyeli yerden birkaç bin volt yüksek olabilir.",
+   "konu": "Statik Elektrik ve İletim"
+  },
+  {
+   "id": "m3p1-03",
+   "soru": "İş yapabilme yeteneğine ne ad verilir?",
+   "siklar": [
+    "Potansiyel enerji (potential energy)",
+    "Enerji (energy)",
+    "Kinetik enerji (kinetic energy)",
+    "İş (work)"
+   ],
+   "dogru": 1,
+   "aciklama": "Enerji, iş yapabilme yeteneği olarak tanımlanır; kinetik enerji ve potansiyel enerji enerjinin iki farklı biçimidir.",
+   "konu": "Elektriksel Terminoloji"
+  },
+  {
+   "id": "m3p1-04",
+   "soru": "Işık düşen ışığa duyarlı metalde oluşan gerilime ne ad verilir?",
+   "siklar": [
+    "Electromotive force",
+    "Termoelektrik gerilim",
+    "Fotoelektrik gerilim (photoelectric voltage)",
+    "Piezoelektrik EMF"
+   ],
+   "dogru": 2,
+   "aciklama": "Işık, ışığa duyarlı metal yüzeyinden elektron kopararak elektriksel kuvvet oluşturur; bu yolla üretilen gerilim fotoelektrik gerilimdir.",
+   "konu": "Elektrik Üretimi"
+  },
+  {
+   "id": "m3p1-05",
+   "soru": "Cell'in (hücre) gerilimini ne belirler?",
+   "siklar": [
+    "Cell'in fiziksel boyutu",
+    "Aktif malzemeler",
+    "Elektrolitin hacmi",
+    "Dış devrenin toplam direnci"
+   ],
+   "dogru": 1,
+   "aciklama": "Açık devre gerilimini aktif malzemeler belirler; battery'nin (batarya) boyutuna bağlı değildir.",
+   "konu": "DC Elektrik Kaynakları"
+  },
+  {
+   "id": "m3p1-06",
+   "soru": "Paralel devrede gerilim (E) nasıl davranır?",
+   "siklar": [
+    "Toplam akımla ters orantılıdır",
+    "Her dalda farklı bir değer alır",
+    "Dal direnciyle doğru orantılı olarak değişir",
+    "Sabittir"
+   ],
+   "dogru": 3,
+   "aciklama": "Paralel devrede gerilim (E) sabittir.",
+   "konu": "DC Devreler"
+  },
+  {
+   "id": "m3p1-07",
+   "soru": "Frekansı 40 Hz olan bir AC dalganın periyodu kaç saniyedir?",
+   "siklar": [
+    "0,004 s",
+    "0,025 s",
+    "0,4 s",
+    "40 s"
+   ],
+   "dogru": 1,
+   "aciklama": "Periyot, frekansın tersidir: T = 1/ƒ = 1/40 = 0,025 s.",
+   "konu": "AC Teorisi"
+  },
+  {
+   "id": "m3p1-08",
+   "soru": "En dış kabuğa ne ad verilir?",
+   "siklar": [
+    "Çekirdek kabuğu",
+    "İletim bandı",
+    "Fermi kabuğu",
+    "Değerlik kabuğu"
+   ],
+   "dogru": 3,
+   "aciklama": "En dış kabuk değerlik kabuğu (valence shell) olarak adlandırılır; bu kabuktaki elektronlar kimyasal bağ ve elektrik akımı için sorumludur.",
+   "konu": "Elektron Teorisi"
+  },
+  {
+   "id": "m3p1-09",
+   "soru": "Gazdaki bazı elektronların molekül veya atomlarından koparıldığı maddenin haline ne ad verilir?",
+   "siklar": [
+    "Plazma",
+    "Dielektrik",
+    "Vakum",
+    "İyonik madde"
+   ],
+   "dogru": 0,
+   "aciklama": "Plazma (plasma), gazdaki bazı elektronların molekül veya atomlarından koparıldığı (iyonlaştırıldığı) maddenin halidir.",
+   "konu": "Statik Elektrik ve İletim"
+  },
+  {
+   "id": "m3p1-10",
+   "soru": "Bir cismin hareketinden kaynaklanan enerji türü hangisidir?",
+   "siklar": [
+    "Kimyasal enerji (chemical energy)",
+    "Potansiyel enerji",
+    "Elektromekanik enerji",
+    "Kinetik enerji"
+   ],
+   "dogru": 3,
+   "aciklama": "Kinetik enerji cismin hareketinden, potansiyel enerji ise konumundan kaynaklanır; kimyasal ve elektromekanik enerji farklı dönüşüm türleridir.",
+   "konu": "Elektriksel Terminoloji"
+  }
+ ]
+}

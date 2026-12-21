@@ -4,6 +4,9 @@
 Okur (depoya girmez, _ham/ gitignore'da):
   _ham/soru-sablonu.xlsx   Modüller, Denemeler (parça süreleri), Konular (sınavdaki soru sayıları)
   _ham/sorular/**/*.json   Uygulamanın konu başına soru dosyaları (olduğu gibi atılır)
+  _ham/sorular/ModulNN.json Hazır deneme testi: modül başına 10 soruluk liste (her soruda modul, parca,
+                           konu_kodu, konu, soru, siklar, cevap, aciklama). Varsa o modül için havuz yerine
+                           bu dosya olduğu gibi kullanılır.
 
 Excel ile SHT-66 (25.08.2026 değişikliği) AMC1 Ek-3 ayrışan yerlerde talimat geçerlidir
 (Alper onayı, 7 Aralık 2026). Düzeltmeler TALIMAT_* tablolarındadır; Excel dosyasına dokunulmaz.
@@ -12,7 +15,8 @@ test sorusu seçimi Excel listesiyle yapılır.
 
 Yazar (depoya girer, sitede herkese açıktır):
   src/data/yapi.json                    Modüller, lisanslar, parçalar, süreler, konular
-  src/data/testler/modul-N-parca-K.json Parça başına 10 deneme sorusu, yalnızca gerekli alanlar
+  src/data/testler/modul-N-parca-K.json Tek parçalı modülde 10 deneme sorusu, yalnızca gerekli alanlar
+  src/data/testler/modul-N.json         Çok parçalı modülde parçalardan bağımsız tek 10 soruluk test
 
 Uygulama JSON'larındaki iç alanlar (model, kaynak, kor_cevap, zorluk vb.) siteye yazılmaz.
 """
@@ -142,6 +146,8 @@ def sorulari_oku():
     havuz, atlanan = {}, 0
     for dosya in sorted(SORU_KLASORU.rglob("*.json")):
         d = json.loads(dosya.read_text(encoding="utf-8-sig"))
+        if isinstance(d, list):  # hazır test dosyası, hazir_testleri_oku() okur
+            continue
         anahtar = (str(d["modul"]), int(d["parca"]))
         for s in d.get("sorular", []):
             harfler = [h for h in "ABCDE" if str(s.get("siklar", {}).get(h, "")).strip()]
@@ -159,6 +165,38 @@ def sorulari_oku():
                 "konu": d["konu"].strip(),
             })
     return havuz, atlanan
+
+
+def hazir_testleri_oku():
+    """Liste biçimli hazır test dosyaları -> {(modül, parça): [soru, ...]}"""
+    testler = {}
+    for dosya in sorted(SORU_KLASORU.rglob("*.json")):
+        d = json.loads(dosya.read_text(encoding="utf-8-sig"))
+        if not isinstance(d, list):
+            continue
+        for s in d:
+            harfler = [h for h in "ABCDE" if str(s.get("siklar", {}).get(h, "")).strip()]
+            ad = f'{dosya.name} {s.get("id")}'
+            if s.get("cevap") not in harfler:
+                sys.exit(f"HATA: {ad}: cevap şıklar arasında değil.")
+            if not str(s.get("aciklama", "")).strip():
+                sys.exit(f"HATA: {ad}: açıklama boş.")
+            # ModulNN_ParcaK.json (parçaya özel dosya), aynı parçayı içeren ModulNN.json dosyasının yerine geçer.
+            kaynak = "parca" if "_parca" in dosya.name.lower() else "modul"
+            testler.setdefault((kaynak, str(s["modul"]), int(s["parca"])), []).append({
+                "id": str(s["id"]),
+                "soru": s["soru"].strip(),
+                "siklar": [s["siklar"][h].strip() for h in harfler],
+                "dogru": harfler.index(s["cevap"]),
+                "aciklama": s["aciklama"].strip(),
+                "konu": (s.get("konu") or "").strip(),
+            })
+    sonuc = {}
+    for (kaynak, modul, parca), sorular in sorted(testler.items(), key=lambda t: t[0][0] != "parca"):
+        if len({q["id"] for q in sorular}) != len(sorular):
+            sys.exit(f"HATA: Modül {modul} Parça {parca}: aynı id iki kez var.")
+        sonuc.setdefault((modul, parca), sorular)  # parçaya özel dosya önce gelir, öncelik onundur
+    return sonuc
 
 
 def paylastir(konular, mevcut, toplam):
@@ -193,6 +231,7 @@ def main():
         sys.exit(f"HATA: {EXCEL.relative_to(KOK)} bulunamadı.")
     moduller = yapi_oku()
     havuz, atlanan = sorulari_oku()
+    hazir = hazir_testleri_oku()
 
     duzeltilmis = talimata_gore(moduller)
     YAPI.write_text(json.dumps(duzeltilmis, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -207,7 +246,22 @@ def main():
         for p, pd in zip(m["parcalar"], md["parcalar"]):
             if (m["numara"], p["no"]) not in TALIMAT_LISTE:
                 p = pd
-            mevcut = havuz.get((m["numara"], p["no"]), {})
+            anahtar = (m["numara"], p["no"])
+            hz = hazir.get(anahtar, [])
+            if len(hz) == TEST_SORU_SAYISI:  # tam 10 hazır soru: olduğu gibi test olur
+                for q in hz:
+                    if not q["konu"]:  # konu adı boşsa (ör. M9 B10.1, B11.1) modül adı kullanılır
+                        print(f'  UYARI: {q["id"]} konu adı boş, "{m["ad"]}" yazıldı.')
+                        q["konu"] = m["ad"]
+                hedef = TESTLER / f'modul-{m["numara"]}-parca-{p["no"]}.json'
+                hedef.write_text(json.dumps({"modul": m["numara"], "parca": p["no"], "sorular": hz},
+                                            ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+                print(f'  Modül {m["numara"]} Parça {p["no"]}: hazır test, 10 soru -> {hedef.relative_to(KOK)}')
+                continue
+            if hz:
+                print(f'  Modül {m["numara"]} Parça {p["no"]}: {len(hz)} hazır soru var, {TEST_SORU_SAYISI} gerekiyor. Test üretilmedi.')
+                continue
+            mevcut = havuz.get(anahtar, {})
             adet = sum(len(v) for v in mevcut.values())
             ad = f'Modül {m["numara"]} Parça {p["no"]}'
             if adet < TEST_SORU_SAYISI:

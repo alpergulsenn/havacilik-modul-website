@@ -1,0 +1,136 @@
+{
+ "modul": "4",
+ "parca": 1,
+ "sorular": [
+  {
+   "id": "m4p1-01",
+   "soru": "Tristör (thyristor) yapısında kaç katman bulunur?",
+   "siklar": [
+    "İki",
+    "Dört",
+    "Beş",
+    "Üç"
+   ],
+   "dogru": 1,
+   "aciklama": "Thyristor (tristör), P-N-P-N düzeninde dört katmanlı yarı iletken aygıttır.",
+   "konu": "Diyotlar - Tanımı ve Özellikleri"
+  },
+  {
+   "id": "m4p1-02",
+   "soru": "Transistor'ün standart üç ucu hangileridir?",
+   "siklar": [
+    "Primer, sekonder ve ground",
+    "Anot, katot ve base",
+    "Emitter, base ve collector",
+    "Gate, source ve drain"
+   ],
+   "dogru": 2,
+   "aciklama": "Transistor uçları emitter (yayıcı, E), base (taban, B) ve collector (toplayıcı, C) olarak adlandırılır. Gate, source ve drain FET uçlarıdır; anot ve katot diyot uçlarındadır.",
+   "konu": "Transistorlar - Tanımı ve Özellikleri"
+  },
+  {
+   "id": "m4p1-03",
+   "soru": "Bir sayı sisteminin tabanına ne ad verilir?",
+   "siklar": [
+    "Katsayı",
+    "Radix",
+    "Üs",
+    "Modül"
+   ],
+   "dogru": 1,
+   "aciklama": "Tanım: Tabanın doğru adı radix'tir; tek bir rakamla ifade edilebilen farklı değerlerin sayısıdır.",
+   "konu": "Entegre Devreler - Temel Açıklaması ve Çalışma Prensibi"
+  },
+  {
+   "id": "m4p1-04",
+   "soru": "Kart üzerinde konnektörleri ve bileşenleri birbirine bağlayan sürekli bakır yola ne ad verilir?",
+   "siklar": [
+    "Pad (ped)",
+    "Plane (düzlem)",
+    "Annular ring (halka)",
+    "Trace'e (iz)"
+   ],
+   "dogru": 3,
+   "aciklama": "Trace (iz), kart üzerindeki sürekli bakır yoldur ve konnektörler ile bileşenler arasında sinyal iletimini sağlar. Plane (düzlem) ise sınırlarla tanımlanan blok bakır, annular ring (halka) ise kaplamalı delik çevresindeki bakırdır.",
+   "konu": "Baskılı Devre Kartları"
+  },
+  {
+   "id": "m4p1-05",
+   "soru": "Servo motor, tanım gereği hangi çevrim tipiyle çalışır?",
+   "siklar": [
+    "Kararsız çevrim",
+    "Open-loop (açık çevrim)",
+    "Yarı kapalı çevrim",
+    "Closed-loop (kapalı çevrim)"
+   ],
+   "dogru": 3,
+   "aciklama": "Servo motorun konumu, hızı veya torku feedback ile kontrol edildiği için tanım gereği closed-loop ile çalışır.",
+   "konu": "(a) Prensipler"
+  },
+  {
+   "id": "m4p1-06",
+   "soru": "Thyristor (tristör) yapısında kaç eklem bulunur?",
+   "siklar": [
+    "Dört",
+    "Beş",
+    "İki",
+    "Üç"
+   ],
+   "dogru": 3,
+   "aciklama": "Thyristor'da p-n-p-n diziliminde dört katman ve aralarında üç eklem (PN, NP, PN) bulunur.",
+   "konu": "Diyotlar - Tanımı ve Özellikleri"
+  },
+  {
+   "id": "m4p1-07",
+   "soru": "PNP transistor'de akımın emitter'dan base'e akması için gereken base-emitter gerilim farkı yaklaşık kaç volttur?",
+   "siklar": [
+    "0,3 V",
+    "1,0 V",
+    "0,7 V",
+    "0,5 V"
+   ],
+   "dogru": 2,
+   "aciklama": "PNP transistor'de akımın emitter'dan base'e akması için yaklaşık 0,7 V gerilim farkı gerekir; bu yüzden base, emitter'dan 0,7 V daha düşük olmalıdır.",
+   "konu": "Transistorlar - Tanımı ve Özellikleri"
+  },
+  {
+   "id": "m4p1-08",
+   "soru": "Üslü yazımda radix noktasının hemen solundaki rakamın üssü kaçtır?",
+   "siklar": [
+    "0",
+    "1",
+    "-1",
+    "2"
+   ],
+   "dogru": 0,
+   "aciklama": "Üslü yazım kuralına göre radix noktasının hemen solundaki rakamın üssü 0'dır; sola gidildikçe üs birer artar.",
+   "konu": "Entegre Devreler - Temel Açıklaması ve Çalışma Prensibi"
+  },
+  {
+   "id": "m4p1-09",
+   "soru": "Kart kenarındaki açıkta metal pad'lerin (ped), iki kartı birbirine bağlamak için kullanıldığı yönteme ne ad verilir?",
+   "siklar": [
+    "Annular ring (halka)",
+    "Via",
+    "Pad",
+    "Finger (parmak)"
+   ],
+   "dogru": 3,
+   "aciklama": "Finger, kart kenarındaki açıkta metal pedlerdir ve bilgisayar genişleme kartları ile bellek kartlarında iki kartı mekanik ve elektriksel olarak birbirine bağlar.",
+   "konu": "Baskılı Devre Kartları"
+  },
+  {
+   "id": "m4p1-10",
+   "soru": "\"Servomechanism (servomekanizma)\" sözcüğü tam anlamıyla ne demektir?",
+   "siklar": [
+    "Köle makine",
+    "Kontrol makinesi",
+    "Otomatik makine",
+    "Hareketli makine"
+   ],
+   "dogru": 0,
+   "aciklama": "Servomekanizma sözcüğü tam anlamıyla \"köle makine\" demektir.",
+   "konu": "(a) Prensipler"
+  }
+ ]
+}

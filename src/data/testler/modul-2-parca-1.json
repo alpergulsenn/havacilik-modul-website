@@ -1,0 +1,136 @@
+{
+ "modul": "2",
+ "parca": 1,
+ "sorular": [
+  {
+   "id": "m2-01",
+   "soru": "Çekirdeğe en yakın elektron kabuğu (shell) en fazla kaç elektron alır?",
+   "siklar": [
+    "8",
+    "6",
+    "18",
+    "2"
+   ],
+   "dogru": 3,
+   "aciklama": "Çekirdeğe en yakın kabuk en fazla 2 elektron alır; ikinci kabuk 8, üçüncü kabuk 8 elektrona kadar dolar.",
+   "konu": "Madde"
+  },
+  {
+   "id": "m2-02",
+   "soru": "Cisme uygulanan kuvvetle şekli bozulan cismin uğradığı değişime ne denir?",
+   "siklar": [
+    "Birim şekil değişimi (strain)",
+    "Gerilme (stress)",
+    "Nihai nokta",
+    "Akma"
+   ],
+   "dogru": 0,
+   "aciklama": "Uygulanan kuvvetle şekli bozulan cisim birim şekil değişimine (strain) uğramış olur.",
+   "konu": "Statik"
+  },
+  {
+   "id": "m2-03",
+   "soru": "Tek hareketli makaranın mekanik avantajı kaçtır?",
+   "siklar": [
+    "4",
+    "2",
+    "3",
+    "1"
+   ],
+   "dogru": 1,
+   "aciklama": "Tek hareketli makara ikinci sınıf kaldıraç gibi çalışır: kuvvet kolu (EF) makaranın çapı, direnç kolu (FR) yarıçapıdır.",
+   "konu": "Kinetik"
+  },
+  {
+   "id": "m2-04",
+   "soru": "Enerji, aşağıdakilerden hangisini veren şey olarak tanımlanır?",
+   "siklar": [
+    "Hareket oluşturma hızı",
+    "Kuvvet uygulama şiddeti",
+    "İş yapma kapasitesi",
+    "Isı yayılma miktarı"
+   ],
+   "dogru": 2,
+   "aciklama": "Enerji, iş yapma kapasitesi veren şeydir; potansiyel ve kinetik olmak üzere iki türü vardır.",
+   "konu": "Dinamik - Kütle, Kuvvet ve Enerji"
+  },
+  {
+   "id": "m2-05",
+   "soru": "Momentum hangi iki fiziksel büyüklüğün çarpımı olarak tanımlanır?",
+   "siklar": [
+    "Kuvvet ve hız",
+    "Kütle ve ivme",
+    "Kütle ve hız",
+    "Kuvvet ve ivme"
+   ],
+   "dogru": 2,
+   "aciklama": "Momentum = Kütle × Hız formülüyle tanımlanır. Kuvvet × ivme bir çarpım değildir; kütle × ivme ise kuvveti verir.",
+   "konu": "Dinamik - Momentum ve Momentumun Korunumu"
+  },
+  {
+   "id": "m2-06",
+   "soru": "Özgül ağırlığı 0.8 olan hidrolik sıvının 1 ft³'ü kaç lb gelir?",
+   "siklar": [
+    "62.4",
+    "78.0",
+    "49.92",
+    "38.4"
+   ],
+   "dogru": 2,
+   "aciklama": "Suyun 1 ft³'ü 62.4 lb olduğundan, özgül ağırlığı 0.8 olan sıvının 1 ft³'ü 62.4 × 0.8 = 49.92 lb'tir. 78.0 değerini bulan, çarpma yerine bölme (62.4 ÷ 0.8) yapmıştır.",
+   "konu": "Akışkanlar Dinamiği - Yerçekimi ve Yoğunluk"
+  },
+  {
+   "id": "m2-07",
+   "soru": "Giriş kuvveti 5 lb, çıkış kuvveti 50 lb olan hidrolik sistemin mekanik avantajı kaçtır?",
+   "siklar": [
+    "250",
+    "0,1",
+    "45",
+    "10"
+   ],
+   "dogru": 3,
+   "aciklama": "Mekanik Avantaj = Çıkış Kuvveti ÷ Giriş Kuvveti = 50 ÷ 5 = 10. 250 çarpım hatası, 0,1 oranı ters yazma hatasıdır.",
+   "konu": "Akışkanlar Dinamiği - Viskozite; sıvıların sıkıştırılabilirliği; statik, dinamik ve toplam basınç"
+  },
+  {
+   "id": "m2-08",
+   "soru": "Mutlak sıfır Celsius ölçeğinde kaç derecedir?",
+   "siklar": [
+    "−100 °C",
+    "−32 °C",
+    "−460 °C",
+    "−273 °C"
+   ],
+   "dogru": 3,
+   "aciklama": "Mutlak sıfır, suyun donma noktasının 273 derece altı olan −273 °C'dir; Kelvin ölçeğinde sıfır noktasına karşılık gelir.",
+   "konu": "Sıcaklık"
+  },
+  {
+   "id": "m2-09",
+   "soru": "1 BTU (British thermal unit) kaç ft-lb mekanik işe eşdeğerdir?",
+   "siklar": [
+    "550",
+    "1055",
+    "33.000",
+    "778"
+   ],
+   "dogru": 3,
+   "aciklama": "1 BTU, 1 pound suyun sıcaklığını 1 °F artırmak için gereken ısıdır ve 778 ft-lb mekanik işe eşdeğerdir.",
+   "konu": "Isı"
+  },
+  {
+   "id": "m2-10",
+   "soru": "Fiber optik alıcı (receiver) hangi bileşendir?",
+   "siklar": [
+    "Transistör",
+    "LED (ışık yayan diyot)",
+    "Lazer diyot (laser diode)",
+    "Fotodiyot (photodiode)"
+   ],
+   "dogru": 3,
+   "aciklama": "Fiber optik alıcı, gelen optik sinyali elektrik sinyaline çeviren bir fotodiyottur.",
+   "konu": "Optik (Işık)"
+  }
+ ]
+}

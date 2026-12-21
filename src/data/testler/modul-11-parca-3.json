@@ -1,0 +1,136 @@
+{
+ "modul": "11",
+ "parca": 3,
+ "sorular": [
+  {
+   "id": "m11p3-01",
+   "soru": "Ground cart hangi durumlarda kullanılabilir?",
+   "siklar": [
+    "Sadece uçuş sırasında",
+    "APU'su olmayan uçaklarda",
+    "Yalnızca motor onarımı yapıldığında",
+    "Tüm uçaklarda zorunlu olarak"
+   ],
+   "dogru": 1,
+   "aciklama": "Ground cart, APU'su olmayan uçaklarda kullanılabilir.",
+   "konu": "(b) Hava beslemesi"
+  },
+  {
+   "id": "m11p3-02",
+   "soru": "Air cycle iklimlendirme sistemi çoğu hangi motor tipinde kullanılır?",
+   "siklar": [
+    "Rotorlu",
+    "Jet",
+    "Pistonlu",
+    "Türbinli"
+   ],
+   "dogru": 3,
+   "aciklama": "Air cycle sistemi (pack), bleed air'i heat exchanger'lar, ACM ve expansion turbine ile soğutur; çoğu türbinli uçakta kullanılır.",
+   "konu": "(c) İklimlendirme"
+  },
+  {
+   "id": "m11p3-03",
+   "soru": "Digital (dijital) sistemde bilgi hangi tür memory'de (bellek) saklanır?",
+   "siklar": [
+    "CPU ve GPU",
+    "RAM ve Read-only memory (rom)",
+    "Flash ve Optical",
+    "Cache ve Buffer"
+   ],
+   "dogru": 1,
+   "aciklama": "Information (bilgi) RAM ve ROM türü memory'de saklanır.",
+   "konu": "Bilgilendirme Sistemleri (ATA 46)"
+  },
+  {
+   "id": "m11p3-04",
+   "soru": "Düşük ses altı hızlarda kanat üzerindeki center of pressure (basınç merkezi) chord (kiriş) uzunluğunun yaklaşık kaçta kaçındadır?",
+   "siklar": [
+    "İki de birinde",
+    "Altıda birinde",
+    "Üçte birinde",
+    "Dörtte birinde"
+   ],
+   "dogru": 3,
+   "aciklama": "Düşük ses altı hızlarda basınç merkezi leading edge'in (hücum kenarı) gerisinde, chord uzunluğunun yaklaşık dörtte biri mesafesindedir ve yüksek hızlara kadar pek hareket etmez.",
+   "konu": "(b) Çalıştırma ve Koruma"
+  },
+  {
+   "id": "m11p3-05",
+   "soru": "Push-pull tubes'un (itme-çekme çubukları) kablolardan temel farkı nedir?",
+   "siklar": [
+    "Kablo gibi esneyerek kuvvet iletir",
+    "Yalnızca itme yönünde kuvvet iletir",
+    "Yalnızca çekme yönünde kuvvet iletir",
+    "Her iki yönde de kuvvet iletebilir"
+   ],
+   "dogru": 3,
+   "aciklama": "Kablolar yalnızca çekildiğinde kuvvet iletirken, push-pull tubes (itme-çekme çubukları) her iki yönde de kuvvet iletebilir.",
+   "konu": "(c) Sistem çalışması"
+  },
+  {
+   "id": "m11p3-06",
+   "soru": "Yakıt besleme sisteminin sistemin kalbi olarak nitelendirilmesinin nedeni nedir?",
+   "siklar": [
+    "Depoların havalandırılmasını sağlaması",
+    "Motorlara yakıt sağlaması",
+    "Depolar arasında yakıt transferi yapması",
+    "Yakıtın dışarı tahliye edilmesini sağlaması"
+   ],
+   "dogru": 1,
+   "aciklama": "Besleme sistemi motorlara yakıt sağladığı için sistemin kalbi olarak kabul edilir; transfer, havalandırma ve tahliye ayrı fonksiyonları üstlenir.",
+   "konu": "(d) Özel sistemler"
+  },
+  {
+   "id": "m11p3-07",
+   "soru": "Performans hesaplamalarının temel birimi nedir?",
+   "siklar": [
+    "Litre",
+    "Pascal",
+    "Newton",
+    "Kilogram"
+   ],
+   "dogru": 3,
+   "aciklama": "Yakıt litre olarak alınır ancak performans hesaplamaları ağırlık (kilogram) üzerinden yapılır; litre hacim birimi, newton ve pascal ise kuvvet/basınç birimleridir.",
+   "konu": "(e) Yakıt Dengeleme"
+  },
+  {
+   "id": "m11p3-08",
+   "soru": "Closed-center system'de (kapalı merkezli sistem) selector valve'lar (seçici valf) nasıl bağlanmıştır?",
+   "siklar": [
+    "Yıldız",
+    "Seri",
+    "Halka",
+    "Paralel"
+   ],
+   "dogru": 3,
+   "aciklama": "Closed-center system'de (kapalı merkezli sistem) aktüatörler paralel yerleştirilir ve selector valve'lar (seçici valf) seri değil paralel bağlıdır.",
+   "konu": "(c) Sistem çalışması (2)"
+  },
+  {
+   "id": "m11p3-09",
+   "soru": "TKS sisteminde antifriz solüsyonu hangi yapıdan dışarı pompalanır?",
+   "siklar": [
+    "Gözenekli ağ",
+    "Perfore levha",
+    "Kapiller tüp",
+    "Delikli boru"
+   ],
+   "dogru": 0,
+   "aciklama": "Antifriz solution (solüsyonu) bir reservoir (rezervuardan) pompalanarak kanat ve tail (kuyruk) hücum kenarlarındaki gözenekli ağdan dışarı pompalanır.",
+   "konu": "(c) Buzlanmayı engelleyici sistemler"
+  },
+  {
+   "id": "m11p3-10",
+   "soru": "Pneumatic rain removal system'de su droplet'larına (damla) ne yapılır?",
+   "siklar": [
+    "Toplanıp biriktirilir",
+    "Sıkıştırılır",
+    "Eritilir",
+    "Break (parçalanıp) blow (üflenir)"
+   ],
+   "dogru": 3,
+   "aciklama": "Pneumatic system heated air (ısıtılmış hava) akışıyla droplet'ları break edip blow eder.",
+   "konu": "(e) Su (yağmur) kaydırıcı sistemler"
+  }
+ ]
+}

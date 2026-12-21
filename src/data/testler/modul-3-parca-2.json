@@ -1,0 +1,136 @@
+{
+ "modul": "3",
+ "parca": 2,
+ "sorular": [
+  {
+   "id": "m3p2-01",
+   "soru": "Ohm biriminin sembolü hangi Yunan harfidir?",
+   "siklar": [
+    "Delta (delta)",
+    "Pi",
+    "Omega",
+    "Sigma"
+   ],
+   "dogru": 2,
+   "aciklama": "- Sembol: Ohm'un sembolü Yunan harfi omega'dır.",
+   "konu": "Rezistans"
+  },
+  {
+   "id": "m3p2-02",
+   "soru": "Sıcaklığı artınca elektriksel direnci artan malzemelere ne ad verilir?",
+   "siklar": [
+    "Pozitif sıcaklık katsayısı (PTC)",
+    "Negatif sıcaklık katsayısı (NTC)",
+    "Varistör",
+    "Termistör"
+   ],
+   "dogru": 0,
+   "aciklama": "PTC malzemelerde sıcaklık artışı, direnç artışına neden olur.",
+   "konu": "Dirençler"
+  },
+  {
+   "id": "m3p2-03",
+   "soru": "AC generator'da (jeneratörde) armature (endüvi) hangi parçalarda bulunabilir?",
+   "siklar": [
+    "Yalnızca rotor",
+    "Rotor veya stator",
+    "Yalnızca stator",
+    "Yalnızca kutup"
+   ],
+   "dogru": 1,
+   "aciklama": "DC generator'da (jeneratörde) armature (endüvi) her zaman rotordur. AC generator'da (jeneratörde) armature (endüvi) rotor da olabilir, stator da.",
+   "konu": "AC Jeneratörler"
+  },
+  {
+   "id": "m3p2-04",
+   "soru": "Üç fazlı induction motor'da stator sargıları arasındaki açısal mesafe kaç derecedir?",
+   "siklar": [
+    "60 derece",
+    "120 derece",
+    "90 derece",
+    "180 derece"
+   ],
+   "dogru": 1,
+   "aciklama": "Üç fazlı besleme ile 120° aralıklı sargılar dengeli akımlar taşır ve dönen manyetik alan oluşturur.",
+   "konu": "AC Motorlar"
+  },
+  {
+   "id": "m3p2-05",
+   "soru": "Daha yüksek güç değerlerinde karbon dirençler yerine hangi tür dirençler kullanılır?",
+   "siklar": [
+    "Kondansatörler",
+    "Bobinler",
+    "Tel sarımlı dirençler",
+    "Diyotlar"
+   ],
+   "dogru": 2,
+   "aciklama": "Karbon dirençler genellikle düşük güç aralıklarında (1/4 W - 2 W) kullanılırken, daha yüksek güç gerektiren uygulamalarda tel sarımlı dirençler tercih edilir.",
+   "konu": "Güç"
+  },
+  {
+   "id": "m3p2-06",
+   "soru": "Saf boşluğun (serbest uzayın) bağıl geçirgenliği kaçtır?",
+   "siklar": [
+    "8,84",
+    "9",
+    "1,0006",
+    "1,0000"
+   ],
+   "dogru": 3,
+   "aciklama": "Saf boşluk taban olarak bire eşit alınır; hava 1,0006 ile çok yakındır ancak farklıdır. 8,84 boşluğun geçirgenliği ε₀'nun pF/m cinsinden değeridir.",
+   "konu": "Kapasitans/Kapasitör"
+  },
+  {
+   "id": "m3p2-07",
+   "soru": "\"Ferro-\" önekinin kökeni hangi elementtir?",
+   "siklar": [
+    "Demir",
+    "Çelik",
+    "Nikel",
+    "Kobalt"
+   ],
+   "dogru": 0,
+   "aciklama": "Ferro- öneki demirden gelir; kalıcı mıknatıslık ilk kez doğal bir demir cevheri olan manyetitte (lodestone) görülmüştür.",
+   "konu": "Manyetizma Teorisi"
+  },
+  {
+   "id": "m3p2-08",
+   "soru": "Manyetik akının (magnetic flux) formülü nedir?",
+   "siklar": [
+    "B × A",
+    "B + A",
+    "B / A",
+    "A / B"
+   ],
+   "dogru": 0,
+   "aciklama": "Manyetik akı, akı yoğunluğu ile kesit alanının çarpımıdır: Φ = B × A.",
+   "konu": "Manyetik İtici Kuvvet"
+  },
+  {
+   "id": "m3p2-09",
+   "soru": "Karşılıklı bağlaşımı olmayan 10 mH, 15 mH ve 20 mH'lik üç indüktörün seri bağlanmasındaki toplam indüktans kaç milihenridir?",
+   "siklar": [
+    "20 mH",
+    "25 mH",
+    "45 mH",
+    "10 mH"
+   ],
+   "dogru": 2,
+   "aciklama": "Karşılıklı bağlaşım yoksa toplam indüktans, tek tek değerlerin doğrudan toplamıdır: 10 + 15 + 20 = 45 mH.",
+   "konu": "İndüktans/İndüktör"
+  },
+  {
+   "id": "m3p2-10",
+   "soru": "DC makinede bakır kayıpları hangi büyüklükle orantılıdır?",
+   "siklar": [
+    "Akımın karesiyle",
+    "Hızla doğru orantılı",
+    "Gerilimle doğru orantılı",
+    "Akımla doğru orantılı"
+   ],
+   "dogru": 0,
+   "aciklama": "Bakır kayıpları (copper loss), akımın karesiyle orantılıdır; endüvi ve alan sargılarının direncinde ısı olarak harcanır.",
+   "konu": "DC Motor/Jeneratör Teorisi"
+  }
+ ]
+}

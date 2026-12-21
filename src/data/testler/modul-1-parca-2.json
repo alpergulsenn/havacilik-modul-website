@@ -1,0 +1,136 @@
+{
+ "modul": "1",
+ "parca": 2,
+ "sorular": [
+  {
+   "id": "m1p2-01",
+   "soru": "Onluk sayı sisteminde kaç farklı rakam kullanılır?",
+   "siklar": [
+    "10",
+    "2",
+    "8",
+    "16"
+   ],
+   "dogru": 0,
+   "aciklama": "Onluk sistem 0'dan 9'a kadar 10 rakam kullanır; tabanı 10'dur.",
+   "konu": "Denklemler"
+  },
+  {
+   "id": "m1p2-02",
+   "soru": "Geometrik yapılarda çizim yapılırken aşağıdakilerden hangisi kesinlikle kullanılmaz?",
+   "siklar": [
+    "Kalem",
+    "Sayı",
+    "Pergel",
+    "Cetvel"
+   ],
+   "dogru": 1,
+   "aciklama": "Geometrik çizimlerde pergel, cetvel ve kalem kullanılır ancak sayı kullanılmaz.",
+   "konu": "Basit geometrik yapılar"
+  },
+  {
+   "id": "m1p2-03",
+   "soru": "65°'lik bir açının tümler açısı kaç derecedir?",
+   "siklar": [
+    "35",
+    "25",
+    "115",
+    "55"
+   ],
+   "dogru": 1,
+   "aciklama": "Tümer açılar toplamı 90° olduğundan, 90° − 65° = 25° bulunur.",
+   "konu": "Trigonometri"
+  },
+  {
+   "id": "m1p2-04",
+   "soru": "a⁻ⁿ ifadesi hangi ifadeye eşittir?",
+   "siklar": [
+    "−1/aⁿ",
+    "1/aⁿ",
+    "−aⁿ",
+    "aⁿ"
+   ],
+   "dogru": 1,
+   "aciklama": "Negatif üs, sayının tersini (çevrecip) gösterir; a⁻ⁿ = 1/aⁿ.",
+   "konu": "Denklemler"
+  },
+  {
+   "id": "m1p2-05",
+   "soru": "Geometrik bir yapının çiziminde cetvel ve kalem ile birlikte kullanılan temel araç aşağıdakilerden hangisidir?",
+   "siklar": [
+    "İletki",
+    "Gönye",
+    "Pergel",
+    "Açıölçer"
+   ],
+   "dogru": 2,
+   "aciklama": "Basit geometrik yapılarda yalnızca pergel, cetvel ve kalem kullanılmaktadır.",
+   "konu": "Basit geometrik yapılar"
+  },
+  {
+   "id": "m1p2-06",
+   "soru": "0° ile 90° arasındaki açılara ne ad verilir?",
+   "siklar": [
+    "Geniş açı",
+    "Reflex açı",
+    "Dar açı",
+    "Dik açı"
+   ],
+   "dogru": 2,
+   "aciklama": "0° ile 90° arasında kalan açılar dar açı olarak adlandırılır.",
+   "konu": "Trigonometri"
+  },
+  {
+   "id": "m1p2-07",
+   "soru": "4b = 20 denkleminde b kaçtır?",
+   "siklar": [
+    "16",
+    "4",
+    "5",
+    "8"
+   ],
+   "dogru": 2,
+   "aciklama": "İki taraf 4'e bölünür: b = 20/4 = 5.",
+   "konu": "Denklemler"
+  },
+  {
+   "id": "m1p2-08",
+   "soru": "Bir açıyı her biri ilk açının yarısı olan iki eşit açıya bölen yapıya ne ad verilir?",
+   "siklar": [
+    "Orta dikme",
+    "Eşkenar dörtgen",
+    "Açıortay",
+    "Köşegen"
+   ],
+   "dogru": 2,
+   "aciklama": "Açıortay, bir açıyı iki eş parçaya ayıran çizgi veya doğrudur.",
+   "konu": "Basit geometrik yapılar"
+  },
+  {
+   "id": "m1p2-09",
+   "soru": "2 derecelik bir açı dakika cinsinden kaç dakikadır?",
+   "siklar": [
+    "120",
+    "60",
+    "90",
+    "3600"
+   ],
+   "dogru": 0,
+   "aciklama": "1 derece 60 dakika olduğundan 2 derece 2 × 60 = 120 dakikadır.",
+   "konu": "Trigonometri"
+  },
+  {
+   "id": "m1p2-10",
+   "soru": "log_b(x) = y ifadesinde b neyi temsil eder?",
+   "siklar": [
+    "Logaritma değeri",
+    "Taban",
+    "Üs",
+    "Sonuç"
+   ],
+   "dogru": 1,
+   "aciklama": "b tabanı, y logaritma değerini (kaç kez çarpıldığını), x sonucu gösterir.",
+   "konu": "Denklemler"
+  }
+ ]
+}

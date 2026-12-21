@@ -11,6 +11,12 @@ Her iş bittiğinde en üste bir satır eklenir. Biçim: `- [görev no] Ne yapı
 ## 13 Aralık 2026
 - [4.6] Yeni sayfalar: `/kosullar/` (uygulamadaki metinle aynı), `/sifre-sifirla/` ve `/eposta-onaylandi/` (e-postadaki bağlantılar için, aramaya kapalı). Gizlilik sayfasına uygulamanın topladığı diğer bilgiler ve Resend eklendi; "8000+ soru" 7500+ oldu (yayındaki sayı 7557). Şifre sayfasında yalnızca herkese açık Supabase anahtarı var; gizli anahtar depoya girmez. Canlıda uçtan uca test edilmedi (Alper, Claude).
 
+## 22 Aralık 2026
+- [2.3, 4.4] 15 modülün sorusu siteye yüklendi (`_ham/sorular/ModulNN.json`, modül başına 10 soru, 150 soru; cevap şıkları ve açıklamalar kontrol edildi). Karar (Alper): çok parçalı modüllerde (1, 3, 4, 5, 6, 7, 11, 13, 15) parçalardan bağımsız tek 10 soruluk test, `/modul-N/` sayfasında; parça sayfaları ve parçaya özel test yok, parçaların konu dağılımı sayfada duruyor. Tek parçalı 6 modülde test eskisi gibi. Betik hazır test dosyasını olduğu gibi kullanıyor (`scripts/sorular.py`), test şemasında `parca` isteğe bağlı. "Sorular konu ağırlığına göre seçildi" ifadeleri (SSS, modül sayfası) kaldırıldı, çünkü hazır testler için doğru değil. Ana sayfadaki örnek soru Modül 14 Parça 1'de kaldı. M9'da iki sorunun (m9-03, m9-04) konu adı boştu, modül adı yazıldı (Claude).
+
+## 22 Aralık 2026
+- [2.3, 2.4] Bütün parçaların testi yüklendi: 27 parça, her biri 10 soru (270). Alper her parça için `_ham/sorular/ModulNN_ParcaK.json` verdi (tek parçalı modüllerde `ModulNN.json`); parçaya özel dosya varsa aynı parçayı içeren eski `ModulNN.json` yerine geçer. Karar: her parçaya 10 soruluk test. `scripts/sorular.py` liste biçimli hazır test dosyalarını parça başına olduğu gibi kullanıyor (tam 10 soru), eksik/fazlaysa havuz mantığına ya da uyarıya düşüyor. M14 testi yeni dosyadan geldi. M9'da iki sorunun (m9-03, m9-04) konu adı boştu, modül adı yazıldı. "Sorular konu ağırlığına göre seçildi" ifadeleri SSS ve sayfalardan kaldırıldı (hazır testler için doğru değil). Sorular henüz teknik kontrolden geçmedi (2.4) (Claude).
+
 ## 8 Aralık 2026
 - [3.1, 4.4] Modül ve parça sayfalarında sorular artık "Denemeyi başlat"a basılana kadar gizli; konu dağılımı hemen altta görünüyor. "Parça testini çöz" ve "Testi tekrar çöz" (`#test`) doğrudan soruyla açılır. Ana sayfadaki örnek soru değişmedi. Edge ile 390 ve 1440 px'te denendi (Alper, Claude).
 - [4.1] Üst menü bağlantılarının arasına ince dikey ayraç çizgisi (Alper, Claude).

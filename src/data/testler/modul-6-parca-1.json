@@ -1,0 +1,136 @@
+{
+ "modul": "6",
+ "parca": 1,
+ "sorular": [
+  {
+   "id": "m6p1-01",
+   "soru": "Elektrokimyasal testte Inconel hangi renkte leke verir?",
+   "siklar": [
+    "Parlak, belirgin pembe",
+    "Kahverengi",
+    "Saman rengi",
+    "Beyaz"
+   ],
+   "dogru": 0,
+   "aciklama": "Inconel testinde filtre kâğıdında parlak, belirgin pembe leke oluşur; paslanmaz çelikte ise kahverengi leke görülür.",
+   "konu": "(a) Hava Araçlarında Kullanılan Alaşımlı Çelikler"
+  },
+  {
+   "id": "m6p1-02",
+   "soru": "Elektrik ısınmasından kaynaklanan sıcaklık artışının genelde kaç derecesi aşması istenmez?",
+   "siklar": [
+    "25°",
+    "40°",
+    "80°",
+    "60°"
+   ],
+   "dogru": 1,
+   "aciklama": "Elektrik ısınmasından kaynaklanan artışın 40°'yi aşması genelde istenmez.",
+   "konu": "Elektrik Kabloları ve Konnektörler"
+  },
+  {
+   "id": "m6p1-03",
+   "soru": "Alüminyum ve magnezyum alaşımlarının genel adı nedir?",
+   "siklar": [
+    "Beyaz alaşımlar",
+    "light alloys (hafif alaşımlar)",
+    "Süper alaşımlar",
+    "Ağır alaşımlar"
+   ],
+   "dogru": 1,
+   "aciklama": "Alüminyum ve magnezyum alaşımları, düşük yoğunlukları nedeniyle light alloys (hafif alaşımlar) olarak sınıflandırılır.",
+   "konu": "(a) Özellikleri"
+  },
+  {
+   "id": "m6p1-04",
+   "soru": "Ticari havacılık yapı üretimi ve onarımında en çok kullanılan yapıştırıcı/reçine türü hangisidir?",
+   "siklar": [
+    "Fenolik",
+    "Polyurethane (poliüretan)",
+    "Polyester",
+    "Epoxy (epoksi)"
+   ],
+   "dogru": 3,
+   "aciklama": "Epoxy reçineler, havacılık yapıştırıcı ve composite uygulamalarında en yaygın reçine türüdür; oda sıcaklığında kürlenen macunlardan sıcak kürlenen film yapıştırıcılara kadar geniş bir aralıkta kullanılır.",
+   "konu": "Kompozit ve Metal Olmayan Malzemeler- Özellikleri"
+  },
+  {
+   "id": "m6p1-05",
+   "soru": "Kompozit malzemede plakaların birbirinden veya core'den (çekirdek) ayrılmasına ne ad verilir?",
+   "siklar": [
+    "Delamination (delaminasyon)",
+    "Disbond (ayrılma)",
+    "Crazing (ince çatlaklar)",
+    "Ply bridging"
+   ],
+   "dogru": 0,
+   "aciklama": "Delamination, plakanın birbirinden veya core'ten (çekirdek) ayrılmasıdır; disbond ise bağ hattındaki ayrılma, crazing ince yüzey çatlakları, ply bridging ise katmanlar arası köprülenmedir.",
+   "konu": "Kompozit ve Metal Olmayan Malzemelerde Kusurların Tespiti"
+  },
+  {
+   "id": "m6p1-06",
+   "soru": "Kavisli parça kalıptan çıkarıldığında wood'da (ahşap) ne olur?",
+   "siklar": [
+    "Wood daha da sertleşir",
+    "Biraz geri yaylanır",
+    "Wood yüzeyi çatlar",
+    "Şekil kalıcı olarak bozulur"
+   ],
+   "dogru": 1,
+   "aciklama": "Buharla bükülen wood (ahşap) kalıptan çıkarıldığında biraz geri yaylanır; bu nedenle kalıbın kavisinin istenen şekilden daha belirgin olması gerekir.",
+   "konu": "Ahşap Yapılar"
+  },
+  {
+   "id": "m6p1-07",
+   "soru": "Corrosion'a neden olan en yaygın korozif etkenler hangileridir?",
+   "siklar": [
+    "Yağ, gres ve asfalt",
+    "Isı, basınç ve titreşim",
+    "Asitler, alkaliler ve tuzlar",
+    "Gazlar, tozlar ve nem"
+   ],
+   "dogru": 2,
+   "aciklama": "En yaygın korozif etkenler asitler, alkaliler ve tuzlardır; bunların en yaygın ortamları olan atmosfer ve su da etken olabilir.",
+   "konu": "(a) Kimyasal esaslar"
+  },
+  {
+   "id": "m6p1-08",
+   "soru": "Taneler arası korozyon tespit edilen bir parça için uygulanacak işlem nedir?",
+   "siklar": [
+    "Parça hurdaya ayrılır",
+    "Korozyon giderilip parça yeniden kullanıma alınır",
+    "Yüzey zımparalanıp koruyucu kaplama uygulanır",
+    "Gerilim giderme ısıl işlemi uygulanır"
+   ],
+   "dogru": 0,
+   "aciklama": "Intergranular corrosion bulunan her parça hurdaya ayrılmalıdır.",
+   "konu": "(b) Korozyon türleri"
+  },
+  {
+   "id": "m6p1-09",
+   "soru": "Sürekli bir eğik düzlemin silindirin dışına veya içine sarılmasıyla oluşan yapıya ne ad verilir?",
+   "siklar": [
+    "Diş çıkışı",
+    "Vida ekseni",
+    "Konik spiral",
+    "Helix"
+   ],
+   "dogru": 3,
+   "aciklama": "Sürekli eğik düzlem silindire sarıldığında spiral yani helix (helis) oluşur; konik spiral ise konik yüzeyde oluşur.",
+   "konu": "Vida dişleri"
+  },
+  {
+   "id": "m6p1-10",
+   "soru": "Tel diş ek parçalarında kendinden kilitli mid-grip (orta kavramalı) ek hangi renkle hızlıca tanınır?",
+   "siklar": [
+    "Kırmızı boyalıdır",
+    "Gümüş rengi kaplamalıdır",
+    "Sarı boyalıdır",
+    "Mavi boyalıdır"
+   ],
+   "dogru": 0,
+   "aciklama": "Self-locking, mid-grip (kendinden kilitli orta kavramalı) ek, eşleşen vidayı sıkıca tutar ve hızlı tanımak için kırmızı boyalıdır.",
+   "konu": "Cıvatalar, Saplamalar ve Vidalar"
+  }
+ ]
+}
