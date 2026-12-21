@@ -1,0 +1,136 @@
+{
+ "modul": "8",
+ "parca": 1,
+ "sorular": [
+  {
+   "id": "m8-01",
+   "soru": "Havanın hacimce en büyük oranını oluşturan gaz hangisidir?",
+   "siklar": [
+    "Argon",
+    "Nitrogen",
+    "Karbondioksit",
+    "Oxygen"
+   ],
+   "dogru": 1,
+   "aciklama": "Hava hacimce yaklaşık %78 nitrogen, %21 oxygen ve %1 diğer gazlardan oluşur; en büyük pay nitrogen'e aittir.",
+   "konu": "Atmosfer Fiziği"
+  },
+  {
+   "id": "m8-02",
+   "soru": "Acceleration (ivme) nedir?",
+   "siklar": [
+    "Hareketin belirli bir yönde zamana göre oranı",
+    "Süratin sabit kalma durumu",
+    "Kuvvetin kütleye bölümü",
+    "Hızın zamana göre değişme oranı"
+   ],
+   "dogru": 3,
+   "aciklama": "Acceleration (ivme), hızın değişme oranıdır.",
+   "konu": "Aerodinamik"
+  },
+  {
+   "id": "m8-03",
+   "soru": "Upwash profilin hangi bölgesinde oluşur?",
+   "siklar": [
+    "Alt yüzeyinde",
+    "Arkasında",
+    "Önünde",
+    "Üst yüzeyinde"
+   ],
+   "dogru": 2,
+   "aciklama": "Upwash, profilin önünde havanın yukarı sapmasıdır; bu durumda önde point of stagnation (durma noktası) leading edge'in (hücum kenarı) altına spot (kayar).",
+   "konu": "Bernoulli İlkesi ve Ses Altı Akış"
+  },
+  {
+   "id": "m8-04",
+   "soru": "Lift (taşıma) kuvveti bağıl rüzgâra göre hangi yöndedir?",
+   "siklar": [
+    "Her zaman paraleldir",
+    "Gövde eksenine diktir",
+    "Her zaman diktir",
+    "Hücum açısına eşit açıyla eğiktir"
+   ],
+   "dogru": 2,
+   "aciklama": "Lift (taşıma, L): Bağıl rüzgâra (V) her zaman diktir ve uçağın weight'ine (ağırlık, W) karşı koyar.",
+   "konu": "Terimler"
+  },
+  {
+   "id": "m8-05",
+   "soru": "Thrust (itme) hangi motor türleri tarafından üretilir?",
+   "siklar": [
+    "Pervane veya jet türbini",
+    "Piston ve gaz türbini",
+    "Pervane ve piston motor",
+    "Jet ve gaz türbini"
+   ],
+   "dogru": 0,
+   "aciklama": "Thrust, pervane veya jet türbini gibi motorların ürettiği ileri kuvvettir.",
+   "konu": "İtki, Ağırlık ve Aerodinamik Bileşke Kuvvet"
+  },
+  {
+   "id": "m8-06",
+   "soru": "Departure stall (kalkış stalli) İngilizce karşılığı nedir?",
+   "siklar": [
+    "Departure spin",
+    "Departure stall",
+    "Accelerated stall",
+    "Arrival stall"
+   ],
+   "dogru": 1,
+   "aciklama": "Kalkış stalli, kalkış ve tırmanma koşullarını canlandıran departure stall olarak adlandırılır.",
+   "konu": "Kaldırma ve Sürüklemenin Oluşumu: Hücum Açısı, Sürükleme Katsayısı, Kutup Eğrisi, Stall"
+  },
+  {
+   "id": "m8-07",
+   "soru": "Leading edge (hücum kenarı) üzerindeki buz azami taşıma katsayısını nasıl etkiler?",
+   "siklar": [
+    "Değiştirmez",
+    "Artırır",
+    "Yalnızca dolaylı etkiler",
+    "Düşürür"
+   ],
+   "dogru": 3,
+   "aciklama": "Leading edge icing azami taşıma katsayısını ve stall hücum açısını düşürür, bu da stall hızını artırır.",
+   "konu": "Kanat Profili Kirlenmesi: Buz, Kar ve Kırağı"
+  },
+  {
+   "id": "m8-08",
+   "soru": "GX1 ekseni hangi düzlem içindedir?",
+   "siklar": [
+    "Simetri düzlemi",
+    "XY düzlemi",
+    "Z1Y1 düzlemi",
+    "Yatay düzlem"
+   ],
+   "dogru": 0,
+   "aciklama": "GX1 boyuna eksene paralel olup simetri düzlemi içindedir; diğer eksenler farklı düzlemlerde tanımlanır.",
+   "konu": "Uçuş Teorisi"
+  },
+  {
+   "id": "m8-09",
+   "soru": "Glider'da (planör) L/D değeri 30 ise, 1 km alçalma ile kat edilen mesafe ne kadardır?",
+   "siklar": [
+    "30 km",
+    "3 km",
+    "300 km",
+    "10 km"
+   ],
+   "dogru": 0,
+   "aciklama": "Süzülme oranı (L/D) 30 olduğunda, her 1 birim yükseklik kaybına karşılık 30 birim yatay mesafe kat edilir; 1 km alçalma 30 km menzil sağlar.",
+   "konu": "Süzülme Oranı"
+  },
+  {
+   "id": "m8-10",
+   "soru": "Performance (performans) incelemesinde uçağın uçuş durumu nasıldır?",
+   "siklar": [
+    "Dairesel uçuş",
+    "Steady climb (kararlı tırmanma)",
+    "Alçalma manevrası",
+    "Düz ve yatay uçuş"
+   ],
+   "dogru": 3,
+   "aciklama": "Performance hesaplamalarında uçak düz ve yatay uçuştadır; hız vector'ü simetri plane'indedir ve thrust hıza parallel'dir.",
+   "konu": "Sabit Durum Uçuşları ve Performans"
+  }
+ ]
+}

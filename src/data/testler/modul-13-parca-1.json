@@ -1,0 +1,136 @@
+{
+ "modul": "13",
+ "parca": 1,
+ "sorular": [
+  {
+   "id": "m13p1-01",
+   "soru": "Spoiler (spoyler) açıldığında kanat üst yüzeyinde ne olur?",
+   "siklar": [
+    "Akış hızı sabit kalır ve lift değişmez",
+    "Laminer akış güçlenir ve lift artar",
+    "Laminar akışı bozar ve lift'ı (taşıma) azaltır",
+    "Drag (sürükleme) azalır ve lift artar"
+   ],
+   "dogru": 2,
+   "aciklama": "Spoiler açılınca hava akımına yükselir, laminar akışı bozar ve lift'ı azaltır.",
+   "konu": "Uçak aerodinamiği ve uçuş kumandaları"
+  },
+  {
+   "id": "m13p1-02",
+   "soru": "Swash plate düzeneğinin iki ana parçası nelerdir?",
+   "siklar": [
+    "Sabit ve dönen swash plate",
+    "Ön ve arka swash plate",
+    "Dış ve iç swash plate",
+    "Üst ve alt swash plate"
+   ],
+   "dogru": 0,
+   "aciklama": "İki ana parçası vardır: fixed swash plate (sabit swash plate) ve rotating swash plate (dönen swash plate).",
+   "konu": "Döner Kanat Aerodinamiği"
+  },
+  {
+   "id": "m13p1-03",
+   "soru": "Bir strut'a more than iki wheel bağlandığında bu bağlantı mechanism'ına ne ad verilir?",
+   "siklar": [
+    "Shock strut",
+    "Torque link",
+    "Fairing",
+    "Bogie"
+   ],
+   "dogru": 3,
+   "aciklama": "Bogie, bir strut'a more than iki wheel'i bağlayan mechanism'ın adlandırılmasıdır; birden çok wheel ağırlığı daha wide bir alana yayar.",
+   "konu": "Tanımı"
+  },
+  {
+   "id": "m13p1-04",
+   "soru": "Tüm ground lock'lara görünür olmaları için ne takılmalıdır?",
+   "siklar": [
+    "Mavi kurdele",
+    "Red streamer",
+    "Beyaz şerit",
+    "Sarı etiket"
+   ],
+   "dogru": 1,
+   "aciklama": "Ground lock'lara red streamer takılır ve uçuştan önce çıkarılmalıdır; bu, kilitlerin uçuşta unutulmamasını sağlar.",
+   "konu": "Sistemi"
+  },
+  {
+   "id": "m13p1-05",
+   "soru": "WOW kartları hangi tür hassasiyete sahiptir?",
+   "siklar": [
+    "Titreşim",
+    "Elektrostatik",
+    "Termal",
+    "Nem"
+   ],
+   "dogru": 1,
+   "aciklama": "WOW kartları elektrostatik deşarja karşı hassastır; bu nedenle ilgili önlemlere uyulmalıdır.",
+   "konu": "Hava yer algılaması"
+  },
+  {
+   "id": "m13p1-06",
+   "soru": "Vacuum (vakum) sisteminin büyük kısmı nerede bulunur?",
+   "siklar": [
+    "Yolcu kabininin tavanında",
+    "Gösterge panelinin arkasında",
+    "İniş takımı yuvasında",
+    "Kuyruk istifi içinde"
+   ],
+   "dogru": 1,
+   "aciklama": "Vacuum (vakum) sisteminin büyük kısmı gösterge panelinin arkasındadır. Panelin üzerinde dört yollu selector valve (seçici valf), turn and bank selector valve (dönüş ve yatış seçici valfi) ve sistem vacuum gauge (vakum ölçer) bulunur.",
+   "konu": "Pnömatik/Vakum (ATA 36)"
+  },
+  {
+   "id": "m13p1-07",
+   "soru": "Uçuş sırasında fill valve'ın position'ı nasıldır?",
+   "siklar": [
+    "YARIDA AÇIK",
+    "DRENAJ",
+    "KAPALI",
+    "AÇIK"
+   ],
+   "dogru": 2,
+   "aciklama": "Uçuş sırasında fill valve mutlaka KAPALI position'da olmalıdır; bu, tankın havada boşalmasını veya sızmasını engeller.",
+   "konu": "Su/Atık (ATA 38)"
+  },
+  {
+   "id": "m13p1-08",
+   "soru": "Water line (WL) (su hattı) hangi büyüklüğü inç cinsinden ifade eder?",
+   "siklar": [
+    "Genişlik",
+    "Uzunluk",
+    "Ağırlık",
+    "Yükseklik"
+   ],
+   "dogru": 3,
+   "aciklama": "Water line, yer, kabin zemini gibi kolay reference (referans) alınan yatay bir düzlemden dik olarak ölçülen yüksekliktir; inç cinsindendir.",
+   "konu": "Genel kavramlar"
+  },
+  {
+   "id": "m13p1-09",
+   "soru": "Strut (payanda) hangi tür yüke karşı tasarlanmıştır?",
+   "siklar": [
+    "Shear (kesme) yükleri",
+    "Torsion (burulma) yükleri",
+    "Tension (çekme) yükleri",
+    "Compression (basma) yükleri"
+   ],
+   "dogru": 3,
+   "aciklama": "Strut (payanda), compression'ya (basma) direnmek için tasarlanmış stem (çubuk) şeklinde bir takviyedir; tension (çekme) yükünü taşıyan eleman ise tie (bağ)dır.",
+   "konu": "Yapısal Sistemin Esasları"
+  },
+  {
+   "id": "m13p1-10",
+   "soru": "Tipik kurşun-asit pilde her hücre kaç volt üretir?",
+   "siklar": [
+    "3 volt",
+    "4,2 volt",
+    "1,2 volt",
+    "2 volt"
+   ],
+   "dogru": 3,
+   "aciklama": "Kurşun-asit pilde her hücre 2 volt üretir; altı hücreli bir kasada toplam 12 volt elde edilir. 1,2 V NiCd, 4,2 V lityum iyon hücre gerilimidir.",
+   "konu": "Elektrik Gücü (ATA 24)"
+  }
+ ]
+}

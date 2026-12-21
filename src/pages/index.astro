@@ -36,7 +36,7 @@ const satirlar = moduller.map((m) => {
 });
 
 // Örnek adım: hazır olan ilk testin ilk sorusu.
-const ornekTest = testler.sort((a, b) => a.id.localeCompare(b.id))[0];
+const ornekTest = testler.find((t) => t.id === 'modul-14-parca-1') ?? testler.sort((a, b) => a.id.localeCompare(b.id))[0];
 const ornekModul = ornekTest && moduller.find((m) => m.numara === ornekTest.data.modul);
 const ornekSoru = ornekTest?.data.sorular[0];
 

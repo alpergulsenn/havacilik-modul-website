@@ -1,0 +1,136 @@
+{
+ "modul": "9",
+ "parca": 1,
+ "sorular": [
+  {
+   "id": "m9-01",
+   "soru": "İnsan faktörleri konusuna bazı yazarların verdiği alternatif ad nedir?",
+   "siklar": [
+    "ergonomics (ergonomi)",
+    "Biyomekanik",
+    "Antropometri",
+    "Ergonomin"
+   ],
+   "dogru": 0,
+   "aciklama": "Bazı yazarlar konuya \"liveware faktörleri\", bazıları ergonomics der; kimisi bilimsel disiplin, kimisi sistem güvenliğine liveware katkısının bir parçası sayar.",
+   "konu": "İnsan Faktörlerini Dikkate Alma Gereği"
+  },
+  {
+   "id": "m9-02",
+   "soru": "Ana tekerlek vakasında yeni tekerlek yerleştirilirken hangi parça takılmamıştır?",
+   "siklar": [
+    "Jant kapağı",
+    "Pul",
+    "Kilit cıvatası",
+    "Ara parça (spacer)"
+   ],
+   "dogru": 3,
+   "aciklama": "Yeni tekerlek, hâlâ eski tekerleğe bağlı olan ara parça (spacer) takılmadan yerleştirildiğinden somun aks dişlerinde çok aşağıda kalmıştır.",
+   "konu": "İnsan Faktörüne / İnsan Hatasına Bağlı Olay ve Kazalar"
+  },
+  {
+   "id": "m9-03",
+   "soru": "Risk yönetimi adımlarında ilk adım nedir?",
+   "siklar": [
+    "Riski değerlendirmek",
+    "Tehlikeyi belirlemek",
+    "Riski azaltmak",
+    "Önlemleri izlemek"
+   ],
+   "dogru": 1,
+   "aciklama": "Risk yönetimi süreci tehlikenin belirlenmesiyle başlar; raporlar, denetimler, olay araştırmaları ve günlük gözlemler bu aşamada kullanılır.",
+   "konu": "İnsan Faktörleri"
+  },
+  {
+   "id": "m9-04",
+   "soru": "Dirty Dozen, hangi kuruluş için geliştirilen bir MRM eğitim programında tanıtılmıştır?",
+   "siklar": [
+    "EASA",
+    "IATA",
+    "Transport Canada",
+    "FAA"
+   ],
+   "dogru": 2,
+   "aciklama": "Dirty Dozen, Gordon Dupont tarafından Transport Canada için geliştirilen erken MRM (Bakım Kaynak Yönetimi) eğitim programlarından birinde tanıtılmıştır.",
+   "konu": "İnsan Faktörleri"
+  },
+  {
+   "id": "m9-05",
+   "soru": "Gördüğümüz nesnelerden aldığımız information'lerin (bilgi) genel adı nedir?",
+   "siklar": [
+    "Retinal baskılar",
+    "Visual cues (görsel ipuçları)",
+    "Optik signal'ler (sinyal)",
+    "Nerve (sinir) impulsu"
+   ],
+   "dogru": 1,
+   "aciklama": "Visual cues (görsel ipuçları) size (boyut) karşılaştırması, contrast (kontrast) ve visual load (görsel yük) gibi unsurları kapsar; bunlar neyi gördüğümüzü ayırt etmemizi sağlar.",
+   "konu": "Görme"
+  },
+  {
+   "id": "m9-06",
+   "soru": "Ear plug (kulak tıkacı) noise'u gürültüyü en fazla kaç desibel azaltabildiği kabul edilir?",
+   "siklar": [
+    "30 dB",
+    "10 dB",
+    "20 dB",
+    "40 dB"
+   ],
+   "dogru": 2,
+   "aciklama": "Ear plug ile gürültü en fazla 20 dB azaltılabilir. Ear muff ise en fazla 40 dB azaltma kapasitesine sahiptir.",
+   "konu": "İşitme ve Bilgi İşleme"
+  },
+  {
+   "id": "m9-07",
+   "soru": "Duyulara ulaşan uyaranlardan tutarlı bilgi çıkarıldıktan sonra bir eylem seçilmesine ne ad verilir?",
+   "siklar": [
+    "Yargılama",
+    "Decision making (karar verme)",
+    "Algılama",
+    "Problem çözme"
+   ],
+   "dogru": 1,
+   "aciklama": "Decision making (karar verme), uyaranlardan tutarlı bilgi çıkarıldıktan sonra alternatif eylemler arasından birini seçmektir.",
+   "konu": "Dikkat ve Algı, Hafıza ve Klostrofobi, Fiziksel Erişim ve Yükseklik Korkusu"
+  },
+  {
+   "id": "m9-08",
+   "soru": "Airworthiness Notice No. 3 belgesi, LAE'lerin hangi konudaki sorumluluğunu belirtir?",
+   "siklar": [
+    "Eğitim ve yeterlilik ölçütleri",
+    "Maliyet ve bütçe hesaplama yetkileri",
+    "Vardiya planlama ve rotasyon kuralları",
+    "Approval (onay) sorumlulukları"
+   ],
+   "dogru": 3,
+   "aciklama": "Airworthiness Notice No. 3, LAE'lerin onay sorumluluklarını belirtir; onaylayan mühendis işin tatmin edici biçimde yapılıp kaydedilmesini sağlamaktan sorumludur.",
+   "konu": "Sorumluluk: Bireysel ve Grup"
+  },
+  {
+   "id": "m9-09",
+   "soru": "Motivation, bir kişinin yapabileceği ile ne arasındaki farkı yansıtır?",
+   "siklar": [
+    "Yapacağı",
+    "Hayal edeceği",
+    "Planlayacağı",
+    "İsteyeceği"
+   ],
+   "dogru": 0,
+   "aciklama": "Motivation \"bir kişinin yapabileceği ile yapacağı arasındaki farkı\" yansıtır.",
+   "konu": "Motivasyon, Motivasyon Kaybı ve Akran Baskısı"
+  },
+  {
+   "id": "m9-10",
+   "soru": "Culture'ı (kültür) etkilemek için en uygun nokta neresidir?",
+   "siklar": [
+    "Orta kademe yönetim",
+    "Dış denetim birimi",
+    "Alt kademe saha personeli",
+    "Tepedir"
+   ],
+   "dogru": 3,
+   "aciklama": "Culture her zaman tepeden oluşmaz; ancak etkilemek için en iyi nokta tepedir.",
+   "konu": "Kültür Sorunları"
+  }
+ ]
+}

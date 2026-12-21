@@ -1,0 +1,136 @@
+{
+ "modul": "4",
+ "parca": 2,
+ "sorular": [
+  {
+   "id": "m4p2-01",
+   "soru": "Tristörün P-N-P-N yapısında kaç eklem bulunur?",
+   "siklar": [
+    "Beş",
+    "Üç",
+    "İki",
+    "Dört"
+   ],
+   "dogru": 1,
+   "aciklama": "Tristörde P-N-P-N düzeninde PN, NP ve PN olmak üzere toplam üç eklem bulunur; bu üç eklem tristörün anahtarlama davranışını belirler.",
+   "konu": "Diyotlar - Çalışması ve İşlevi"
+  },
+  {
+   "id": "m4p2-02",
+   "soru": "Astable multivibratörün çıkış dalga biçimi nedir?",
+   "siklar": [
+    "Sawtooth wave (testere dişi dalga)",
+    "Sürekli square wave (kare dalga)",
+    "Sine wave (sinüs dalgası)",
+    "Tek darbe"
+   ],
+   "dogru": 1,
+   "aciklama": "Astable multivibratör dışarıdan pulse (darbe) uygulanmadan iki yarı kararlı durum arasında kendiliğinden ve sürekli geçiş yapar; bu nedenle sürekli square wave çıkışı üretir ve free-running (serbest çalışan) multivibratör olarak da adlandırılır.",
+   "konu": "Transistorlar - Filtreler"
+  },
+  {
+   "id": "m4p2-03",
+   "soru": "Üslü yazımda radix noktasının sağındaki ilk basamağın üssü kaçtır?",
+   "siklar": [
+    "-1",
+    "0",
+    "1",
+    "-2"
+   ],
+   "dogru": 0,
+   "aciklama": "Metne göre radix noktasının hemen solundaki rakamın üssü 0'dır; sola gidildikçe birer artar. Noktanın sağındaki ilk basamağın üssü -1'dir.",
+   "konu": "Entegre Devreler - Tanımı ve Çalışma Prensibi"
+  },
+  {
+   "id": "m4p2-04",
+   "soru": "Geri besleme cihazı olmadan açık çevrimle çalışan motorların en yaygını hangisidir?",
+   "siklar": [
+    "Asenkron motor",
+    "Senkron motor",
+    "Adım motoru",
+    "Relüktans motor"
+   ],
+   "dogru": 2,
+   "aciklama": "Feedback device olmadan open-loop (açık çevrim) ile çalışan motorların en yaygını step motor'dur (adım motoru).",
+   "konu": "Yapısı, Çalışma Prensibi ve Kullanımı"
+  },
+  {
+   "id": "m4p2-05",
+   "soru": "Varactor diode (varaktör diyot) gerilimle kontrol edilen hangi devre elemanının karşılığıdır?",
+   "siklar": [
+    "Direnç",
+    "Transformatör",
+    "Bobin",
+    "Capacitor (kondansatör)"
+   ],
+   "dogru": 3,
+   "aciklama": "Varactor diode, gerilimle kontrol edilen capacitor'dür; P-N eklem kapasitesi ters gerilimle değişir.",
+   "konu": "Diyotlar - Çalışması ve İşlevi"
+  },
+  {
+   "id": "m4p2-06",
+   "soru": "NPN transistörde collector current (toplayıcı akımı) emitter current'ının (yayıcı akımı) yaklaşık yüzde kaçından fazladır?",
+   "siklar": [
+    "%90",
+    "%75",
+    "%50",
+    "%99"
+   ],
+   "dogru": 3,
+   "aciklama": "Collector current (toplayıcı akımı, IC) emitter current'ının (yayıcı akımı) %99'undan fazladır; base current (taban akımı) %1'den azdır.",
+   "konu": "Transistorlar - Filtreler"
+  },
+  {
+   "id": "m4p2-07",
+   "soru": "Dijital mantıkta kaç gerilim düzeyi (durum) vardır?",
+   "siklar": [
+    "Dört",
+    "İki (Mantık 1 ve Mantık 0)",
+    "Sınırsız",
+    "Üç"
+   ],
+   "dogru": 1,
+   "aciklama": "Dijital mantıkta yalnızca iki gerilim düzeyi vardır: Mantık 1 (HIGH/TRUE) ve Mantık 0 (LOW/FALSE).",
+   "konu": "Entegre Devreler - Tanımı ve Çalışma Prensibi"
+  },
+  {
+   "id": "m4p2-08",
+   "soru": "Servo motor hangi çevrim tipinde çalışır?",
+   "siklar": [
+    "Açık çevrim",
+    "Kapalı çevrim",
+    "Yarı kapalı çevrim",
+    "Kaskad çevrim"
+   ],
+   "dogru": 1,
+   "aciklama": "Servo motor, tanım gereği closed-loop (kapalı çevrim) ile çalışır: motorun position, hızı veya torku feedback ile kontrol edilir.",
+   "konu": "Yapısı, Çalışma Prensibi ve Kullanımı"
+  },
+  {
+   "id": "m4p2-09",
+   "soru": "Diyotun akım-gerilim ilişkisi hangi fonksiyon şeklindedir?",
+   "siklar": [
+    "Logaritmik",
+    "Üstel",
+    "Doğrusal",
+    "Karesel"
+   ],
+   "dogru": 1,
+   "aciklama": "Diyotun (diode) akım-gerilim ilişkisi üsteldir; küçük bir gerilim artışı akımda büyük artışa yol açar.",
+   "konu": "Diyotlar - Çalışması ve İşlevi"
+  },
+  {
+   "id": "m4p2-10",
+   "soru": "NPN transistörde çoğunluk charge carrier'ları hangisidir?",
+   "siklar": [
+    "Protonlar",
+    "Ion'lar",
+    "Hole'lar",
+    "Electron'lar"
+   ],
+   "dogru": 3,
+   "aciklama": "NPN, iki tür bipolar junction transistor (çift kutuplu eklem transistörü)nden biridir. İnce bir P-tipi tabaka ile ayrılmış iki N-tipi yarı iletkenden oluşur. Çoğunluk charge carrier'ları electron'lar, azınlık charge carrier'ları hole'lardır.",
+   "konu": "Transistorlar - Filtreler"
+  }
+ ]
+}

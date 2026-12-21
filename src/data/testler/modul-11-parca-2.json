@@ -1,0 +1,136 @@
+{
+ "modul": "11",
+ "parca": 2,
+ "sorular": [
+  {
+   "id": "m11p2-01",
+   "soru": "Dikey sabitleyici (fin) hangi tür stabilite sağlar?",
+   "siklar": [
+    "Boyuna (pitch) stabilite",
+    "Yatay (roll) stabilite",
+    "Yönsel veya yanal stabilite",
+    "Termal (ısı) stabilite"
+   ],
+   "dogru": 2,
+   "aciklama": "Dikey stabilizer (fin) yönsel veya yanal stabilite sağlarken, yatay stabilizer (tail plane) boyuna stabilite sağlar.",
+   "konu": "Gövde, Kapılar ve Pencereler (ATA 52/53/56) - (c) Kapılar"
+  },
+  {
+   "id": "m11p2-02",
+   "soru": "Cabin rate of climb (kabin tırmanma oranı) hangi birimle express edilir?",
+   "siklar": [
+    "Dakikadaki knot (kts)",
+    "Saniyedeki metre (m/s)",
+    "Dakikadaki feet (fpm) unit",
+    "Saniyedeki feet (fps)"
+   ],
+   "dogru": 2,
+   "aciklama": "Cabin rate of climb, cabin altitude'daki change speed'i olup dakikadaki feet (fpm) unit cinsinden express edilir.",
+   "konu": "(a) Basınçlandırma"
+  },
+  {
+   "id": "m11p2-03",
+   "soru": "Motorlar çalışırken pressurization sistemini yer testine tabi tutmak için güvenlik amacıyla uçak içinde en az kaç kişi bulunmalıdır?",
+   "siklar": [
+    "Beş",
+    "İki",
+    "Dört",
+    "Üç"
+   ],
+   "dogru": 3,
+   "aciklama": "Motorlar çalışırken pressurization (basınçlandırma) sistemini yer testine tabi tutmak için güvenlik amacıyla uçak içinde en az üç kişi bulunmalıdır.",
+   "konu": "(d) Emniyet ve uyarı cihazları"
+  },
+  {
+   "id": "m11p2-04",
+   "soru": "Acil durum escape slide'ları (tahliye kaydırak) ve life vest (can yeleği) tüpleri hangi gazla basınçlandırılır?",
+   "siklar": [
+    "CO2",
+    "O2",
+    "Argon",
+    "N2"
+   ],
+   "dogru": 0,
+   "aciklama": "Acil durum escape slide'ları ve life vest tüpleri karbon dioksit (CO2) ile basınçlandırılır; diğer gazlar bu sistemlerde kullanılmaz.",
+   "konu": "(b) Kabin ve kargo düzeni"
+  },
+  {
+   "id": "m11p2-05",
+   "soru": "İyonizasyon tipi duman dedektörü hangi elektrik gücüyle çalışır?",
+   "siklar": [
+    "14 volt DC",
+    "115 volt AC",
+    "28 volt AC",
+    "28 volt DC"
+   ],
+   "dogru": 3,
+   "aciklama": "İyonizasyon tipi duman dedektörleri 28 volt DC elektrik gücüyle çalışır; bu, uçak elektrik sisteminin standart gerilim değeridir.",
+   "konu": "(a) Yangın ve duman algılama sistemleri ile yangın söndürme sistemleri"
+  },
+  {
+   "id": "m11p2-06",
+   "soru": "Kanat tasarımında tek ana boyuna üye içeren yapı hangisidir?",
+   "siklar": [
+    "Cantilever",
+    "Multispar",
+    "Monospar",
+    "Box beam"
+   ],
+   "dogru": 2,
+   "aciklama": "Monospar tasarım tek ana boyuna üye içerir; multispar birden fazla, box beam ise ek mukavemet ve form sağlamak için bağlayıcı perdelerle iki ana boyuna üye kullanır.",
+   "konu": "Gövde, Kapılar ve Pencereler (ATA 52/53/56) - (c) Kapılar"
+  },
+  {
+   "id": "m11p2-07",
+   "soru": "Inward relief valve (iç emniyet valfi) hangi negative (negatif) differential (diferansiyel) value'ini (değer) aştığında devreye girer?",
+   "siklar": [
+    "0,5 psid",
+    "0,2 psid",
+    "0,8 psid",
+    "1,0 psid"
+   ],
+   "dogru": 0,
+   "aciklama": "Inward relief valve (iç emniyet valfi), negative (negatif) differential (diferansiyel) 0.5 psid value'ini (değer) aşarsa içeri hava alarak pressure'nı (basıncı) eşitler.",
+   "konu": "(a) Basınçlandırma"
+  },
+  {
+   "id": "m11p2-08",
+   "soru": "Oksijen maskelerinin otomatik olarak düştüğü kabin irtifası kaç feettir?",
+   "siklar": [
+    "11.300",
+    "12.000",
+    "14.000",
+    "15.000"
+   ],
+   "dogru": 2,
+   "aciklama": "14.000 ft'te oxygen masks otomatik olarak düşer.",
+   "konu": "(d) Emniyet ve uyarı cihazları"
+  },
+  {
+   "id": "m11p2-09",
+   "soru": "Seat'lar (koltuk) ray üzerinde hangi büyüklükte artışlarla öne ve arkaya ayarlanabilir?",
+   "siklar": [
+    "3 inç",
+    "0,5 inç",
+    "1 inç",
+    "2 inç"
+   ],
+   "dogru": 2,
+   "aciklama": "Koltuklar ray üzerinde 1 inçlik artışlarla öne ve arkaya ayarlanabilir; böylece farklı configuration'lar (konfigürasyon) sağlanabilir.",
+   "konu": "(b) Kabin ve kargo düzeni"
+  },
+  {
+   "id": "m11p2-10",
+   "soru": "Halon söndürücülerin havacılıkta son derece etkili olmasının nedeni nedir?",
+   "siklar": [
+    "Düşük maliyet",
+    "Düşük toksisite",
+    "Hafif ağırlık",
+    "Yüksek deşarj hızı (HRD)"
+   ],
+   "dogru": 3,
+   "aciklama": "Halon, high rate of discharge (HRD) (yüksek hızlı deşarj) nedeniyle son derece etkilidir; Halon 1211 ve 1301 havacılıkta yaygın olarak kullanılır.",
+   "konu": "(a) Yangın ve duman algılama sistemleri ile yangın söndürme sistemleri"
+  }
+ ]
+}

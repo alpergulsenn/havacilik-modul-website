@@ -1,0 +1,136 @@
+{
+ "modul": "13",
+ "parca": 2,
+ "sorular": [
+  {
+   "id": "m13p2-01",
+   "soru": "Localizer vericisi hangi frekans bandında yayın yapar?",
+   "siklar": [
+    "329.3 ile 335.0 MHz",
+    "75 MHz",
+    "108.0 ile 112.0 MHz",
+    "118.0 ile 137.0 MHz"
+   ],
+   "dogru": 2,
+   "aciklama": "Verici pistin uzak ucundadır. 108.0 ile 112.0 MHz bandında belirli bir frekansta yayın yapar ve yaklaşan uçağı pistin uzatılmış merkez hattına yönlendirir.",
+   "konu": "(a) Otomatik uçuş kontrol esasları"
+  },
+  {
+   "id": "m13p2-02",
+   "soru": "Autothrottle (otomatik gaz), motor itkisini hangi parametrelerle kontrol eder?",
+   "siklar": [
+    "N1, EPR veya hedef hava hızı",
+    "Yalnızca EPR ve motor egzoz sıcaklığı",
+    "Yalnızca N1 rotasyon hızı",
+    "Yalnızca hedef Mach sayısı"
+   ],
+   "dogru": 0,
+   "aciklama": "Her motorun throttle konumu, specific bir itki seviyesini korumak için kontrol edilir; bunun için rotasyon hızı (N1), engine pressure ratio (EPR, motor basınç oranı) veya hedef hava hızı gibi parametreler kullanılır.",
+   "konu": "(b) Otomatik gaz (Autothrottle) sistemleri ve otomatik iniş sistemleri"
+  },
+  {
+   "id": "m13p2-03",
+   "soru": "Frekansın birimi hertz (Hz) olarak adlandırılır; bir hertz, saniyedeki kaç döngüye karşılık gelir?",
+   "siklar": [
+    "Üç",
+    "Bir",
+    "İki",
+    "On"
+   ],
+   "dogru": 1,
+   "aciklama": "Hz, saniyedeki bir döngü sayısını ifade eder; adını Alman fizikçi Heinrich Hertz'in onuruna alır.",
+   "konu": "(a) Haberleşme ve navigasyon sistemlerinin temelleri"
+  },
+  {
+   "id": "m13p2-04",
+   "soru": "ILS sisteminde outer marker beacon'ın (dış işaret feneri) panelde yaktığı ışık rengi nedir?",
+   "siklar": [
+    "Amber",
+    "Beyaz",
+    "Kırmızı",
+    "Mavi"
+   ],
+   "dogru": 3,
+   "aciklama": "Marker beacon'ların paneldeki ışık renkleri outer için mavi, middle için amber ve inner için beyazdır. Amber, middle marker'a aittir.",
+   "konu": "(b) Hava aracı gözetleme sistemlerinin temelleri"
+  },
+  {
+   "id": "m13p2-05",
+   "soru": "Plain flap (düz flap) kapalıyken kanadın hangi bölümünü oluşturur?",
+   "siklar": [
+    "Alt yüzey",
+    "Leading edge (hücum kenarı)",
+    "Trailing edge (firar kenarı)",
+    "Üst yüzey"
+   ],
+   "dogru": 2,
+   "aciklama": "Plain flap (düz flap) kapalıyken kanadın trailing edge'ini (firar kenarı) oluşturur; menteşeli olup trailing edge indirildiğinde camber ve lift (taşıma) artar.",
+   "konu": "(a) Birincil ve ikincil uçuş kumandaları (ATA 27)"
+  },
+  {
+   "id": "m13p2-06",
+   "soru": "Elektrikli trim çoğunlukla hangi yüzeyin konumunu kontrol eder?",
+   "siklar": [
+    "Flap",
+    "Aileron",
+    "Rudder",
+    "Yatay stabilize"
+   ],
+   "dogru": 3,
+   "aciklama": "Elektrikli trim sistemi çoğunlukla yatay stabilizenin konumunu kontrol eder; anahtarlar kolaylık için control yoke üzerindedir.",
+   "konu": "(b) Çalıştırma ve koruma"
+  },
+  {
+   "id": "m13p2-07",
+   "soru": "Fly-by-optics sisteminin diğer adı nedir?",
+   "siklar": [
+    "Fly-by-signal",
+    "Fly-by-light",
+    "Fly-by-cable",
+    "Fly-by-wireless"
+   ],
+   "dogru": 1,
+   "aciklama": "Fly-by-optics, fly-by-light olarak da bilinir.",
+   "konu": "(c) Sistem çalışması"
+  },
+  {
+   "id": "m13p2-08",
+   "soru": "Stationary swash plate'in dönmesini engelleyen parça hangisidir?",
+   "siklar": [
+    "Drive link",
+    "Uniball sleeve",
+    "Pushrod",
+    "Antidrive link"
+   ],
+   "dogru": 3,
+   "aciklama": "Stationary swash plate'in dönmesini antidrive link (antidrive bağlantısı) engeller, ancak her yöne eğilebilir ve dikey hareket edebilir.",
+   "konu": "(d) Döner kanatlı uçuş kontrolleri (ATA 67)"
+  },
+  {
+   "id": "m13p2-09",
+   "soru": "Havası boşaltılıp kapatılmış diyaframa ne ad verilir?",
+   "siklar": [
+    "Kapsül",
+    "Aneroid",
+    "Bourdon",
+    "Körük"
+   ],
+   "dogru": 1,
+   "aciklama": "Havası boşaltılıp kapatılmış diyaframa aneroid denir; altimetrelerin merkezinde bulunur ve statik basınçla genişleyip büzülerek ibreyi döndürür.",
+   "konu": "Göstergeler (ATA 31)"
+  },
+  {
+   "id": "m13p2-10",
+   "soru": "ILS sisteminde outer marker (dış işaret) beacon'ının üzerinden geçildiğinde kokpitte hangi renk lamba yanar?",
+   "siklar": [
+    "Amber",
+    "Kırmızı",
+    "Yeşil",
+    "Mavi"
+   ],
+   "dogru": 3,
+   "aciklama": "Outer marker beacon'ı 400 Hz frekansında modüle edilir ve uçak üzerinden geçildiğinde mavi lamba yanar. Middle marker amber, inner marker ise farklı bir kod ve renk kullanır.",
+   "konu": "(a) Otomatik uçuş kontrol esasları"
+  }
+ ]
+}

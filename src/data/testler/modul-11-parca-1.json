@@ -1,0 +1,136 @@
+{
+ "modul": "11",
+ "parca": 1,
+ "sorular": [
+  {
+   "id": "m11p1-01",
+   "soru": "Basit uçaklarda aileron (kanatçık) kumanda sisteminde hydraulic (hidrolik) veya electric (elektrik) kumanda bulunur mu?",
+   "siklar": [
+    "Bulunmaz",
+    "Sadece electric (elektrik) bulunur",
+    "Her ikisi de bulunur",
+    "Sadece hydraulic (hidrolik) bulunur"
+   ],
+   "dogru": 0,
+   "aciklama": "Basit uçaklarda hydraulic (hidrolik) veya electric (elektrik) kumanda yoktur.",
+   "konu": "(a) Uçak Aerodinamiği ve Uçuş Kumandaları"
+  },
+  {
+   "id": "m11p1-02",
+   "soru": "Spoiler açıldığında laminer flow'u (laminer akış) bozarak hangi kuvveti azaltır?",
+   "siklar": [
+    "Drag (sürükleme)",
+    "Thrust (itme)",
+    "Lift (kaldırma)",
+    "Ağırlık"
+   ],
+   "dogru": 2,
+   "aciklama": "Spoiler, laminer flow'u bozarak lift kuvvetini azaltır ve drag üretir.",
+   "konu": "(b) Uçak, diğer aerodinamik cihazlar"
+  },
+  {
+   "id": "m11p1-03",
+   "soru": "Uçak ile çevresi arasındaki elektriksel potansiyel farkından doğan ışıklı boşalmaya ne ad verilir?",
+   "siklar": [
+    "Swept stroke",
+    "Corona",
+    "İndüklenen akım",
+    "Streaming"
+   ],
+   "dogru": 1,
+   "aciklama": "Corona, uçak ile çevresi arasındaki potansiyel farkından kaynaklanan ışıklı boşalmadır; yakıt-hava karışımını tutuşturabilir.",
+   "konu": "(a) Sistem Yerleşimleri"
+  },
+  {
+   "id": "m11p1-04",
+   "soru": "Yakıtın hacim (litre) değerinin ağırlığa (kg) çevrilmesinde kullanılan fiziksel büyüklük hangisidir?",
+   "siklar": [
+    "Viscosity (viskozite)",
+    "Basınç",
+    "Sıcaklık",
+    "Density (yoğunluk)"
+   ],
+   "dogru": 3,
+   "aciklama": "Yakıt ağırlığı, hacim ile density (yoğunluk) çarpımıyla elde edilir; viscosity (viskozite) akış direncini ifade eder.",
+   "konu": "(b) Yakıt Yönetimi/İşlemleri"
+  },
+  {
+   "id": "m11p1-05",
+   "soru": "Mekanik tipi yakıt miktar ölçümünde her tanka monte edilen çubuğun adı nedir?",
+   "siklar": [
+    "Fuel probe",
+    "Drip stick (yakıt ölçüm çubuğu)",
+    "Bourdon tüpü",
+    "Ratiometer wiper'ı"
+   ],
+   "dogru": 1,
+   "aciklama": "Mekanik ölçümde kullanılan eleman drip stick (yakıt ölçüm çubuğu) adını alır; fuel probe capacitance sisteme, ratiometer wiper'ı ratiometre, Bourdon tüpü basınç göstergesine aittir.",
+   "konu": "(c) Gösterge ve uyarılar"
+  },
+  {
+   "id": "m11p1-06",
+   "soru": "Closed-center system'de (kapalı merkezli sistem) selector valve'lar (seçici valf) nasıl bağlıdır?",
+   "siklar": [
+    "Paralel",
+    "Yarı seri",
+    "Zincirleme",
+    "Seri"
+   ],
+   "dogru": 0,
+   "aciklama": "Closed-center system'de (kapalı merkezli sistem) aktüatörler paralel yerleştirilir ve selector valve'lar (seçici valf) seri değil paralel bağlıdır; bu sayede pompa çalışırken fluid (akışkan) daima basınç altında kalır.",
+   "konu": "(a) Sistem açıklaması"
+  },
+  {
+   "id": "m11p1-07",
+   "soru": "Closed-center system'de (kapalı merkezli sistem) aktüatörler nasıl yerleştirilmiştir?",
+   "siklar": [
+    "Dairesel",
+    "Paralel",
+    "Seri",
+    "Halka"
+   ],
+   "dogru": 1,
+   "aciklama": "Closed-center system'lerde aktüatörler paralel bağlanır; selector valve'lar da seri değil paralel konfigürasyonda yer alır.",
+   "konu": "(b) Sistem çalışması (1)"
+  },
+  {
+   "id": "m11p1-08",
+   "soru": "Uçuşta karşılaşılan iki buz türü hangileridir?",
+   "siklar": [
+    "Clear ice ve rime ice (rime buzu)",
+    "Rime ice ve hail",
+    "Clear ice ve glaze ice",
+    "Glaze ice ve hoar frost (kırağı)"
+   ],
+   "dogru": 0,
+   "aciklama": "Uçuşta iki buz türü görülür: clear ice ve rime ice; glaze ice, hoar frost ve hail ise yer veya farklı koşullarda oluşan türlerdir.",
+   "konu": "(a) İlkeler"
+  },
+  {
+   "id": "m11p1-09",
+   "soru": "Type-I de-icing sıvısının standart rengi nedir?",
+   "siklar": [
+    "Renksiz",
+    "Yeşil",
+    "Beyaz/soluk sarı",
+    "Turuncu"
+   ],
+   "dogru": 3,
+   "aciklama": "Type-I (Tip-1) turuncudur.",
+   "konu": "(b) Buzlanmayı giderici sistemler"
+  },
+  {
+   "id": "m11p1-10",
+   "soru": "Ön camlardan yağmuru uzaklaştırmada kullanılan yöntemlerden biri hangisidir?",
+   "siklar": [
+    "Jet blast",
+    "Chemical rain repellent",
+    "Hydrophobic yüzey kaplaması",
+    "Windshield wiper"
+   ],
+   "dogru": 3,
+   "aciklama": "Windshield wiper, camı silen yağmur giderme yöntemidir.",
+   "konu": "(d) Silecek sistemleri"
+  }
+ ]
+}

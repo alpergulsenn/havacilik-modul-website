@@ -1,0 +1,136 @@
+{
+ "modul": "5",
+ "parca": 2,
+ "sorular": [
+  {
+   "id": "m5p2-01",
+   "soru": "ASCII kodu kaç bit kullanır?",
+   "siklar": [
+    "5",
+    "10",
+    "7",
+    "8"
+   ],
+   "dogru": 2,
+   "aciklama": "ASCII 7 bit kullanır; 7 bit 128 farklı kod birleşimi verir. Klavyede basılan her tuş bu koda çevrilir.",
+   "konu": "Numaralandırma Sistemleri"
+  },
+  {
+   "id": "m5p2-02",
+   "soru": "D/A dönüştürücünün genel amacı nedir?",
+   "siklar": [
+    "Analog sinyali dijital sözcüğe dönüştürmek",
+    "Dijital değere karşılık gelen analog çıkış sinyali üretmek",
+    "Dijital veriyi ikili koda çevirmek",
+    "Analog sinyalin gerilim düzeyini yükseltmek"
+   ],
+   "dogru": 1,
+   "aciklama": "D/A dönüştürücünün temel işlevi, dijital dünyadaki bir sayıyı analog dünyada kullanılabilir bir gerilim veya akım sinyaline dönüştürmektir. Analogu dijite çevirmek A/D dönüştürücünün görevidir.",
+   "konu": "Veri Dönüştürme"
+  },
+  {
+   "id": "m5p2-03",
+   "soru": "ARINC 629 veri yolunun hızı kaç Mb/s'dir?",
+   "siklar": [
+    "2",
+    "4",
+    "1",
+    "0,5"
+   ],
+   "dogru": 0,
+   "aciklama": "ARINC 629, 2 Mb/s ile çalışır; yani MIL-STD-1553B'nin iki katı veri hızına sahiptir.",
+   "konu": "Veri Yolları"
+  },
+  {
+   "id": "m5p2-04",
+   "soru": "S-R flip-flop için S = 1 ve R = 0 girişlerinde Q çıkışı hangi duruma geçer?",
+   "siklar": [
+    "Değişmez",
+    "Belirsiz",
+    "0 (reset)",
+    "1 (set)"
+   ],
+   "dogru": 3,
+   "aciklama": "S = 1, R = 0: Q exit 1 olur.",
+   "konu": "Tanımlama ve Uygulamalar"
+  },
+  {
+   "id": "m5p2-05",
+   "soru": "PC konnektörde tipik ekleme kaybı (IL) kaç desibeldir?",
+   "siklar": [
+    "0,25",
+    "0,05",
+    "2,5",
+    "1,0"
+   ],
+   "dogru": 0,
+   "aciklama": "Fiziksel temas çalışmasında insertion loss tipik olarak 0,25 dB civarındadır.",
+   "konu": "Fiber Optik"
+  },
+  {
+   "id": "m5p2-06",
+   "soru": "Dört bitlik gruba ne ad verilir?",
+   "siklar": [
+    "Word",
+    "Byte",
+    "Bit",
+    "Nibble"
+   ],
+   "dogru": 3,
+   "aciklama": "Dört bit bir nibble, iki nibble (sekiz bit) bir byte eder.",
+   "konu": "Numaralandırma Sistemleri"
+  },
+  {
+   "id": "m5p2-07",
+   "soru": "Nicemleme aralığının (quantisation interval) tanımı hangisidir?",
+   "siklar": [
+    "Düzeyler arasındaki fark",
+    "Giriş değer aralığının toplam genişliği",
+    "Sözcükteki 1 bitlerinin toplam sayısı",
+    "Kodun değiştiği düzeyler"
+   ],
+   "dogru": 0,
+   "aciklama": "Nicemleme aralığı, ardışık iki nicemleme düzeyi arasındaki gerilim farkıdır. Kodun değiştiği düzeyler ise nicemleme düzeyini (quantisation level) ifade eder.",
+   "konu": "Veri Dönüştürme"
+  },
+  {
+   "id": "m5p2-08",
+   "soru": "ARINC 429 hangi parite tipini kullanır?",
+   "siklar": [
+    "Çift parite",
+    "Tek parite",
+    "Parite kullanmaz",
+    "Hem tek hem çift parite"
+   ],
+   "dogru": 1,
+   "aciklama": "ARINC 429 odd parity (tek parite) kullanır: kelimedeki mantık 1'lerin toplamı tek olmalıdır.",
+   "konu": "Veri Yolları"
+  },
+  {
+   "id": "m5p2-09",
+   "soru": "Elektronik sistemlerde durum 0'ın gösterildiği tipik gerilim aralığı nedir?",
+   "siklar": [
+    "0,0 – 0,4 V",
+    "0,4 – 2,4 V",
+    "2,4 – 5,0 V",
+    "0,0 – 2,4 V"
+   ],
+   "dogru": 0,
+   "aciklama": "Durum 0, 0,0 V ile 0,4 V arasındaki gerilim aralığıyla temsil edilir; 2,4 – 5,0 V aralığı durum 1'e aittir.",
+   "konu": "Tanımlama ve Uygulamalar"
+  },
+  {
+   "id": "m5p2-10",
+   "soru": "Fiber optiğin uçak için en önemli avantajı hangisidir?",
+   "siklar": [
+    "Geniş bant",
+    "Hafiflik",
+    "HIRF bağışıklığı",
+    "Girişim bağışıklığı"
+   ],
+   "dogru": 2,
+   "aciklama": "Yüksek yoğunluklu yayılan alanlara (HIRF) bağışıklık, özellikle fly-by-wire gibi kritik uygulamalarda uçak için en belirleyici avantajdır; geniş bant, hafiflik ve genel girişim bağışıklığı da avantajlar arasında olsa da en önemlisi HIRF bağışıklığıdır.",
+   "konu": "Fiber Optik"
+  }
+ ]
+}

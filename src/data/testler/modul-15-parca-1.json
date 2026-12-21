@@ -1,0 +1,136 @@
+{
+ "modul": "15",
+ "parca": 1,
+ "sorular": [
+  {
+   "id": "m15p1-01",
+   "soru": "Nozzle (lüle) boğazında hava akışı hangi hıza ulaştığında nozzle'ın choked (boğulduğu) kabul edildiği belirtilir?",
+   "siklar": [
+    "Mach 0.8",
+    "Mach 0.5",
+    "Mach 1 (ses hızı)",
+    "Mach 1.4"
+   ],
+   "dogru": 2,
+   "aciklama": "Gaz ducting'in (kanal) en dar kesitinde sonik hıza ulaştığında, aşağı akış basınç değişimiyle hızın daha fazla artırılması mümkün olmaz ve nozzle'ın (lüle) choked (boğulduğu) kabul edilir.",
+   "konu": "Temel Esaslar"
+  },
+  {
+   "id": "m15p1-02",
+   "soru": "Harici ve dahili sıkıştırma girişleri hangi adla da bilinir?",
+   "siklar": [
+    "Konverjan giriş",
+    "Bölünmüş giriş",
+    "Plug (fişek) giriş",
+    "Değişken geometri giriş"
+   ],
+   "dogru": 2,
+   "aciklama": "Bu girişler plug giriş olarak da bilinir ve bazı uygulamalarda fişek konumu Mach sayısına göre değiştirilebilir.",
+   "konu": "Hava Girişi"
+  },
+  {
+   "id": "m15p1-03",
+   "soru": "Axial flow compressor'de (eksenel akışlı kompresör) bir compression stage (kompresyon kademesi) nasıl tanımlanır?",
+   "siklar": [
+    "Bir rotor-iki stator kademesi",
+    "Bir rotor-stator kademesi",
+    "İki rotor kademesi",
+    "İki stator-iki rotor kademesi"
+   ],
+   "dogru": 1,
+   "aciklama": "Axial flow compressor'de her kademe bir rotor kanat grubu ve bir stator kanat grubundan oluşur; basınç oranı yaklaşık 1.2:1'dir.",
+   "konu": "Kompresörler"
+  },
+  {
+   "id": "m15p1-04",
+   "soru": "Primary bölgedeki sıcaklık yaklaşık kaç dereceye ulaşır?",
+   "siklar": [
+    "2500°C",
+    "1200°C",
+    "1500°C",
+    "2000°C"
+   ],
+   "dogru": 3,
+   "aciklama": "Bu sıcaklık türbin kılavuz kanatları için çok yüksek olduğundan dilution air ve soğutma havasıyla güvenli seviyeye düşürülür.",
+   "konu": "Yanma Bölümü"
+  },
+  {
+   "id": "m15p1-05",
+   "soru": "Nozzle guide vane'lerin en önemli malzeme özelliği nedir?",
+   "siklar": [
+    "Isıya dayanıklılık",
+    "Düşük yoğunluk",
+    "Esneklik",
+    "Yüksek elektrik iletkenliği"
+   ],
+   "dogru": 0,
+   "aciklama": "Nozzle guide vane'ler statik oldukları için en önemli özellikleri ısıya dayanıklılık olmalarıdır; nickel-based alloy'lardan yapılırlar ve ceramic coating ile air cooling uygulanır.",
+   "konu": "Türbin Bölümü"
+  },
+  {
+   "id": "m15p1-06",
+   "soru": "Thrust reverser (itme tersleyici) sisteminde, egzoz gazlarının yeniden yönlendirildiği toplam açı yaklaşık kaç derecedir?",
+   "siklar": [
+    "45 derece",
+    "90 derece",
+    "180 derece",
+    "135 derece"
+   ],
+   "dogru": 3,
+   "aciklama": "Thrust reverser'lar motor exhaust hava akışını yaklaşık 135 derece yeniden yönlendirir. Bu yönlendirme, akışın boyuna eksenle 45 derece açı yaparak ileriye saptırılmasına neden olur; 45 derece saptırma açısıdır, 135 derece ise toplam yönlendirme açısıdır.",
+   "konu": "Egzoz"
+  },
+  {
+   "id": "m15p1-07",
+   "soru": "1 mm²/s değeri hangi viskozite birimine eşittir?",
+   "siklar": [
+    "100 cS",
+    "10 cS",
+    "1 cS",
+    "0,1 cS"
+   ],
+   "dogru": 2,
+   "aciklama": "SI birim sisteminde viskozite mm²/s olarak verilir; 1 mm²/s = 1 cS eşitliği geçerlidir.",
+   "konu": "Yağlayıcılar ve Yakıtlar"
+  },
+  {
+   "id": "m15p1-08",
+   "soru": "Yağ sisteminin alt sistemlerinden biri hangisidir?",
+   "siklar": [
+    "Soğutma alt sistemi",
+    "Doldurma alt sistemi",
+    "Basınç ayar alt sistemi",
+    "Scavenge sub-system (süpürme alt sistemi)"
+   ],
+   "dogru": 3,
+   "aciklama": "Yağ sistemi genel olarak üç alt sisteme ayrılır: - Suction sub-system (emiş alt sistemi) - Pressure sub-system (basınç alt sistemi) - Scavenge sub-system (süpürme alt sistemi)",
+   "konu": "Yağlama Sistemleri"
+  },
+  {
+   "id": "m15p1-09",
+   "soru": "Yakıt atomizasyon verimliliği, meme üzerindeki hangi büyüklüğün karesiyle değişir?",
+   "siklar": [
+    "Basınç artışı",
+    "Basınç düşüşü",
+    "Sıcaklık farkı",
+    "Debisel hız"
+   ],
+   "dogru": 1,
+   "aciklama": "Kare Kanun gereği yakıt atomizasyon verimliliği meme üzerindeki basınç düşüşünün karesiyle değişir; basınç yarıya düşerse verim dört kat azalır.",
+   "konu": "Yakıt Sistemleri"
+  },
+  {
+   "id": "m15p1-10",
+   "soru": "Çok sıcak yüzeylerin soğuk havayla ani soğutulması hangi hasara yol açabilir?",
+   "siklar": [
+    "Thermal shock (termal şok)",
+    "Fatik çatlağı",
+    "Korozyon",
+    "Termal genleşme"
+   ],
+   "dogru": 0,
+   "aciklama": "Ani sıcaklık düşüşü thermal shock ve yapısal hasara yol açabilir; korozyon ve fatik bu mekanizmayla ilişkili değildir.",
+   "konu": "Hava Sistemleri"
+  }
+ ]
+}

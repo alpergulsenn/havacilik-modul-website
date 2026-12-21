@@ -3,73 +3,34 @@
  "parca": 1,
  "sorular": [
   {
-   "id": "m14p1-0260a271",
-   "soru": "Pervane sökme işleminde yeniden takılacaksa gövde ve motor flanşı üzerine neden işaret konulur?",
+   "id": "m14-01",
+   "soru": "Torque effect (tork etkisi) uçağı hangi yönde zorlar?",
    "siklar": [
-    "Pala açısının ölçülmesi için",
-    "Cıvata tork değerinin kaydedilmesi için",
-    "Montaj sırasının belirlenmesi için",
-    "Dinamik dengenin bozulmaması için"
+    "Burun aşağı (pitch down) hareketine",
+    "Dönüş yönünün tersine roll (yatış) yapmaya",
+    "Dönüş yönünde roll (yatış) yapmaya",
+    "Dönüş yönünün tersine yaw (sapma) yapmaya"
    ],
-   "dogru": 3,
-   "aciklama": "Pervane, dinamik dengesinin korunması için aynı konumda yeniden takılmalıdır; işaretler bu konumun korunmasını sağlar.",
+   "dogru": 1,
+   "aciklama": "Propeller (pervane) dönerken fuselage'a (gövde) ters yönde bir tork uygular ve uçak, dönüş yönünün tersine roll (yatış) yapar.",
    "konu": "Pervane Sistemleri"
   },
   {
-   "id": "m14p1-0552b8f9",
-   "soru": "Karbon fiber pervaneler yük altında neden verimlilik avantajı sağlar?",
+   "id": "m14-02",
+   "soru": "Enerjinin standart birimi nedir?",
    "siklar": [
-    "Daha ağırdırlar",
-    "Daha kalın profillere sahiptirler",
-    "Daha az esnerler",
-    "Daha hızlı dönerler"
+    "Newton (N)",
+    "Joule (J)",
+    "Watt (W)",
+    "Pascal (Pa)"
    ],
-   "dogru": 2,
-   "aciklama": "Karbon fiber, yük altında karbon veya ahşaba kıyasla daha az esner; bu sayede pala profili tasarlandığı şekli korur ve verimlilik düşmez.",
-   "konu": "Pervane Sistemleri"
-  },
-  {
-   "id": "m14p1-034dbf79",
-   "soru": "Merkez kesitinde çapı minimuma inen boruya ne ad verilir?",
-   "siklar": [
-    "Venturi",
-    "Yakınsak kanal (converging duct)",
-    "Boğaz (throat)",
-    "Iraksak kanal (diverging duct)"
-   ],
-   "dogru": 0,
-   "aciklama": "Merkez kesitinde çapı minimuma inen boruya venturi denir; kesit alanının azaldığı geçide yakınsak kanal, genişleyen geçide ıraksak kanal ad verilir.",
+   "dogru": 1,
+   "aciklama": "Enerjinin standart birimi joule'dür; 1 joule, 1 newtonluk kuvvetin bir nesneyi kuvvet yönünde 1 metre hareket ettirmesiyle aktarılan enerjidir.",
    "konu": "Türbinli Motorlar"
   },
   {
-   "id": "m14p1-06543e90",
-   "soru": "Brayton Çevrimi hangi başka adla da anılır?",
-   "siklar": [
-    "Sabit Basınç Çevrimi (Constant Pressure Cycle)",
-    "Sabit Hacim Çevrimi (Constant Volume Cycle)",
-    "Karşıt Çevrim (Reversed Cycle)",
-    "Sabit Sıcaklık Çevrimi (Isothermal Cycle)"
-   ],
-   "dogru": 0,
-   "aciklama": "Brayton Çevrimi, türbin motoru gaz akış özelliklerini açıklayan Basınç/Hacim ilişkisini verir ve Sabit Basınç Çevrimi olarak da adlandırılır.",
-   "konu": "Türbinli Motorlar"
-  },
-  {
-   "id": "m14p1-0adf652e",
-   "soru": "Su buharının kuru havaya göre yoğunluğu yaklaşık kaç kg/m³'tür?",
-   "siklar": [
-    "0,55",
-    "0,75",
-    "1,20",
-    "0,35"
-   ],
-   "dogru": 0,
-   "aciklama": "Su buharı kuru havadan daha düşük yoğunluğa sahiptir (yaklaşık 0,55 kg/m³); bu nedenle nem arttıkça genel hava yoğunluğu ve itme kuvveti azalır.",
-   "konu": "Türbinli Motorlar"
-  },
-  {
-   "id": "m14p1-04b7c40d",
-   "soru": "APU'nun ürettiği elektrik gücün gerilim ve frekans değerleri nelerdir?",
+   "id": "m14-03",
+   "soru": "APU (yardımcı güç ünitesi) tarafından üretilen elektrik gücünün gerilim ve frekans değerleri nelerdir?",
    "siklar": [
     "230 V AC, 50 Hz",
     "28 V DC, 400 Hz",
@@ -77,60 +38,99 @@
     "115 V AC, 400 Hz"
    ],
    "dogru": 3,
-   "aciklama": "APU jeneratörü, uçak elektrik sisteminin standart değerleri olan 115 V AC ve 400 Hz üretir. 50 Hz sivil şebeke frekansına aittir, uçaklarda kullanılmaz.",
+   "aciklama": "APU (yardımcı güç ünitesi) uçağa 115 V AC, 400 Hz elektrik gücü sağlar.",
    "konu": "Yardımcı Güç Üniteleri (APU'lar)"
   },
   {
-   "id": "m14p1-0a354254",
-   "soru": "Asılı startın çoğunlukla nedeni aşağıdakilerden hangisidir?",
+   "id": "m14-04",
+   "soru": "Dört zamanlı çevrimde compression (sıkıştırma) strokunda valve'lerin (sübap) durumu nedir?",
    "siklar": [
-    "Yanma odasına aşırı zengin yakıt/hava karışımı girmesi",
-    "Egzoz sisteminde tıkanıklık oluşması",
-    "Kompresör kanatlarında buz birikmesi",
-    "Starter gücünün yetersizliği veya starter'ın erken devre dışı kalması"
-   ],
-   "dogru": 3,
-   "aciklama": "Asılı startta starter motoru kendi kendine hızlanmadan devre dışı kaldığı veya yetersiz tork ürettiği için devir yükselmez; zengin karışım sıcak start nedenidir.",
-   "konu": "Yardımcı Güç Üniteleri (APU'lar)"
-  },
-  {
-   "id": "m14p1-1362ebfb",
-   "soru": "APU besleme kanalında bulunabilen vana hangisidir?",
-   "siklar": [
-    "Tahliye vanası (relief valve)",
-    "By-pass vanası (bypass valve)",
-    "Karışım vanası (mixing valve)",
-    "Kelepçe vanası (clamp valve)"
+    "Her iki valve kapalı",
+    "Exhaust valve (egzoz sübabı) açık",
+    "Inlet valve (emme sübabı) açık",
+    "Her iki valve açık"
    ],
    "dogru": 0,
-   "aciklama": "APU besleme kanalında basınç aşımını önlemek için tahliye vanası (relief valve) bulunabilir; bu vana aşırı basıncı atmosfere tahliye eder.",
-   "konu": "Yardımcı Güç Üniteleri (APU'lar)"
-  },
-  {
-   "id": "m14p1-0289efda",
-   "soru": "İki zamanlı motorlarda dört temel olayın (emme, sıkıştırma, güç, egzoz) gerçekleştiği krank mili devri sayısı kaçtır?",
-   "siklar": [
-    "Bir tam devir",
-    "İki tam devir",
-    "Üç tam devir",
-    "Yarım devir"
-   ],
-   "dogru": 0,
-   "aciklama": "İki zamanlı motorlarda tüm dört olay pistonun yalnızca iki strokunda ve krank milinin bir tam devrinde tamamlanır; dört zamanlı motorlarda ise iki devir gerekir.",
+   "aciklama": "Compression strokunda iki valve (sübap) de kapalıdır; piston BDC'den (alt ölü nokta) TDC'ye (üst ölü nokta) çıkar ve karışımı combustion chamber'da (yanma odası) sıkıştırır.",
    "konu": "Piston Motorlar"
   },
   {
-   "id": "m14p1-1234fe12",
-   "soru": "Dizel motorlarda soğuk havada çalıştırmayı kolaylaştırmak için her silindirde kullanılan bileşen hangisidir?",
+   "id": "m14-05",
+   "soru": "Hibrit sistemlerde elektrik gücünün kullanımı uçuş sırasında neyi sağlar?",
    "siklar": [
-    "Basınç regülatör vanası",
-    "Termal sensör",
-    "Ateşleme bujisi (spark plug)",
-    "Kızdırma bujisi (glow plug)"
+    "zero local emissions (sıfır yerel emisyon) üretilmesi",
+    "tamamen sıfır yakıt tüketimi",
+    "sıfır gürültü seviyesi",
+    "sınırsız uçuş menzili"
+   ],
+   "dogru": 0,
+   "aciklama": "Elektrik gücü uçuş sırasında zero local emissions (sıfır yerel emisyon) üretir; ancak bu, yakıt tüketiminin sıfır olduğu veya gürültünün tamamen ortadan kalktığı anlamına gelmez.",
+   "konu": "Elektrikli ve Hibrit Motorlar"
+  },
+  {
+   "id": "m14-06",
+   "soru": "Yakıt kontrolünün iki temel bölümü nedir?",
+   "siklar": [
+    "Basınç ve akış",
+    "Algılama ve kontrol",
+    "Güç ve tork",
+    "Computing (hesaplama) ve metering (ölçüm)"
    ],
    "dogru": 3,
-   "aciklama": "Kızdırma bujisi, soğuk havada sıkıştırma sıcaklığının tutuşma noktasına ulaşmaması durumunda yakıtın tutuşmasını sağlar; dizel motorlarda kıvılcım bujisi bulunmaz.",
-   "konu": "Piston Motorlar"
+   "aciklama": "Yakıt kontrolünün computing (hesaplama) ve metering (ölçüm) olmak üzere iki bölümü bulunur. Algılama/kontrol veya basınç/akış metindeki ikili sınıflandırma değildir.",
+   "konu": "Motor Kontrolü"
+  },
+  {
+   "id": "m14-07",
+   "soru": "EGT (egzoz gazı sıcaklığı) ölçümünde thermocouple'lar (termokupl) birbirine nasıl bağlanır?",
+   "siklar": [
+    "Seri",
+    "Paralel",
+    "Yıldız",
+    "Üçgen"
+   ],
+   "dogru": 1,
+   "aciklama": "Tüm thermocouple'lar (termokupl) paralel bağlanarak ortalama EGT sinyali iletir; bu düzen tek bir sensör arızasında göstergenin tamamen kaybolmasını önler.",
+   "konu": "Elektrikli/Elektronik Motor Gösterge Sistemleri"
+  },
+  {
+   "id": "m14-08",
+   "soru": "Piston engine'de (pistonlu motor) distributor (distribütör) rotoru motor hızının hangi oranında döner?",
+   "siklar": [
+    "Üçte ikisinde (two-thirds speed)",
+    "Yarısında (half-speed)",
+    "Aynı hızda (full-speed)",
+    "İki katında (double-speed)"
+   ],
+   "dogru": 1,
+   "aciklama": "Distributor (distribütör), magneto shaft'ının (mil) hızı ne olursa olsun daima motor hızının yarısında (half-speed) döner.",
+   "konu": "Çalıştırma ve Ateşleme Sistemleri"
+  },
+  {
+   "id": "m14-09",
+   "soru": "Propeller'ın (pervane) temel işlevi nedir?",
+   "siklar": [
+    "Motorun mekanik titreşimini sönümlemek",
+    "Hava akışını yönlendirerek drag'i (sürükleme) azaltmak",
+    "Motor gücünü yararlı thrust'a (itme) çevirmek",
+    "Uçağı havada tutmak için lift (taşıma) üretmek"
+   ],
+   "dogru": 2,
+   "aciklama": "Propeller (pervane), motor gücünü yararlı thrust'a (itme) çevirmekle görevlidir.",
+   "konu": "Pervane Sistemleri"
+  },
+  {
+   "id": "m14-10",
+   "soru": "Newton'ın ikinci hareket kanunu hangi formülle ifade edilir?",
+   "siklar": [
+    "F = m × a",
+    "F = m ÷ a",
+    "F = m + a",
+    "F = a ÷ m"
+   ],
+   "dogru": 0,
+   "aciklama": "Newton'ın ikinci kanununa göre kuvvet, kütle ile ivmenin çarpımına eşittir; momentumdaki değişim oranı uygulanan kuvvete orantılıdır.",
+   "konu": "Türbinli Motorlar"
   }
  ]
 }

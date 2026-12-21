@@ -1,0 +1,136 @@
+{
+ "modul": "6",
+ "parca": 2,
+ "sorular": [
+  {
+   "id": "m6p2-01",
+   "soru": "Hardness testi sonucu yüzeyde ne oluşur?",
+   "siklar": [
+    "Metalik toz tabakası",
+    "İnce bir çatlak",
+    "Küçük bir çukur",
+    "Yüzey kabarması"
+   ],
+   "dogru": 2,
+   "aciklama": "Hardness testi tahribatlı bir yöntemdir; ölçüm sırasında yüzeyde küçük bir çukur kalır.",
+   "konu": "(b) Demirli Malzemelerin Test Edilmesi"
+  },
+  {
+   "id": "m6p2-02",
+   "soru": "Isıl işlemle iyileştirilmiş alaşımlı çelik parçaların bir örneği hangisidir?",
+   "siklar": [
+    "Titanyum fan bıçakları",
+    "Uçak cıvataları",
+    "Alüminyum kanat kaplamaları",
+    "Magnezyum çerçeve parçaları"
+   ],
+   "dogru": 1,
+   "aciklama": "Isıl işlemle iyileştirilmiş alaşımlı çelik parçalara kaynak yapılmaz; uçak cıvataları ve gergi uçları bu gruba örnektir.",
+   "konu": "(c) Onarım ve Muayene Prosedürleri (Demirli)"
+  },
+  {
+   "id": "m6p2-03",
+   "soru": "Brinell test cihazında kullanılan sertleştirilmiş bilyenin çapı kaç milimetredir?",
+   "siklar": [
+    "8 mm",
+    "6 mm",
+    "10 mm",
+    "12 mm"
+   ],
+   "dogru": 2,
+   "aciklama": "Brinell test cihazında sertleştirilmiş küresel bilyenin çapı 10 mm'dir (0,393 7 inch).",
+   "konu": "(b) Demir Dışı Malzemelerin Test Edilmesi"
+  },
+  {
+   "id": "m6p2-04",
+   "soru": "Küçük kaplama çatlakları genellikle hangi yönde ilerler?",
+   "siklar": [
+    "Rivet'lerden uzaklaşacak şekilde",
+    "Kanat köküne doğru",
+    "Gövde ekseni boyunca paralel",
+    "Rivet'lere doğru"
+   ],
+   "dogru": 0,
+   "aciklama": "Küçük kaplama çatlakları titreşimden kaynaklanır ve sıklıkla rivet'lerden uzaklaşacak şekilde ilerler.",
+   "konu": "(c) Onarım ve Muayene Prosedürleri (Demir Dışı)"
+  },
+  {
+   "id": "m6p2-05",
+   "soru": "Prepreg cam kumaş hangi sıcaklığın altında dondurucuda saklanmalıdır?",
+   "siklar": [
+    "5°C",
+    "-18°C",
+    "0°C",
+    "-10°C"
+   ],
+   "dogru": 1,
+   "aciklama": "Prepreg cam kumaş -18°C veya altında dondurucuda saklanır.",
+   "konu": "(c) Onarım ve muayene prosedürleri"
+  },
+  {
+   "id": "m6p2-06",
+   "soru": "Kumaş bağlama aralığı normalde kaç inçtir?",
+   "siklar": [
+    "3",
+    "1,5",
+    "12",
+    "6"
+   ],
+   "dogru": 0,
+   "aciklama": "Standart stringing (bağlama) aralığı 3 inçtir; slipstream (sürüklenme) bölgesinde veya 2000 lb üzeri uçaklarda 1,5 inçe indirilir.",
+   "konu": "Kumaş kaplama"
+  },
+  {
+   "id": "m6p2-07",
+   "soru": "Yay bakımında bitişik parçalara sürtünmeyle oluşan aşınma türüne ne ad verilir?",
+   "siklar": [
+    "Yorulma çatlaklanması",
+    "Galvanik korozyon",
+    "Fretting",
+    "Temper kaybı"
+   ],
+   "dogru": 2,
+   "aciklama": "Bitişik parçalara fretting (sürtünme aşınması) yay bakımında kontrol edilen hasar türlerindendir.",
+   "konu": "Yaylar"
+  },
+  {
+   "id": "m6p2-08",
+   "soru": "Tensile strength arttıkça hardness nasıl değişir?",
+   "siklar": [
+    "Değişmez",
+    "Genelde azalır",
+    "Genelde artar",
+    "Önce azalır sonra artar"
+   ],
+   "dogru": 2,
+   "aciklama": "Tensile strength yükseldikçe hardness genellikle artar; ancak çok yumuşak veya çok hard çelikte hardness testi uygun değildir.",
+   "konu": "(b) Demirli Malzemelerin Test Edilmesi"
+  },
+  {
+   "id": "m6p2-09",
+   "soru": "Çelik boru yapılarında onarım yöntemi nasıl belirlenir?",
+   "siklar": [
+    "Onaylı bakım verisine göre seçilir",
+    "Operatörün tercihine göre seçilir",
+    "Yakındaki parça tipine göre belirlenir",
+    "Hasarın görsel şiddetine göre belirlenir"
+   ],
+   "dogru": 0,
+   "aciklama": "Çelik boru yapılarında onarım yöntemi onaylı bakım verisine göre seçilir.",
+   "konu": "(c) Onarım ve Muayene Prosedürleri (Demirli)"
+  },
+  {
+   "id": "m6p2-10",
+   "soru": "Rockwell test cihazında sertlik değeri nasıl okunur?",
+   "siklar": [
+    "Uygulanan yüke dayanarak manometreden",
+    "İzin çapına dayanarak dönüşüm tablosundan",
+    "Bilyenin batma süresine dayanarak kronometreden",
+    "İzin derinliğine dayanarak kadranda doğrudan"
+   ],
+   "dogru": 3,
+   "aciklama": "Rockwell tester de batmaya karşı direnci ölçer; ancak izin çapını değil derinliğini ölçer ve sertlik doğrudan kadranda okunur; Brinell'de ise çap ölçülüp tablodan çevrilir.",
+   "konu": "(b) Demir Dışı Malzemelerin Test Edilmesi"
+  }
+ ]
+}

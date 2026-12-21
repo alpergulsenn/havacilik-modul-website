@@ -1,0 +1,136 @@
+{
+ "modul": "5",
+ "parca": 1,
+ "sorular": [
+  {
+   "id": "m5p1-01",
+   "soru": "Basic T arrangement'te (temel T düzeni) irtifa bilgisini veren alet hangisidir?",
+   "siklar": [
+    "Airspeed indicator (hava hızı göstergesi)",
+    "Turn coordinator (dönüş koordinatörü)",
+    "Altimeter (altimetre)",
+    "Vertical speed indicator (düşey hız göstergesi)"
+   ],
+   "dogru": 2,
+   "aciklama": "Temel uçuş aletleri arasında irtifa gösteren alet altimetre; airspeed indicator hızı, manyetik heading indicator (manyetik yön göstergesi) ise başlığı verir.",
+   "konu": "Elektronik Alet Sistemleri"
+  },
+  {
+   "id": "m5p1-02",
+   "soru": "ALU'nun gerçekleştirdiği mantıksal işlemler hangileridir?",
+   "siklar": [
+    "Toplama, çıkarma ve bölme",
+    "Çarpma, mod ve karşılaştırma",
+    "XOR, NAND ve NOT",
+    "AND, OR ve SHIFT"
+   ],
+   "dogru": 3,
+   "aciklama": "ALU logic işlemleri (AND, OR, SHIFT) ve aritmetik operation'lar yapar.",
+   "konu": "(a) Bilgisayar Terminolojisi ve Teknolojisi"
+  },
+  {
+   "id": "m5p1-03",
+   "soru": "LCD screen'lerinde (ekran) donma hangi sıcaklığın below'unda (altında) başlar?",
+   "siklar": [
+    "-40 °C",
+    "-30 °C",
+    "-10 °C",
+    "-20 °C"
+   ],
+   "dogru": 3,
+   "aciklama": "LCD'de donma -20 °C'nin below (altında) olur; kokpit sıcaklığı normalde bu değerin below'una (altına) inmez.",
+   "konu": "Elektronik Ekranlar"
+  },
+  {
+   "id": "m5p1-04",
+   "soru": "ESDS parçalar ve ambalaj malzemeleri hangi renkli etiketlerle işaretlenir?",
+   "siklar": [
+    "Siyah-sarı",
+    "Kırmızı-beyaz",
+    "Mavi-sarı",
+    "Yeşil-siyah"
+   ],
+   "dogru": 0,
+   "aciklama": "ESDS (Electro Static Discharge Sensitive) parçalar ve ambalaj malzemeleri genellikle siyah-sarı renkli, symbolü ve yazılı etiketlerle işaretlenir.",
+   "konu": "Elektrostatik Hassas Cihazlar"
+  },
+  {
+   "id": "m5p1-05",
+   "soru": "FMC (uçuş yönetim bilgisayarı) NAV database'inin (navigasyon veri tabanı) güncellenme aralığı kaç gündür?",
+   "siklar": [
+    "28",
+    "14",
+    "7",
+    "30"
+   ],
+   "dogru": 0,
+   "aciklama": "FMC NAV database'i her 28 günde güncellenir; yeni database satıcıdan indirilir ve SD kart veya laptop computer'la uçak ekipmanına yüklenir.",
+   "konu": "Yazılım Yönetim Kontrolü"
+  },
+  {
+   "id": "m5p1-06",
+   "soru": "PCB'lerdeki ve veri yollarındaki hızlı pulse'ların komşu devrelere ışınımla yaptığı girişime ne ad verilir?",
+   "siklar": [
+    "Backfeed",
+    "Ringback",
+    "Feedback",
+    "Crosstalk"
+   ],
+   "dogru": 3,
+   "aciklama": "Onlarca megahertzlik saat hızlarındaki hızlı yükselme-düşme süreleri komşu devrelere ışınımla crosstalk (çapraz girişim) yapabilir.",
+   "konu": "Elektromanyetik Çevre"
+  },
+  {
+   "id": "m5p1-07",
+   "soru": "Boeing 747-400 EICAS sisteminde ikincil ve durum formatlarını gösterebilen ekran hangisidir?",
+   "siklar": [
+    "AUX EICAS",
+    "EFIS PFD",
+    "ECAM sağ/alt ünite",
+    "Ana EICAS"
+   ],
+   "dogru": 0,
+   "aciklama": "AUX EICAS ikincil ve durum formatlarını gösterebilirken ana EICAS birincil formatı (motor parametreleri, uyarılar, toplam yakıt) gösterir.",
+   "konu": "Tipik Elektronik/Dijital Hava Aracı Sistemleri"
+  },
+  {
+   "id": "m5p1-08",
+   "soru": "EHSI'nin asıl amacı nedir?",
+   "siklar": [
+    "Olabildiğince çok faydalı seyrüsefer bilgisini göstermek",
+    "Uçuş duruşunu pilotun tam önünde sunmak",
+    "Gövde sistem arızalarını öncelik sırasıyla listelemek",
+    "Motor performansını gerçek zamanlı izlemek"
+   ],
+   "dogru": 0,
+   "aciklama": "EHSI'nin asıl amacı olabildiğince çok faydalı seyrüsefer bilgisini göstermektir.",
+   "konu": "Elektronik Alet Sistemleri"
+  },
+  {
+   "id": "m5p1-09",
+   "soru": "Address bus (adres yolu) iletim yönü bakımından nasıl bir yoldur?",
+   "siklar": [
+    "Üç yönlü",
+    "Değişken yönlü",
+    "Tek yönlü",
+    "İki yönlü"
+   ],
+   "dogru": 2,
+   "aciklama": "Address bus tek yönlüdür; data bus (veri yolu) ise iki yönlüdür.",
+   "konu": "(a) Bilgisayar Terminolojisi ve Teknolojisi"
+  },
+  {
+   "id": "m5p1-10",
+   "soru": "Incandescent (akkor) lambalı alfanümerik screen'de figure'lar kaç segmentle oluşturulur?",
+   "siklar": [
+    "Sekiz",
+    "Dört",
+    "Altı",
+    "Yedi"
+   ],
+   "dogru": 3,
+   "aciklama": "Incandescent (akkor) lambalı screen'de figure'lar yedi segmentle oluşturulur; ışık, direkler arasına gerilmiş filament'lardan (filaman) gelir.",
+   "konu": "Elektronik Ekranlar"
+  }
+ ]
+}

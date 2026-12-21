@@ -1,0 +1,136 @@
+{
+ "modul": "5",
+ "parca": 3,
+ "sorular": [
+  {
+   "id": "m5p3-01",
+   "soru": "B737-800 Air/Ground System 1'de FMC (uçuş yönetim bilgisayarı) hava/yer bilgisini hangi tür sinyal olarak alır?",
+   "siklar": [
+    "Analog gerilim olarak",
+    "Dijital veri hattı üzerinden sürekli",
+    "Analog akım olarak",
+    "Discrete (ayrık) sinyal olarak"
+   ],
+   "dogru": 3,
+   "aciklama": "FMC hava/yer bilgisini discrete sinyal olarak alır; bu, iki durumlu (hava/yer) bir giriştir.",
+   "konu": "(b) Mantık Diyagramlarının Yorumlanması"
+  },
+  {
+   "id": "m5p3-02",
+   "soru": "Push-down stack'in (itme-çekme yığını) erişim mantığı nedir?",
+   "siklar": [
+    "Rastgele erişim",
+    "Son giren ilk çıkar (LIFO)",
+    "İlk giren ilk çıkar (FIFO)",
+    "Art arda konum erişimi"
+   ],
+   "dogru": 1,
+   "aciklama": "Push-down stack, Last In First Out (LIFO, son giren ilk çıkar) memory'dir; en son yazılan position (konum) bir sonraki okunandır, hep stack'in tepesine eklenir ve oradan alınır.",
+   "konu": "(b) Bilgisayar Kullanımı"
+  },
+  {
+   "id": "m5p3-03",
+   "soru": "CPU üzerindeki geçici depolama yerine ne ad verilir?",
+   "siklar": [
+    "iç depolama bölümü",
+    "clock cycle (saat çevrimi)",
+    "Register (yazmaç)",
+    "storage register (depolama yazmacı)"
+   ],
+   "dogru": 2,
+   "aciklama": "Register (yazmaç), CPU üzerindeki geçici depolama yeridir. İşlenmeyi bekleyen veya işlenmiş veriyi tutar.",
+   "konu": "Mikro işlemciler"
+  },
+  {
+   "id": "m5p3-04",
+   "soru": "Dört kademeli sayıcının modulus (modül) kaçtır?",
+   "siklar": [
+    "8",
+    "16",
+    "4",
+    "10"
+   ],
+   "dogru": 1,
+   "aciklama": "Dört kademeli counter'nın modulus 16₁₀'dır (2⁴), çünkü 0000₂'den 1111₂'ye kadar gösterebilir.",
+   "konu": "Entegre Devreler"
+  },
+  {
+   "id": "m5p3-05",
+   "soru": "200 bit/sn hızında çalışan bir kanalda tek bir bitin süresi kaç milisaniyedir?",
+   "siklar": [
+    "10",
+    "5",
+    "0,5",
+    "2"
+   ],
+   "dogru": 1,
+   "aciklama": "Bir bitin süresi = 1/hız = 1/200 sn = 0,005 sn = 5 ms. 2 ms 500 bit/sn hızına, 10 ms 100 bit/sn hızına karşılık gelir.",
+   "konu": "Çoklama"
+  },
+  {
+   "id": "m5p3-06",
+   "soru": "Airbus A330 otopilotu devredeyken yerde bir motor çalıştırılırsa ne olur?",
+   "siklar": [
+    "Otopilot devreden çıkar",
+    "Otopilot mevcut modda çalışmaya devam eder",
+    "Otopilot devrede kalır ancak uyarı verir",
+    "Otopilot yalnızca LAND moduna geçer"
+   ],
+   "dogru": 0,
+   "aciklama": "ENGINE/GROUND koşuluna göre ground'da bir engine çalıştırılırsa otopilot devreden çıkar.",
+   "konu": "(b) Mantık Diyagramlarının Yorumlanması"
+  },
+  {
+   "id": "m5p3-07",
+   "soru": "Queue'nun (kuyruk) erişim mantığı nedir?",
+   "siklar": [
+    "En uzak konumdan başlayan erişim",
+    "Son giren ilk çıkar (LIFO)",
+    "Rastgele erişim",
+    "İlk giren ilk çıkar (FIFO)"
+   ],
+   "dogru": 3,
+   "aciklama": "Queue, First In First Out (FIFO, ilk giren ilk çıkar) memory'dir; position'lar (konum) yazıldığı sırayla okunur, bilet gişesindeki order (sıra) gibidir.",
+   "konu": "(b) Bilgisayar Kullanımı"
+  },
+  {
+   "id": "m5p3-08",
+   "soru": "CPU'nun hesap makinesi olarak tanımlanan bölümü hangisidir?",
+   "siklar": [
+    "Program Counter (program sayacı)",
+    "status register (durum yazmacı)",
+    "Control unit (kontrol bölümü)",
+    "Arithmetic Logic Unit (aritmetik mantık birimi, ALU)"
+   ],
+   "dogru": 3,
+   "aciklama": "Arithmetic Logic Unit (aritmetik mantık birimi, ALU), CPU'nun hesap makinesidir; komutların istediği matematik ve logic işlemlerini yapar.",
+   "konu": "Mikro işlemciler"
+  },
+  {
+   "id": "m5p3-09",
+   "soru": "Full adder'da (tam toplayıcı) yarım toplayıcıdan farklı olarak eklenen giriş nedir?",
+   "siklar": [
+    "Kontrol sinyali",
+    "Saat darbesi",
+    "Sıfırlama darbesi",
+    "Önceki devreden gelen elde"
+   ],
+   "dogru": 3,
+   "aciklama": "Full adder (tam toplayıcı), iki rakamın yanı sıra önceki basamaktan gelen eldede toplayarak çok basamaklı toplama imkânı verir.",
+   "konu": "Entegre Devreler"
+  },
+  {
+   "id": "m5p3-10",
+   "soru": "Gönderme ve alma modu arasında geçiş gerektirmeden iki yönde aynı anda veri akışı sağlayan kanal türü hangisidir?",
+   "siklar": [
+    "Half duplex",
+    "Simplex",
+    "Tek yönlü sürekli",
+    "Full duplex"
+   ],
+   "dogru": 3,
+   "aciklama": "Full duplex kanalda veri iki yönde aynı anda akar ve mod geçişi gerekmez; iki şeritli yola benzetilir.",
+   "konu": "Çoklama"
+  }
+ ]
+}
